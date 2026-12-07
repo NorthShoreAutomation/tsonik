@@ -366,7 +366,7 @@ export type AttachmentCreateSchema = {
     readonly id?: string | null;
     name?: string | null;
     segment_id?: string | null;
-    size?: number | null;
+    size: number;
     status?: AttachmentCreateSchemaStatus | null;
     storage_id?: string | null;
     readonly storage_method?: string | null;
@@ -451,6 +451,7 @@ export type AzureSettingsSchema = {
     folder_name_tags_metadata_field_name?: string | null;
     folder_name_tags_metadata_view_id?: string | null;
     is_system?: boolean | null;
+    local_mount?: boolean | null;
     metadata_conversion_url?: string | null;
     metadata_conversion_url_headers?: string | null;
     metadata_view_id?: string | null;
@@ -484,6 +485,7 @@ export type B2SettingsSchema = {
     folder_name_tags_metadata_field_name?: string | null;
     folder_name_tags_metadata_view_id?: string | null;
     is_system?: boolean | null;
+    local_mount?: boolean | null;
     metadata_conversion_url?: string | null;
     metadata_conversion_url_headers?: string | null;
     metadata_view_id?: string | null;
@@ -712,7 +714,7 @@ export type BulkTranscodeSchema = {
     priority?: number | null;
 };
 
-export type BulkTranscodeSchemaPreferredStorageMethod = 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+export type BulkTranscodeSchemaPreferredStorageMethod = 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
 
 export type BulkTransferAssetRequestSchema = {
     /**
@@ -997,6 +999,47 @@ export type DeleteQueueSchema = {
     ids: Array<string>;
 };
 
+export type DropboxSettingsSchema = {
+    access_group_id?: string | null;
+    account_id?: string | null;
+    acl_template_id?: string | null;
+    add_uuid_to_filenames?: boolean | null;
+    aggregate_identical_files?: boolean | null;
+    aggregate_ignore?: Array<string> | null;
+    aggregate_only_on_same_storage?: boolean | null;
+    app_key?: string | null;
+    app_secret?: string | null;
+    delete?: boolean | null;
+    enable_collection_directory_mapping?: boolean | null;
+    enable_webhook?: boolean | null;
+    filename_is_external_id?: boolean | null;
+    folder_name_tags_metadata_field_name?: string | null;
+    folder_name_tags_metadata_view_id?: string | null;
+    is_system?: boolean | null;
+    local_mount?: boolean | null;
+    member_folder_path?: string | null;
+    metadata_conversion_url?: string | null;
+    metadata_conversion_url_headers?: string | null;
+    metadata_view_id?: string | null;
+    namespace?: DropboxSettingsSchemaNamespace | null;
+    path: string;
+    preload_edge_jobs?: number | null;
+    read?: boolean | null;
+    refresh_token?: string | null;
+    root_collection_id?: string | null;
+    root_namespace_id?: string | null;
+    scan?: boolean | null;
+    scan_directories?: Array<string> | null;
+    scan_ignore?: Array<string> | null;
+    sidecar_metadata_required?: boolean | null;
+    title_includes_extension?: boolean | null;
+    transcode_ignore?: Array<string> | null;
+    readonly webhook_last_event_time?: string | null;
+    write?: boolean | null;
+};
+
+export type DropboxSettingsSchemaNamespace = 'home' | 'team';
+
 export type EditProxyResponseSchema = {
     audio_bitrate?: number | null;
     audio_codec?: string | null;
@@ -1005,6 +1048,7 @@ export type EditProxyResponseSchema = {
     directory_path?: string | null;
     file_set_id?: string | null;
     format_id?: string | null;
+    gop_length_seconds?: number | null;
     height?: number | null;
     id?: string | null;
     name?: string | null;
@@ -1036,6 +1080,10 @@ export type EditProxySettingsSchema = {
     delete_after_upload?: boolean | null;
     destination_path?: string | null;
     exclude_patterns?: Array<string> | null;
+    /**
+     * Maximum interval in seconds between keyframes in video encoding. The actual gop is calculated from framerate. 0 is treated as I-frame only
+     */
+    gop_length_seconds?: number | null;
     height: number;
     include_patterns?: Array<string> | null;
     local?: boolean | null;
@@ -1337,6 +1385,10 @@ export type FFmpegSettingsSchema = {
     bitrate?: number | null;
     data?: string | null;
     edit_proxy_folder?: string | null;
+    /**
+     * Add Iconik Media Understanding to v2 (WildMoka) transcodes, when the enable_media_understanding system setting is on too
+     */
+    enable_media_understanding?: boolean | null;
     enable_multi_channel_audio?: boolean | null;
     exclude_patterns?: Array<string> | null;
     hdr_brightness?: number | null;
@@ -1397,7 +1449,7 @@ export type FileCreateSchema = {
     directory_path: string;
     file_date_created?: string | null;
     file_date_modified?: string | null;
-    file_set_id?: string | null;
+    file_set_id: string;
     format_id?: string | null;
     readonly id?: string | null;
     readonly multipart_upload_url?: string | null;
@@ -1974,6 +2026,7 @@ export type GoogleCloudStorageSettingsSchema = {
     folder_name_tags_metadata_view_id?: string | null;
     is_system?: boolean | null;
     json_key: string;
+    local_mount?: boolean | null;
     metadata_conversion_url?: string | null;
     metadata_conversion_url_headers?: string | null;
     metadata_view_id?: string | null;
@@ -2004,6 +2057,7 @@ export type IsgConfigClusterSettingsSchema = {
     checksum_max_workers?: number | null;
     file_download_parallel_downloads_num?: number | null;
     file_upload_parallel_uploads_num?: number | null;
+    ingest_concurrency_value?: number | null;
     max_transcoding_jobs?: number | null;
     scanner_concurrency_value?: number | null;
 };
@@ -2012,6 +2066,7 @@ export type IsgConfigSettingsSchema = {
     checksum_max_workers?: number | null;
     file_download_parallel_downloads_num?: number | null;
     file_upload_parallel_uploads_num?: number | null;
+    ingest_concurrency_value?: number | null;
     max_transcoding_jobs?: number | null;
     scanner_concurrency_value?: number | null;
 };
@@ -2028,6 +2083,7 @@ export type IconikEdgeTranscoderSchema = {
     max_transcoding_jobs?: number | null;
     merge_multichannel_audio_tracks?: boolean | null;
     priority?: number | null;
+    use_next_generation_transcoder?: boolean | null;
 };
 
 export type IconikStorageGatewayBaseSchema = {
@@ -2043,7 +2099,9 @@ export type IconikStorageGatewayBaseSchema = {
     /**
      * Application configuration settings as key-value pairs
      */
-    settings?: IsgConfigSettingsSchema | null;
+    settings?: IsgConfigSettingsSchema | {
+        [key: string]: unknown;
+    } | null | null;
 };
 
 export type IconikStorageGatewayClusterReadSchema = {
@@ -2193,7 +2251,9 @@ export type IconikStorageGatewayRead = {
     /**
      * Application configuration settings as key-value pairs
      */
-    settings?: IsgConfigSettingsSchema | null;
+    settings?: IsgConfigSettingsSchema | {
+        [key: string]: unknown;
+    } | null | null;
     status?: IconikStorageGatewayReadStatus | null;
     /**
      * Server address for direct transfers between storage gateways
@@ -2239,7 +2299,9 @@ export type IconikStorageGatewayReadSchema = {
     /**
      * Application configuration settings as key-value pairs
      */
-    settings?: IsgConfigSettingsSchema | null;
+    settings?: IsgConfigSettingsSchema | {
+        [key: string]: unknown;
+    } | null | null;
     status?: IconikStorageGatewayReadSchemaStatus | null;
     /**
      * Server address for direct transfers between storage gateways
@@ -2277,7 +2339,9 @@ export type IconikStorageGatewaySchema = {
     /**
      * Application configuration settings as key-value pairs
      */
-    settings?: IsgConfigSettingsSchema | null;
+    settings?: IsgConfigSettingsSchema | {
+        [key: string]: unknown;
+    } | null | null;
     /**
      * Server address for direct transfers between storage gateways
      */
@@ -2372,6 +2436,10 @@ export type ImageMagickSettingsSchema = {
     overlay_url?: string | null;
     priority?: number | null;
     width?: number | null;
+};
+
+export type ImgproxyUrlSchema = {
+    readonly url?: string | null;
 };
 
 export type JobsPrioritySchema = {
@@ -2979,7 +3047,7 @@ export type ProxyFileSchema = {
     proxy_sequence_type: string;
     size?: number | null;
     status?: ProxyFileSchemaStatus | null;
-    storage_id?: string | null;
+    storage_id: string;
     template?: string | null;
     template_engine?: ProxyFileSchemaTemplateEngine | null;
     type: 'DIRECTORY' | 'FILE' | 'SEQUENCE' | 'SYMLINK';
@@ -3140,15 +3208,17 @@ export type RestoreAssetToStorageRequest = {
      */
     id: string;
     preferred_original_storage_id?: string | null;
-    /**
-     * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
-     */
-    restore_priority?: unknown;
+    restore_priority?: RestoreAssetToStorageRequestRestorePriority | null;
     /**
      * List of version IDs to transfer.
      */
     version_ids?: Array<string> | null;
 };
+
+/**
+ * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
+ */
+export type RestoreAssetToStorageRequestRestorePriority = 'HIGH' | 'LOW' | 'MID';
 
 export type RestoreAssetToStorageRequestSchema = {
     all_versions?: boolean | null;
@@ -3162,15 +3232,17 @@ export type RestoreAssetToStorageRequestSchema = {
      */
     id: string;
     preferred_original_storage_id?: string | null;
-    /**
-     * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
-     */
-    restore_priority?: unknown;
+    restore_priority?: RestoreAssetToStorageRequestSchemaRestorePriority | null;
     /**
      * List of version IDs to transfer.
      */
     version_ids?: Array<string> | null;
 };
+
+/**
+ * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
+ */
+export type RestoreAssetToStorageRequestSchemaRestorePriority = 'HIGH' | 'LOW' | 'MID';
 
 export type RestoreCollectionToStorageRequest = {
     all_versions?: boolean | null;
@@ -3192,15 +3264,17 @@ export type RestoreCollectionToStorageRequest = {
      */
     keep_parent_collection_structure?: boolean | null;
     preferred_original_storage_id?: string | null;
-    /**
-     * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
-     */
-    restore_priority?: unknown;
+    restore_priority?: RestoreCollectionToStorageRequestRestorePriority | null;
     /**
      * List of version IDs to transfer.
      */
     version_ids?: Array<string> | null;
 };
+
+/**
+ * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
+ */
+export type RestoreCollectionToStorageRequestRestorePriority = 'HIGH' | 'LOW' | 'MID';
 
 export type RestoreCollectionToStorageRequestSchema = {
     all_versions?: boolean | null;
@@ -3222,15 +3296,17 @@ export type RestoreCollectionToStorageRequestSchema = {
      */
     keep_parent_collection_structure?: boolean | null;
     preferred_original_storage_id?: string | null;
-    /**
-     * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
-     */
-    restore_priority?: unknown;
+    restore_priority?: RestoreCollectionToStorageRequestSchemaRestorePriority | null;
     /**
      * List of version IDs to transfer.
      */
     version_ids?: Array<string> | null;
 };
+
+/**
+ * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
+ */
+export type RestoreCollectionToStorageRequestSchemaRestorePriority = 'HIGH' | 'LOW' | 'MID';
 
 export type RestoreSavedSearchToStorageRequest = {
     all_versions?: boolean | null;
@@ -3244,15 +3320,17 @@ export type RestoreSavedSearchToStorageRequest = {
      */
     id: string;
     preferred_original_storage_id?: string | null;
-    /**
-     * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
-     */
-    restore_priority?: unknown;
+    restore_priority?: RestoreSavedSearchToStorageRequestRestorePriority | null;
     /**
      * List of version IDs to transfer.
      */
     version_ids?: Array<string> | null;
 };
+
+/**
+ * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
+ */
+export type RestoreSavedSearchToStorageRequestRestorePriority = 'HIGH' | 'LOW' | 'MID';
 
 export type RestoreSavedSearchToStorageRequestSchema = {
     all_versions?: boolean | null;
@@ -3266,15 +3344,17 @@ export type RestoreSavedSearchToStorageRequestSchema = {
      */
     id: string;
     preferred_original_storage_id?: string | null;
-    /**
-     * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
-     */
-    restore_priority?: unknown;
+    restore_priority?: RestoreSavedSearchToStorageRequestSchemaRestorePriority | null;
     /**
      * List of version IDs to transfer.
      */
     version_ids?: Array<string> | null;
 };
+
+/**
+ * The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
+ */
+export type RestoreSavedSearchToStorageRequestSchemaRestorePriority = 'HIGH' | 'LOW' | 'MID';
 
 export type S3SettingsSchema = {
     access_group_id?: string | null;
@@ -3296,6 +3376,7 @@ export type S3SettingsSchema = {
      */
     glacier_restore_timeout?: number | null;
     is_system?: boolean | null;
+    local_mount?: boolean | null;
     metadata_conversion_url?: string | null;
     metadata_conversion_url_headers?: string | null;
     metadata_view_id?: string | null;
@@ -3316,6 +3397,79 @@ export type S3SettingsSchema = {
     transcode_ignore?: Array<string> | null;
     use_acceleration?: boolean | null;
     write?: boolean | null;
+};
+
+export type SearchBulkFilesetArchiveSchema = {
+    allow_duplicate_transfers?: boolean | null;
+    delete_only_from_source_folder?: boolean | null;
+    delete_original?: boolean | null;
+    destination_directory_path?: string | null;
+    destination_storage_id?: string | null;
+    keep_collection_structure?: boolean | null;
+    keep_parent_collection_structure?: boolean | null;
+    preferred_original_storage_id?: string | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchBulkFilesetRestoreSchema = {
+    allow_duplicate_transfers?: boolean | null;
+    delete_only_from_source_folder?: boolean | null;
+    delete_original?: boolean | null;
+    destination_directory_path?: string | null;
+    destination_storage_id?: string | null;
+    keep_collection_structure?: boolean | null;
+    keep_parent_collection_structure?: boolean | null;
+    preferred_original_storage_id?: string | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchBulkTranscodeSchema = {
+    format_name?: string | null;
+    prefer_any_cloud?: boolean | null;
+    preferred_storage_id?: string | null;
+    preferred_storage_method?: SearchBulkTranscodeSchemaPreferredStorageMethod | null;
+    priority?: number | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchBulkTranscodeSchemaPreferredStorageMethod = 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+
+export type SearchBulkTransferSchema = {
+    allow_duplicate_transfers?: boolean | null;
+    delete_only_from_source_folder?: boolean | null;
+    delete_original?: boolean | null;
+    keep_collection_structure?: boolean | null;
+    preferred_original_storage_id?: string | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchBulkTransferToStorageSchema = {
+    allow_duplicate_transfers?: boolean | null;
+    delete_only_from_source_folder?: boolean | null;
+    delete_original?: boolean | null;
+    file_path?: string | null;
+    format_name?: string | null;
+    keep_collection_structure?: boolean | null;
+    keep_parent_collection_structure?: boolean | null;
+    overwrite?: boolean | null;
+    preferred_original_storage_id?: string | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchStorageFilesDeleteBulkSchema = {
+    search_criteria: {
+        [key: string]: unknown;
+    };
 };
 
 export type SegmentAttachmentsCopyPairSchema = {
@@ -3399,7 +3553,7 @@ export type SourceContext = {
 };
 
 export type StorageAccessSchema = {
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     settings: {
         [key: string]: unknown;
     };
@@ -3521,7 +3675,7 @@ export type StorageGatewayParamsSchema = {
 };
 
 export type StoragePermissionsSchema = {
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     settings: {
         [key: string]: unknown;
@@ -3534,7 +3688,7 @@ export type StoragePrivateDataSchema = {
     description?: string | null;
     readonly id?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -3554,7 +3708,7 @@ export type StorageReadSchema = {
     readonly id?: string | null;
     readonly isg_version?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -3584,7 +3738,7 @@ export type StorageSchema = {
     description?: string | null;
     readonly id?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -3599,7 +3753,7 @@ export type StorageSchema = {
 export type StorageSchemaStatus = 'ACTIVE' | 'FAILING' | 'INACTIVE';
 
 export type StorageValidationSchema = {
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     settings: {
         [key: string]: unknown;
     };
@@ -4307,6 +4461,10 @@ export type VideoBaseSchema = {
     audio_bitrate?: number | null;
     bitrate?: number | null;
     edit_proxy_folder?: string | null;
+    /**
+     * Add Iconik Media Understanding to v2 (WildMoka) transcodes, when the enable_media_understanding system setting is on too
+     */
+    enable_media_understanding?: boolean | null;
     enable_multi_channel_audio?: boolean | null;
     exclude_patterns?: Array<string> | null;
     hdr_brightness?: number | null;
@@ -4354,6 +4512,10 @@ export type WildmokaSettingsSchema = {
     audio_bitrate?: number | null;
     bitrate?: number | null;
     edit_proxy_folder?: string | null;
+    /**
+     * Add Iconik Media Understanding to v2 (WildMoka) transcodes, when the enable_media_understanding system setting is on too
+     */
+    enable_media_understanding?: boolean | null;
     enable_multi_channel_audio?: boolean | null;
     exclude_patterns?: Array<string> | null;
     hdr_brightness?: number | null;
@@ -4416,7 +4578,7 @@ export type AnalysisProfileSchemaWritable = {
 };
 
 export type AnalysisProfilesSchemaWritable = {
-    [key: string]: unknown;
+    [key: string]: never;
 };
 
 export type AnalysisServiceAccountBaseSchemaWritable = {
@@ -4479,7 +4641,7 @@ export type AttachmentCreateSchemaWritable = {
     format?: string | null;
     name?: string | null;
     segment_id?: string | null;
-    size?: number | null;
+    size: number;
     status?: AttachmentCreateSchemaStatus | null;
     storage_id?: string | null;
 };
@@ -4604,6 +4766,47 @@ export type ComponentsSchemaWritable = {
     [key: string]: unknown;
 };
 
+export type DropboxSettingsSchemaWritable = {
+    access_group_id?: string | null;
+    account_id?: string | null;
+    acl_template_id?: string | null;
+    add_uuid_to_filenames?: boolean | null;
+    aggregate_identical_files?: boolean | null;
+    aggregate_ignore?: Array<string> | null;
+    aggregate_only_on_same_storage?: boolean | null;
+    app_key?: string | null;
+    app_secret?: string | null;
+    delete?: boolean | null;
+    enable_collection_directory_mapping?: boolean | null;
+    enable_webhook?: boolean | null;
+    filename_is_external_id?: boolean | null;
+    folder_name_tags_metadata_field_name?: string | null;
+    folder_name_tags_metadata_view_id?: string | null;
+    is_system?: boolean | null;
+    local_mount?: boolean | null;
+    member_folder_path?: string | null;
+    metadata_conversion_url?: string | null;
+    metadata_conversion_url_headers?: string | null;
+    metadata_view_id?: string | null;
+    namespace?: DropboxSettingsSchemaNamespace | null;
+    oauth_code?: string | null;
+    oauth_code_verifier?: string | null;
+    oauth_redirect_uri?: string | null;
+    path: string;
+    preload_edge_jobs?: number | null;
+    read?: boolean | null;
+    refresh_token?: string | null;
+    root_collection_id?: string | null;
+    root_namespace_id?: string | null;
+    scan?: boolean | null;
+    scan_directories?: Array<string> | null;
+    scan_ignore?: Array<string> | null;
+    sidecar_metadata_required?: boolean | null;
+    title_includes_extension?: boolean | null;
+    transcode_ignore?: Array<string> | null;
+    write?: boolean | null;
+};
+
 export type ExportLocationSchemaWritable = {
     description?: string | null;
     export_metadata?: boolean | null;
@@ -4659,7 +4862,7 @@ export type FileCreateSchemaWritable = {
     directory_path: string;
     file_date_created?: string | null;
     file_date_modified?: string | null;
-    file_set_id?: string | null;
+    file_set_id: string;
     format_id?: string | null;
     /**
      * If not specified, name will be autogenerated based on `id` and `original_name`
@@ -4969,7 +5172,9 @@ export type IconikStorageGatewayBaseSchemaWritable = {
     /**
      * Application configuration settings as key-value pairs
      */
-    settings?: IsgConfigSettingsSchema | null;
+    settings?: IsgConfigSettingsSchema | {
+        [key: string]: unknown;
+    } | null | null;
 };
 
 export type IconikStorageGatewayClusterReadSchemaWritable = {
@@ -5049,7 +5254,9 @@ export type IconikStorageGatewayReadWritable = {
     /**
      * Application configuration settings as key-value pairs
      */
-    settings?: IsgConfigSettingsSchema | null;
+    settings?: IsgConfigSettingsSchema | {
+        [key: string]: unknown;
+    } | null | null;
     status?: unknown;
     /**
      * Server address for direct transfers between storage gateways
@@ -5079,7 +5286,9 @@ export type IconikStorageGatewayReadSchemaWritable = {
     /**
      * Application configuration settings as key-value pairs
      */
-    settings?: IsgConfigSettingsSchema | null;
+    settings?: IsgConfigSettingsSchema | {
+        [key: string]: unknown;
+    } | null | null;
     status?: unknown;
     /**
      * Server address for direct transfers between storage gateways
@@ -5109,7 +5318,9 @@ export type IconikStorageGatewaySchemaWritable = {
     /**
      * Application configuration settings as key-value pairs
      */
-    settings?: IsgConfigSettingsSchema | null;
+    settings?: IsgConfigSettingsSchema | {
+        [key: string]: unknown;
+    } | null | null;
     /**
      * Server address for direct transfers between storage gateways
      */
@@ -5226,6 +5437,7 @@ export type KeyframeSchemaWritable = {
 };
 
 export type KeyframeUpdateSchemaWritable = {
+    content_type?: string | null;
     filename?: string | null;
     format?: string | null;
     is_custom_keyframe?: boolean | null;
@@ -5424,7 +5636,7 @@ export type ProxyFileSchemaWritable = {
     proxy_sequence_type: string;
     size?: number | null;
     status?: ProxyFileSchemaStatus | null;
-    storage_id?: string | null;
+    storage_id: string;
     template?: string | null;
     template_engine?: ProxyFileSchemaTemplateEngine | null;
     type: 'DIRECTORY' | 'FILE' | 'SEQUENCE' | 'SYMLINK';
@@ -5556,7 +5768,7 @@ export type StorageFileUpdateSchemaWritable = {
 export type StoragePrivateDataSchemaWritable = {
     description?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -5570,7 +5782,7 @@ export type StoragePrivateDataSchemaWritable = {
 export type StorageReadSchemaWritable = {
     description?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -5584,7 +5796,7 @@ export type StorageReadSchemaWritable = {
 export type StorageSchemaWritable = {
     description?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -5863,6 +6075,10 @@ export type GetAnalysisProfilesData = {
 
 export type GetAnalysisProfilesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -5908,6 +6124,10 @@ export type PostAnalysisProfilesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Analysis service account doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -5991,6 +6211,10 @@ export type DeleteAnalysisProfilesByProfileIdErrors = {
      */
     401: unknown;
     /**
+     * Editing system analysis profiles is only for Super Admins
+     */
+    403: unknown;
+    /**
      * Analysis profile doesn't exist
      */
     404: unknown;
@@ -6023,6 +6247,10 @@ export type GetAnalysisProfilesByProfileIdData = {
 };
 
 export type GetAnalysisProfilesByProfileIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -6072,6 +6300,10 @@ export type PatchAnalysisProfilesByProfileIdErrors = {
      */
     401: unknown;
     /**
+     * Editing system analysis profiles is only for Super Admins
+     */
+    403: unknown;
+    /**
      * Profile doesn't exist
      */
     404: unknown;
@@ -6116,6 +6348,10 @@ export type PutAnalysisProfilesByProfileIdErrors = {
      */
     401: unknown;
     /**
+     * Editing system analysis profiles is only for Super Admins
+     */
+    403: unknown;
+    /**
      * Profile doesn't exist
      */
     404: unknown;
@@ -6157,6 +6393,10 @@ export type DeleteAnalysisProfilesByProfileIdDefaultErrors = {
      */
     401: unknown;
     /**
+     * Analysis profile doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -6194,6 +6434,10 @@ export type PostAnalysisProfilesByProfileIdDefaultErrors = {
      */
     401: unknown;
     /**
+     * Analysis profile doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -6227,6 +6471,10 @@ export type GetAnalysisServiceAccountsData = {
 };
 
 export type GetAnalysisServiceAccountsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -6311,6 +6559,10 @@ export type DeleteAnalysisServiceAccountsByAnalysisServiceAccountIdErrors = {
      */
     401: unknown;
     /**
+     * Editing system analysis service accounts is only for Super Admins
+     */
+    403: unknown;
+    /**
      * Analysis service account doesn't exist
      */
     404: unknown;
@@ -6343,6 +6595,10 @@ export type GetAnalysisServiceAccountsByAnalysisServiceAccountIdData = {
 };
 
 export type GetAnalysisServiceAccountsByAnalysisServiceAccountIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -6392,6 +6648,10 @@ export type PatchAnalysisServiceAccountsByAnalysisServiceAccountIdErrors = {
      */
     401: unknown;
     /**
+     * Editing system analysis service accounts is only for Super Admins
+     */
+    403: unknown;
+    /**
      * Service account doesn't exist
      */
     404: unknown;
@@ -6409,7 +6669,7 @@ export type PatchAnalysisServiceAccountsByAnalysisServiceAccountIdResponses = {
     /**
      * Returns an analysis service account that was updated
      */
-    200: AnalysisServiceAccountSchema;
+    200: AnalysisServiceAccountReadSchema;
 };
 
 export type PatchAnalysisServiceAccountsByAnalysisServiceAccountIdResponse = PatchAnalysisServiceAccountsByAnalysisServiceAccountIdResponses[keyof PatchAnalysisServiceAccountsByAnalysisServiceAccountIdResponses];
@@ -6436,6 +6696,10 @@ export type PutAnalysisServiceAccountsByAnalysisServiceAccountIdErrors = {
      */
     401: unknown;
     /**
+     * Editing system analysis service accounts is only for Super Admins
+     */
+    403: unknown;
+    /**
      * Service account doesn't exist
      */
     404: unknown;
@@ -6453,7 +6717,7 @@ export type PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponses = {
     /**
      * Returns an analysis service account that was updated
      */
-    200: AnalysisServiceAccountSchema;
+    200: AnalysisServiceAccountReadSchema;
 };
 
 export type PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponse = PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponses[keyof PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponses];
@@ -6478,6 +6742,10 @@ export type GetAnalysisSettingsTranscriptionDefaultErrors = {
      * Permission denied
      */
     403: unknown;
+    /**
+     * Default analysis profile does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -6516,6 +6784,10 @@ export type PostAssetsBulkKeyframesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -6559,6 +6831,14 @@ export type PostAssetsExportLocationsByExportLocationIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Export batch size exceeded
+     */
+    403: unknown;
+    /**
+     * Export location, storage or formats/files to export not found
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -6613,7 +6893,7 @@ export type PostAssetsByAssetIdCustomKeyframeResponses = {
     /**
      * Returns created keyframe
      */
-    201: KeyframeSchema;
+    200: KeyframeSchema;
 };
 
 export type PostAssetsByAssetIdCustomKeyframeResponse = PostAssetsByAssetIdCustomKeyframeResponses[keyof PostAssetsByAssetIdCustomKeyframeResponses];
@@ -6689,6 +6969,10 @@ export type PostAssetsByAssetIdExportLocationsByExportLocationIdErrors = {
      */
     401: unknown;
     /**
+     * Export location, storage or files to export not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -6723,11 +7007,19 @@ export type GetAssetsByAssetIdFileSetsData = {
          * Set to true if you need a total amount of files in a file set
          */
         file_count?: boolean;
+        /**
+         * If true, exclude archived file sets
+         */
+        skip_archived?: boolean;
     };
     url: '/v1/assets/{asset_id}/file_sets/';
 };
 
 export type GetAssetsByAssetIdFileSetsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -6777,6 +7069,10 @@ export type PostAssetsByAssetIdFileSetsErrors = {
      */
     401: unknown;
     /**
+     * Format or storage doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -6821,6 +7117,10 @@ export type PostAssetsByAssetIdFileSetsBulkData = {
 };
 
 export type PostAssetsByAssetIdFileSetsBulkErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -6867,6 +7167,10 @@ export type DeleteAssetsByAssetIdFileSetsByFileSetIdData = {
 
 export type DeleteAssetsByAssetIdFileSetsByFileSetIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -6908,6 +7212,10 @@ export type GetAssetsByAssetIdFileSetsByFileSetIdData = {
 };
 
 export type GetAssetsByAssetIdFileSetsByFileSetIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -6958,6 +7266,10 @@ export type PatchAssetsByAssetIdFileSetsByFileSetIdErrors = {
      */
     401: unknown;
     /**
+     * Shares can't update path
+     */
+    403: unknown;
+    /**
      * File set for this asset doesn't exist
      */
     404: unknown;
@@ -7002,6 +7314,10 @@ export type PutAssetsByAssetIdFileSetsByFileSetIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Shares can't update path
+     */
+    403: unknown;
     /**
      * File set for this asset doesn't exist
      */
@@ -7051,6 +7367,10 @@ export type GetAssetsByAssetIdFileSetsByFileSetIdFilesData = {
 
 export type GetAssetsByAssetIdFileSetsByFileSetIdFilesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7075,7 +7395,12 @@ export type DeleteAssetsByAssetIdFileSetsByFileSetIdPurgeData = {
         asset_id: string;
         file_set_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, keep source objects
+         */
+        keep_source?: boolean;
+    };
     url: '/v1/assets/{asset_id}/file_sets/{file_set_id}/purge/';
 };
 
@@ -7174,11 +7499,19 @@ export type GetAssetsByAssetIdFilesData = {
          * ID of a last file on previous page
          */
         last_id?: string;
+        /**
+         * Comma separated list of file fields to return
+         */
+        fields?: string;
     };
     url: '/v1/assets/{asset_id}/files/';
 };
 
 export type GetAssetsByAssetIdFilesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -7228,6 +7561,10 @@ export type PostAssetsByAssetIdFilesErrors = {
      */
     401: unknown;
     /**
+     * File set or storage doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7241,7 +7578,7 @@ export type PostAssetsByAssetIdFilesResponses = {
     /**
      * Returns a file that was created for this asset
      */
-    201: FileSchema;
+    201: FileCreateSchema;
 };
 
 export type PostAssetsByAssetIdFilesResponse = PostAssetsByAssetIdFilesResponses[keyof PostAssetsByAssetIdFilesResponses];
@@ -7257,6 +7594,10 @@ export type DeleteAssetsByAssetIdFilesByFileIdData = {
 };
 
 export type DeleteAssetsByAssetIdFilesByFileIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -7313,6 +7654,10 @@ export type GetAssetsByAssetIdFilesByFileIdData = {
 };
 
 export type GetAssetsByAssetIdFilesByFileIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -7488,9 +7833,17 @@ export type GetAssetsByAssetIdFilesByFileIdDownloadUrlData = {
 
 export type GetAssetsByAssetIdFilesByFileIdDownloadUrlErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Download permission denied
+     */
+    403: unknown;
     /**
      * File for this asset doesn't exist
      */
@@ -7529,9 +7882,17 @@ export type PostAssetsByAssetIdFilesByFileIdEditProxiesData = {
 
 export type PostAssetsByAssetIdFilesByFileIdEditProxiesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * File or format doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -7544,7 +7905,7 @@ export type PostAssetsByAssetIdFilesByFileIdEditProxiesError = PostAssetsByAsset
 
 export type PostAssetsByAssetIdFilesByFileIdEditProxiesResponses = {
     /**
-     * ID and status of the job
+     * Returns the edit proxy file and transcode settings
      */
     201: EditProxyResponseSchema;
     /**
@@ -7554,6 +7915,103 @@ export type PostAssetsByAssetIdFilesByFileIdEditProxiesResponses = {
 };
 
 export type PostAssetsByAssetIdFilesByFileIdEditProxiesResponse = PostAssetsByAssetIdFilesByFileIdEditProxiesResponses[keyof PostAssetsByAssetIdFilesByFileIdEditProxiesResponses];
+
+export type GetAssetsByAssetIdFilesByFileIdImgproxyUrlData = {
+    body?: never;
+    path: {
+        asset_id: string;
+        file_id: string;
+    };
+    query?: {
+        /**
+         * Resize, as type:width:height. The type is fit, fill, fill-down, force or auto, and a width or height of 0 keeps the aspect ratio. Example: fill:300:200
+         *
+         */
+        rs?: string;
+        /**
+         * Width in pixels, keeping the resize type. Example: 300
+         *
+         */
+        w?: number;
+        /**
+         * Height in pixels, keeping the resize type. Example: 200
+         *
+         */
+        h?: number;
+        /**
+         * Output quality from 1 to 100, for lossy formats such as JPEG and WebP. Example: 80
+         *
+         */
+        q?: number;
+        /**
+         * Output format, such as webp, avif, png or jpg. Example: webp
+         *
+         */
+        f?: string;
+        /**
+         * Gravity: the part of the image kept when cropping, such as ce (centre), no (top), sm (smart) or fp:0.25:0.75 (a focus point). Example: sm
+         *
+         */
+        g?: string;
+        /**
+         * 1 to return the image as an attachment. It's named as download_url names it, with the extension of the format returned, unless fn names it. This counts as a download. Example: 1
+         *
+         */
+        att?: string;
+        /**
+         * Filename for an attachment, without the extension, which imgproxy adds. Any characters, such as spaces or åäö: give the name itself, not encoded as imgproxy URLs take it. Example: my photo
+         *
+         */
+        fn?: string;
+    };
+    url: '/v1/assets/{asset_id}/files/{file_id}/imgproxy_url/';
+};
+
+export type GetAssetsByAssetIdFilesByFileIdImgproxyUrlErrors = {
+    /**
+     * A query parameter isn't an allowed imgproxy option, or the file isn't a FILE
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * The can_create_derivatives role is missing, download isn't permitted, watermarking or DRM applies, or the storage can't be read
+     *
+     */
+    403: unknown;
+    /**
+     * The file doesn't exist for this asset, or isn't available
+     */
+    404: unknown;
+    /**
+     * The file isn't an image imgproxy can read, is over its size limits, or is on a storage that can't give imgproxy a URL
+     *
+     */
+    422: unknown;
+    /**
+     * imgproxy URLs aren't set up on this system
+     */
+    501: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetAssetsByAssetIdFilesByFileIdImgproxyUrlError = GetAssetsByAssetIdFilesByFileIdImgproxyUrlErrors[keyof GetAssetsByAssetIdFilesByFileIdImgproxyUrlErrors];
+
+export type GetAssetsByAssetIdFilesByFileIdImgproxyUrlResponses = {
+    /**
+     * Returns the imgproxy URL
+     */
+    200: ImgproxyUrlSchema;
+};
+
+export type GetAssetsByAssetIdFilesByFileIdImgproxyUrlResponse = GetAssetsByAssetIdFilesByFileIdImgproxyUrlResponses[keyof GetAssetsByAssetIdFilesByFileIdImgproxyUrlResponses];
 
 export type GetAssetsByAssetIdFilesByFileIdIsgHandlerUrlData = {
     body?: never;
@@ -7566,6 +8024,10 @@ export type GetAssetsByAssetIdFilesByFileIdIsgHandlerUrlData = {
 };
 
 export type GetAssetsByAssetIdFilesByFileIdIsgHandlerUrlErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -7715,6 +8177,10 @@ export type PostAssetsByAssetIdFilesByFileIdMultipartErrors = {
      */
     401: unknown;
     /**
+     * File or storage not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7758,6 +8224,10 @@ export type PostAssetsByAssetIdFilesByFileIdMultipartB2CancelErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * File or storage not found
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -7803,6 +8273,10 @@ export type PostAssetsByAssetIdFilesByFileIdMultipartB2FinishErrors = {
      */
     401: unknown;
     /**
+     * File or storage not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7847,6 +8321,10 @@ export type PostAssetsByAssetIdFilesByFileIdMultipartB2StartErrors = {
      */
     401: unknown;
     /**
+     * File or storage not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7887,6 +8365,10 @@ export type PostAssetsByAssetIdFilesByFileIdMultipartCleanupErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * File or storage not found
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -7931,6 +8413,10 @@ export type PostAssetsByAssetIdFilesByFileIdMultipartGcsComposeUrlErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * File or storage not found
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -7986,6 +8472,10 @@ export type GetAssetsByAssetIdFilesByFileIdMultipartUrlErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * File or storage not found, or upload_id missing
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -8045,6 +8535,10 @@ export type GetAssetsByAssetIdFilesByFileIdMultipartUrlPartErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * File, storage or page not found, or parts_num/upload_id missing
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -8116,11 +8610,9 @@ export type PostAssetsByAssetIdFilesByFileIdMultipartUrlS3PartResponse = PostAss
 
 export type PostAssetsByAssetIdFilesByFileIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexFileSchema;
     path: {
         asset_id: string;
         file_id: string;
@@ -8131,9 +8623,17 @@ export type PostAssetsByAssetIdFilesByFileIdReindexData = {
 
 export type PostAssetsByAssetIdFilesByFileIdReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * File doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -8146,7 +8646,7 @@ export type PostAssetsByAssetIdFilesByFileIdReindexError = PostAssetsByAssetIdFi
 
 export type PostAssetsByAssetIdFilesByFileIdReindexResponses = {
     /**
-     * ID and status of the job
+     * Reindex of the file was scheduled
      */
     201: unknown;
 };
@@ -8212,11 +8712,19 @@ export type GetAssetsByAssetIdFormatsData = {
          * If true return asset's formats for all versions
          */
         include_all_versions?: boolean;
+        /**
+         * Comma separated list of format fields to return
+         */
+        fields?: string;
     };
     url: '/v1/assets/{asset_id}/formats/';
 };
 
 export type GetAssetsByAssetIdFormatsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -8295,11 +8803,19 @@ export type DeleteAssetsByAssetIdFormatsByFormatIdData = {
          * Permanently delete format without sending it to the Recycle Bin
          */
         immediately?: boolean;
+        /**
+         * If true, don't reindex the asset's formats after deletion
+         */
+        ignore_reindexing?: boolean;
     };
     url: '/v1/assets/{asset_id}/formats/{format_id}/';
 };
 
 export type DeleteAssetsByAssetIdFormatsByFormatIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -8320,7 +8836,7 @@ export type DeleteAssetsByAssetIdFormatsByFormatIdError = DeleteAssetsByAssetIdF
 
 export type DeleteAssetsByAssetIdFormatsByFormatIdResponses = {
     /**
-     * Format that marked as deleted
+     * Format that has been marked as deleted
      */
     200: unknown;
     /**
@@ -8342,6 +8858,10 @@ export type GetAssetsByAssetIdFormatsByFormatIdData = {
 };
 
 export type GetAssetsByAssetIdFormatsByFormatIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -8550,6 +9070,16 @@ export type PostAssetsByAssetIdFormatsByFormatIdArchiveErrors = {
      */
     404: unknown;
     /**
+     * Transfers between different storage services must be allowed
+     * to pass through iconik (allow_host_transfer).
+     *
+     */
+    409: unknown;
+    /**
+     * Original and/or destination storage method not supported for archiving
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -8561,7 +9091,7 @@ export type PostAssetsByAssetIdFormatsByFormatIdArchiveError = PostAssetsByAsset
 
 export type PostAssetsByAssetIdFormatsByFormatIdArchiveResponses = {
     /**
-     * No body
+     * Archive queued
      */
     202: unknown;
 };
@@ -8601,7 +9131,7 @@ export type GetAssetsByAssetIdFormatsByFormatIdComponentsError = GetAssetsByAsse
 
 export type GetAssetsByAssetIdFormatsByFormatIdComponentsResponses = {
     /**
-     * Returns all formats associated with this asset
+     * Returns all components of this format
      */
     200: ComponentsSchema;
 };
@@ -8689,9 +9219,9 @@ export type DeleteAssetsByAssetIdFormatsByFormatIdComponentsByComponentIdError =
 
 export type DeleteAssetsByAssetIdFormatsByFormatIdComponentsByComponentIdResponses = {
     /**
-     * Returns all formats associated with this asset
+     * Component was deleted
      */
-    200: ComponentsSchema;
+    200: unknown;
     /**
      * No Content
      */
@@ -8736,15 +9266,18 @@ export type GetAssetsByAssetIdFormatsByFormatIdComponentsByComponentIdError = Ge
 
 export type GetAssetsByAssetIdFormatsByFormatIdComponentsByComponentIdResponses = {
     /**
-     * Returns all formats associated with this asset
+     * Returns a component of this format
      */
-    200: ComponentsSchema;
+    200: ComponentSchema;
 };
 
 export type GetAssetsByAssetIdFormatsByFormatIdComponentsByComponentIdResponse = GetAssetsByAssetIdFormatsByFormatIdComponentsByComponentIdResponses[keyof GetAssetsByAssetIdFormatsByFormatIdComponentsByComponentIdResponses];
 
 export type PutAssetsByAssetIdFormatsByFormatIdComponentsByComponentIdData = {
-    body?: never;
+    /**
+     * body
+     */
+    body: ComponentSchemaWritable;
     path: {
         asset_id: string;
         format_id: string;
@@ -8807,6 +9340,10 @@ export type GetAssetsByAssetIdFormatsByFormatIdFileSetsData = {
 
 export type GetAssetsByAssetIdFormatsByFormatIdFileSetsErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -8860,7 +9397,7 @@ export type GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesError = GetAssetsB
 
 export type GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesResponses = {
     /**
-     * Returns a files
+     * Returns file set sources
      */
     200: FileSetSourcesSchema;
 };
@@ -8895,9 +9432,9 @@ export type GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodErr
 
 export type GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponses = {
     /**
-     * Returns a files
+     * Returns file set sources
      */
-    200: FileSetsSchema;
+    200: FileSetSourcesSchema;
 };
 
 export type GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponse = GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponses[keyof GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponses];
@@ -8976,6 +9513,16 @@ export type PostAssetsByAssetIdFormatsByFormatIdRestoreErrors = {
      */
     404: unknown;
     /**
+     * Transfers between different storage services must be allowed
+     * to pass through iconik (allow_host_transfer).
+     *
+     */
+    409: unknown;
+    /**
+     * Original and/or destination storage method not supported for restoring
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -8987,7 +9534,7 @@ export type PostAssetsByAssetIdFormatsByFormatIdRestoreError = PostAssetsByAsset
 
 export type PostAssetsByAssetIdFormatsByFormatIdRestoreResponses = {
     /**
-     * No body
+     * Restore queued
      */
     202: unknown;
 };
@@ -9054,6 +9601,10 @@ export type GetAssetsByAssetIdFormatsByFormatIdStoragesByStorageIdFileSetsData =
 
 export type GetAssetsByAssetIdFormatsByFormatIdStoragesByStorageIdFileSetsErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -9106,11 +9657,19 @@ export type GetAssetsByAssetIdKeyframesData = {
          * If true return asset's keyframes for all versions
          */
         include_all_versions?: boolean;
+        /**
+         * Comma separated list of keyframe fields to return
+         */
+        fields?: string;
     };
     url: '/v1/assets/{asset_id}/keyframes/';
 };
 
 export type GetAssetsByAssetIdKeyframesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -9165,6 +9724,10 @@ export type PostAssetsByAssetIdKeyframesErrors = {
      */
     401: unknown;
     /**
+     * No matching storage exists
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -9205,7 +9768,7 @@ export type DeleteAssetsByAssetIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this asset don't exist
+     * Keyframe for this asset doesn't exist
      */
     404: unknown;
     /**
@@ -9242,17 +9805,25 @@ export type GetAssetsByAssetIdKeyframesByKeyframeIdData = {
          * Content type to add to the pre-signed upload url
          */
         content_type?: string;
+        /**
+         * Set to true to get a new upload url for the keyframe
+         */
+        generate_signed_post_url?: boolean;
     };
     url: '/v1/assets/{asset_id}/keyframes/{keyframe_id}/';
 };
 
 export type GetAssetsByAssetIdKeyframesByKeyframeIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
     /**
-     * Keyframe for this asset don't exist
+     * Keyframe for this asset doesn't exist
      */
     404: unknown;
     /**
@@ -9267,9 +9838,9 @@ export type GetAssetsByAssetIdKeyframesByKeyframeIdError = GetAssetsByAssetIdKey
 
 export type GetAssetsByAssetIdKeyframesByKeyframeIdResponses = {
     /**
-     * Returns all files associated with this asset
+     * Returns a keyframe associated with this asset
      */
-    200: FileSchema;
+    200: KeyframeSchema;
 };
 
 export type GetAssetsByAssetIdKeyframesByKeyframeIdResponse = GetAssetsByAssetIdKeyframesByKeyframeIdResponses[keyof GetAssetsByAssetIdKeyframesByKeyframeIdResponses];
@@ -9278,7 +9849,7 @@ export type PatchAssetsByAssetIdKeyframesByKeyframeIdData = {
     /**
      * body
      */
-    body: KeyframeCreateSchemaWritable;
+    body: KeyframeUpdateSchemaWritable;
     path: {
         asset_id: string;
         keyframe_id: string;
@@ -9297,7 +9868,7 @@ export type PatchAssetsByAssetIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this asset don't exist
+     * Keyframe for this asset doesn't exist
      */
     404: unknown;
     /**
@@ -9323,7 +9894,7 @@ export type PutAssetsByAssetIdKeyframesByKeyframeIdData = {
     /**
      * body
      */
-    body: KeyframeCreateSchemaWritable;
+    body: KeyframeUpdateSchemaWritable;
     path: {
         asset_id: string;
         keyframe_id: string;
@@ -9342,7 +9913,7 @@ export type PutAssetsByAssetIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this asset don't exist
+     * Keyframe for this asset doesn't exist
      */
     404: unknown;
     /**
@@ -9384,6 +9955,14 @@ export type DeleteAssetsByAssetIdKeyframesByKeyframeIdPublicErrors = {
      */
     401: unknown;
     /**
+     * Keyframe for this asset doesn't exist
+     */
+    404: unknown;
+    /**
+     * Not implemented for this storage method
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -9397,7 +9976,7 @@ export type DeleteAssetsByAssetIdKeyframesByKeyframeIdPublicResponses = {
     /**
      * Returns a keyframe that was updated
      */
-    201: KeyframeSchema;
+    200: KeyframeSchema;
     /**
      * No Content
      */
@@ -9426,6 +10005,14 @@ export type PostAssetsByAssetIdKeyframesByKeyframeIdPublicErrors = {
      */
     401: unknown;
     /**
+     * Keyframe for this asset doesn't exist
+     */
+    404: unknown;
+    /**
+     * Not implemented for this storage method
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -9439,7 +10026,7 @@ export type PostAssetsByAssetIdKeyframesByKeyframeIdPublicResponses = {
     /**
      * Returns a keyframe that was updated
      */
-    201: KeyframeSchema;
+    200: KeyframeSchema;
 };
 
 export type PostAssetsByAssetIdKeyframesByKeyframeIdPublicResponse = PostAssetsByAssetIdKeyframesByKeyframeIdPublicResponses[keyof PostAssetsByAssetIdKeyframesByKeyframeIdPublicResponses];
@@ -9471,6 +10058,10 @@ export type PostAssetsByAssetIdMethodByStorageMethodKeyframesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * No matching storage exists
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -9512,6 +10103,10 @@ export type PostAssetsByAssetIdMethodByStorageMethodProxiesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * No matching storage exists
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -9558,7 +10153,7 @@ export type GetAssetsByAssetIdProxiesData = {
          */
         bypass_url_cache?: boolean;
         /**
-         * If true return asset's keyframes for all versions
+         * If true return asset's proxies for all versions
          */
         include_all_versions?: boolean;
     };
@@ -9618,6 +10213,10 @@ export type PostAssetsByAssetIdProxiesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * No matching storage exists
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -9694,6 +10293,10 @@ export type GetAssetsByAssetIdProxiesByProxyIdData = {
          * Content type to add to the pre-signed upload url
          */
         content_type?: string;
+        /**
+         * Set to true to get a new upload url for the proxy
+         */
+        generate_signed_post_url?: boolean;
     };
     url: '/v1/assets/{asset_id}/proxies/{proxy_id}/';
 };
@@ -9847,9 +10450,9 @@ export type PutAssetsByAssetIdProxiesByProxyIdContainersErrors = {
      */
     401: unknown;
     /**
-     * media not ready for streaming
+     * Proxy for this asset doesn't exist
      */
-    425: unknown;
+    404: unknown;
     /**
      * Error response
      */
@@ -9862,7 +10465,7 @@ export type PutAssetsByAssetIdProxiesByProxyIdContainersError = PutAssetsByAsset
 
 export type PutAssetsByAssetIdProxiesByProxyIdContainersResponses = {
     /**
-     * Returns created proxy file
+     * Returns created proxy container
      */
     201: ProxyContainerSchema;
 };
@@ -9897,9 +10500,9 @@ export type PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesError
      */
     401: unknown;
     /**
-     * media not ready for streaming
+     * Proxy container doesn't exist
      */
-    425: unknown;
+    404: unknown;
     /**
      * Error response
      */
@@ -9914,7 +10517,7 @@ export type PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesRespo
     /**
      * Created Proxy File
      */
-    201: ProxyFileSchema;
+    201: FileSchema;
 };
 
 export type PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponse = PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponses[keyof PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponses];
@@ -10033,6 +10636,11 @@ export type GetAssetsByAssetIdProxiesByProxyIdDownloadUrlErrors = {
      */
     401: unknown;
     /**
+     * Download not permitted (asset is blocked or download is limited to specific groups)
+     *
+     */
+    403: unknown;
+    /**
      * Proxy for this asset doesn't exist
      */
     404: unknown;
@@ -10048,12 +10656,109 @@ export type GetAssetsByAssetIdProxiesByProxyIdDownloadUrlError = GetAssetsByAsse
 
 export type GetAssetsByAssetIdProxiesByProxyIdDownloadUrlResponses = {
     /**
-     * Returns proxy associated with this asset
+     * Returns proxy download url
      */
     200: ProxyDownloadUrlSchema;
 };
 
 export type GetAssetsByAssetIdProxiesByProxyIdDownloadUrlResponse = GetAssetsByAssetIdProxiesByProxyIdDownloadUrlResponses[keyof GetAssetsByAssetIdProxiesByProxyIdDownloadUrlResponses];
+
+export type GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlData = {
+    body?: never;
+    path: {
+        asset_id: string;
+        proxy_id: string;
+    };
+    query?: {
+        /**
+         * Resize, as type:width:height. The type is fit, fill, fill-down, force or auto, and a width or height of 0 keeps the aspect ratio. Example: fill:300:200
+         *
+         */
+        rs?: string;
+        /**
+         * Width in pixels, keeping the resize type. Example: 300
+         *
+         */
+        w?: number;
+        /**
+         * Height in pixels, keeping the resize type. Example: 200
+         *
+         */
+        h?: number;
+        /**
+         * Output quality from 1 to 100, for lossy formats such as JPEG and WebP. Example: 80
+         *
+         */
+        q?: number;
+        /**
+         * Output format, such as webp, avif, png or jpg. Example: webp
+         *
+         */
+        f?: string;
+        /**
+         * Gravity: the part of the image kept when cropping, such as ce (centre), no (top), sm (smart) or fp:0.25:0.75 (a focus point). Example: sm
+         *
+         */
+        g?: string;
+        /**
+         * 1 to return the image as an attachment. It's named as download_url names it, with the extension of the format returned, unless fn names it. This counts as a download. Example: 1
+         *
+         */
+        att?: string;
+        /**
+         * Filename for an attachment, without the extension, which imgproxy adds. Any characters, such as spaces or åäö: give the name itself, not encoded as imgproxy URLs take it. Example: my photo
+         *
+         */
+        fn?: string;
+    };
+    url: '/v1/assets/{asset_id}/proxies/{proxy_id}/imgproxy_url/';
+};
+
+export type GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlErrors = {
+    /**
+     * A query parameter isn't an allowed imgproxy option
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * The can_create_derivatives role is missing, watermarking or DRM applies, the proxy is only available through its manifest, the storage can't be read, or for an attachment, download isn't permitted
+     *
+     */
+    403: unknown;
+    /**
+     * The proxy doesn't exist for this asset, or isn't finished
+     */
+    404: unknown;
+    /**
+     * The proxy isn't an image imgproxy can read, is over its size limits, or is on a storage that can't give imgproxy a URL
+     *
+     */
+    422: unknown;
+    /**
+     * imgproxy URLs aren't set up on this system
+     */
+    501: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlError = GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlErrors[keyof GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlErrors];
+
+export type GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlResponses = {
+    /**
+     * Returns the imgproxy URL
+     */
+    200: ImgproxyUrlSchema;
+};
+
+export type GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlResponse = GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlResponses[keyof GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlResponses];
 
 export type PostAssetsByAssetIdProxiesByProxyIdKeyframesData = {
     /**
@@ -10123,6 +10828,10 @@ export type PostAssetsByAssetIdProxiesByProxyIdMultipartCleanupErrors = {
      */
     401: unknown;
     /**
+     * Proxy for this asset or its storage doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10171,6 +10880,10 @@ export type GetAssetsByAssetIdProxiesByProxyIdMultipartUrlErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Proxy for this asset or its storage doesn't exist, or upload_id is missing
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -10227,6 +10940,10 @@ export type GetAssetsByAssetIdProxiesByProxyIdMultipartUrlPartErrors = {
      */
     401: unknown;
     /**
+     * Proxy for this asset or its storage doesn't exist, the page does not exist, or parts_num or upload_id is missing
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10265,6 +10982,14 @@ export type DeleteAssetsByAssetIdProxiesByProxyIdPublicErrors = {
      */
     401: unknown;
     /**
+     * Proxy for this asset doesn't exist
+     */
+    404: unknown;
+    /**
+     * Not implemented for this storage method
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10278,7 +11003,7 @@ export type DeleteAssetsByAssetIdProxiesByProxyIdPublicResponses = {
     /**
      * Returns a proxy that was updated
      */
-    201: ProxySchema;
+    200: ProxySchema;
     /**
      * No Content
      */
@@ -10307,6 +11032,14 @@ export type PostAssetsByAssetIdProxiesByProxyIdPublicErrors = {
      */
     401: unknown;
     /**
+     * Proxy for this asset doesn't exist
+     */
+    404: unknown;
+    /**
+     * Not implemented for this storage method
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10320,7 +11053,7 @@ export type PostAssetsByAssetIdProxiesByProxyIdPublicResponses = {
     /**
      * Returns a proxy that was updated
      */
-    201: ProxySchema;
+    200: ProxySchema;
 };
 
 export type PostAssetsByAssetIdProxiesByProxyIdPublicResponse = PostAssetsByAssetIdProxiesByProxyIdPublicResponses[keyof PostAssetsByAssetIdProxiesByProxyIdPublicResponses];
@@ -10402,6 +11135,10 @@ export type GetAssetsByAssetIdSegmentsBySegmentIdAttachmentsData = {
          * ID of a last attachment on previous page
          */
         last_id?: string;
+        /**
+         * Comma separated list of attachment fields to return
+         */
+        fields?: string;
     };
     url: '/v1/assets/{asset_id}/segments/{segment_id}/attachments/';
 };
@@ -10458,7 +11195,7 @@ export type PostAssetsByAssetIdSegmentsBySegmentIdAttachmentsData = {
 
 export type PostAssetsByAssetIdSegmentsBySegmentIdAttachmentsErrors = {
     /**
-     * Bad request, or the segment is not a comment
+     * Bad request: the segment is not a comment, the file type is blocked or not allowed on this share, or the size is missing or over the limit
      */
     400: unknown;
     /**
@@ -10499,7 +11236,14 @@ export type DeleteAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdDat
         segment_id: string;
         attachment_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Set to false to not have the segment's has_attachments updated, or
+         * the segment reindexed, afterwards
+         *
+         */
+        reindex?: boolean;
+    };
     url: '/v1/assets/{asset_id}/segments/{segment_id}/attachments/{attachment_id}/';
 };
 
@@ -10548,18 +11292,18 @@ export type GetAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdData =
     };
     query?: {
         /**
-         * Set to attachment if you do not want a download link
+         * Set to attachment to force a download instead of inline display
          */
         content_disposition?: string;
-        /**
-         * Content type to add to the pre-signed upload url
-         */
-        content_type?: string;
     };
     url: '/v1/assets/{asset_id}/segments/{segment_id}/attachments/{attachment_id}/';
 };
 
 export type GetAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -10603,7 +11347,7 @@ export type PatchAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdData
 
 export type PatchAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdErrors = {
     /**
-     * Bad request
+     * Bad request: the file type is blocked or not allowed on this share, a CLOSED or FAILED attachment's status is changed by someone other than an admin, or, on closing the attachment, its file is missing or over the size limit (the attachment is then marked FAILED)
      */
     400: unknown;
     /**
@@ -10653,7 +11397,7 @@ export type PutAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdData =
 
 export type PutAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdErrors = {
     /**
-     * Bad request
+     * Bad request: the file type is blocked or not allowed on this share, a CLOSED or FAILED attachment's status is changed by someone other than an admin, or, on closing the attachment, its file is missing or over the size limit (the attachment is then marked FAILED)
      */
     400: unknown;
     /**
@@ -10706,6 +11450,10 @@ export type GetAssetsByAssetIdSubtitlesData = {
 };
 
 export type GetAssetsByAssetIdSubtitlesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -10766,7 +11514,7 @@ export type PostAssetsByAssetIdSubtitlesError = PostAssetsByAssetIdSubtitlesErro
 
 export type PostAssetsByAssetIdSubtitlesResponses = {
     /**
-     * Returns a format that was created for this asset
+     * Returns a subtitle that was created for this asset
      */
     201: SubtitleSchema;
 };
@@ -10784,6 +11532,10 @@ export type GetAssetsByAssetIdSubtitlesByLanguageCcData = {
 };
 
 export type GetAssetsByAssetIdSubtitlesByLanguageCcErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -10823,6 +11575,10 @@ export type GetAssetsByAssetIdSubtitlesByLanguageCcWebvttData = {
 
 export type GetAssetsByAssetIdSubtitlesByLanguageCcWebvttErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -10860,6 +11616,10 @@ export type GetAssetsByAssetIdSubtitlesByLanguageWebvttData = {
 };
 
 export type GetAssetsByAssetIdSubtitlesByLanguageWebvttErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -10899,6 +11659,10 @@ export type DeleteAssetsByAssetIdSubtitlesBySubtitleIdData = {
 
 export type DeleteAssetsByAssetIdSubtitlesBySubtitleIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -10936,6 +11700,10 @@ export type GetAssetsByAssetIdSubtitlesBySubtitleIdData = {
 };
 
 export type GetAssetsByAssetIdSubtitlesBySubtitleIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11065,6 +11833,10 @@ export type DeleteAssetsByAssetIdSubtitlesBySubtitleIdCcData = {
 
 export type DeleteAssetsByAssetIdSubtitlesBySubtitleIdCcErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -11112,6 +11884,10 @@ export type PostAssetsByAssetIdTemporaryFileSetsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Storage doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -11192,6 +11968,14 @@ export type GetAssetsByAssetIdTemporaryFileSetsByFileSetIdFilesData = {
 
 export type GetAssetsByAssetIdTemporaryFileSetsByFileSetIdFilesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * File set for this asset doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -11233,6 +12017,10 @@ export type PostAssetsByAssetIdTemporaryFilesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Storage doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -11357,18 +12145,22 @@ export type DeleteAssetsByAssetIdVersionsAllFileSetsData = {
     };
     query?: {
         /**
-         * The number of items for each page
+         * If true, keep source objects
          */
-        per_page?: number;
+        keep_source?: boolean;
         /**
-         * ID of a last file set on previous page
+         * If true, skips the recycle bin and purges the file sets immediately
          */
-        last_id?: string;
+        immediately?: boolean;
     };
     url: '/v1/assets/{asset_id}/versions/all/file_sets/';
 };
 
 export type DeleteAssetsByAssetIdVersionsAllFileSetsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11393,7 +12185,7 @@ export type DeleteAssetsByAssetIdVersionsAllFileSetsResponses = {
      */
     200: unknown;
     /**
-     * No Content
+     * Without body in case `immediately` or `keep_source` option was provided
      */
     204: void;
 };
@@ -11410,6 +12202,10 @@ export type DeleteAssetsByAssetIdVersionsAllFilesData = {
 };
 
 export type DeleteAssetsByAssetIdVersionsAllFilesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11447,11 +12243,19 @@ export type DeleteAssetsByAssetIdVersionsAllFormatsData = {
          * Permanently delete format without sending it to the Recycle Bin
          */
         immediately?: boolean;
+        /**
+         * If true, don't reindex the asset's formats after deletion
+         */
+        ignore_reindexing?: boolean;
     };
     url: '/v1/assets/{asset_id}/versions/all/formats/';
 };
 
 export type DeleteAssetsByAssetIdVersionsAllFormatsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11502,7 +12306,7 @@ export type DeleteAssetsByAssetIdVersionsAllKeyframesErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this asset don't exist
+     * Keyframe for this asset doesn't exist
      */
     404: unknown;
     /**
@@ -11576,6 +12380,10 @@ export type DeleteAssetsByAssetIdVersionsAllSubtitlesData = {
 
 export type DeleteAssetsByAssetIdVersionsAllSubtitlesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -11610,18 +12418,22 @@ export type DeleteAssetsByAssetIdVersionsByVersionIdFileSetsData = {
     };
     query?: {
         /**
-         * The number of items for each page
+         * If true, keep source objects
          */
-        per_page?: number;
+        keep_source?: boolean;
         /**
-         * ID of a last file set on previous page
+         * If true, skips the recycle bin and purges the file sets immediately
          */
-        last_id?: string;
+        immediately?: boolean;
     };
     url: '/v1/assets/{asset_id}/versions/{version_id}/file_sets/';
 };
 
 export type DeleteAssetsByAssetIdVersionsByVersionIdFileSetsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11646,7 +12458,7 @@ export type DeleteAssetsByAssetIdVersionsByVersionIdFileSetsResponses = {
      */
     200: unknown;
     /**
-     * No Content
+     * Without body in case `immediately` or `keep_source` option was provided
      */
     204: void;
 };
@@ -11672,11 +12484,19 @@ export type GetAssetsByAssetIdVersionsByVersionIdFileSetsData = {
          * Set to true if you need a total amount of files in a file set
          */
         file_count?: boolean;
+        /**
+         * If true, exclude archived file sets
+         */
+        skip_archived?: boolean;
     };
     url: '/v1/assets/{asset_id}/versions/{version_id}/file_sets/';
 };
 
 export type GetAssetsByAssetIdVersionsByVersionIdFileSetsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11716,6 +12536,10 @@ export type DeleteAssetsByAssetIdVersionsByVersionIdFilesData = {
 
 export type DeleteAssetsByAssetIdVersionsByVersionIdFilesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -11754,7 +12578,7 @@ export type GetAssetsByAssetIdVersionsByVersionIdFilesData = {
          */
         per_page?: number;
         /**
-         * Set to False if you do not need a URL, will slow things down otherwise
+         * Set to True if you do need a URL, this makes the request slower.
          */
         generate_signed_url?: boolean;
         /**
@@ -11766,11 +12590,19 @@ export type GetAssetsByAssetIdVersionsByVersionIdFilesData = {
          * ID of a last file on previous page
          */
         last_id?: string;
+        /**
+         * Comma separated list of file fields to return
+         */
+        fields?: string;
     };
     url: '/v1/assets/{asset_id}/versions/{version_id}/files/';
 };
 
 export type GetAssetsByAssetIdVersionsByVersionIdFilesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11809,11 +12641,19 @@ export type DeleteAssetsByAssetIdVersionsByVersionIdFormatsData = {
          * Permanently delete format without sending it to the Recycle Bin
          */
         immediately?: boolean;
+        /**
+         * If true, don't reindex the asset's formats after deletion
+         */
+        ignore_reindexing?: boolean;
     };
     url: '/v1/assets/{asset_id}/versions/{version_id}/formats/';
 };
 
 export type DeleteAssetsByAssetIdVersionsByVersionIdFormatsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11860,11 +12700,19 @@ export type GetAssetsByAssetIdVersionsByVersionIdFormatsData = {
          * ID of a last format on previous page
          */
         last_id?: string;
+        /**
+         * Comma separated list of format fields to return
+         */
+        fields?: string;
     };
     url: '/v1/assets/{asset_id}/versions/{version_id}/formats/';
 };
 
 export type GetAssetsByAssetIdVersionsByVersionIdFormatsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11914,7 +12762,7 @@ export type DeleteAssetsByAssetIdVersionsByVersionIdKeyframesErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this asset don't exist
+     * Keyframe for this asset doesn't exist
      */
     404: unknown;
     /**
@@ -11959,11 +12807,19 @@ export type GetAssetsByAssetIdVersionsByVersionIdKeyframesData = {
          * ID of a last keyframe on previous page
          */
         last_id?: string;
+        /**
+         * Comma separated list of keyframe fields to return
+         */
+        fields?: string;
     };
     url: '/v1/assets/{asset_id}/versions/{version_id}/keyframes/';
 };
 
 export type GetAssetsByAssetIdVersionsByVersionIdKeyframesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -12126,6 +12982,10 @@ export type GetAssetsByAssetIdVersionsByVersionIdProxiesByProxyIdByManifestTypeE
      */
     401: unknown;
     /**
+     * Proxy for this asset doesn't exist
+     */
+    404: unknown;
+    /**
      * media not ready for streaming
      */
     425: unknown;
@@ -12157,6 +13017,10 @@ export type DeleteAssetsByAssetIdVersionsByVersionIdSubtitlesData = {
 };
 
 export type DeleteAssetsByAssetIdVersionsByVersionIdSubtitlesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -12205,6 +13069,10 @@ export type GetAssetsByAssetIdVersionsByVersionIdSubtitlesData = {
 
 export type GetAssetsByAssetIdVersionsByVersionIdSubtitlesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -12244,6 +13112,10 @@ export type GetAssetsByAssetIdVersionsByVersionIdSubtitlesByLanguageCcWebvttData
 
 export type GetAssetsByAssetIdVersionsByVersionIdSubtitlesByLanguageCcWebvttErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -12282,6 +13154,10 @@ export type GetAssetsByAssetIdVersionsByVersionIdSubtitlesByLanguageWebvttData =
 };
 
 export type GetAssetsByAssetIdVersionsByVersionIdSubtitlesByLanguageWebvttErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -12366,6 +13242,10 @@ export type GetAssetsByAssetIdWatermarkMatchesData = {
 
 export type GetAssetsByAssetIdWatermarkMatchesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Unauthorized
      */
     401: unknown;
@@ -12398,7 +13278,7 @@ export type PostCollectionsByCollectionIdCustomKeyframeByPosterIdData = {
     };
     query?: {
         /**
-         * set to false to keep current custom_poster and custom_keyframe on asset
+         * set to false to keep current custom_poster and custom_keyframe on collection
          */
         overwrite?: boolean;
     };
@@ -12461,6 +13341,10 @@ export type PostCollectionsByCollectionIdExportLocationsByExportLocationIdErrors
      */
     401: unknown;
     /**
+     * Export location or storage not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -12500,6 +13384,10 @@ export type GetCollectionsByCollectionIdKeyframesData = {
 };
 
 export type GetCollectionsByCollectionIdKeyframesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -12548,6 +13436,10 @@ export type PostCollectionsByCollectionIdKeyframesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Storage not found
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -12600,7 +13492,7 @@ export type PostCollectionsByCollectionIdKeyframesCopyError = PostCollectionsByC
 
 export type PostCollectionsByCollectionIdKeyframesCopyResponses = {
     /**
-     * Returns all keyframe that were created for this collection
+     * Returns the IDs of the copied custom poster and custom keyframe
      */
     201: CollectionCopyKeyframesResponseSchema;
 };
@@ -12618,6 +13510,12 @@ export type DeleteCollectionsByCollectionIdKeyframesByKeyframeIdData = {
          * set to true to force a regeneration of default keyframes
          */
         regenerate_keyframes?: boolean;
+        /**
+         * set to false to keep custom_poster and custom_keyframe on collection
+         * when deleting its custom keyframe
+         *
+         */
+        update_collection?: boolean;
     };
     url: '/v1/collections/{collection_id}/keyframes/{keyframe_id}/';
 };
@@ -12632,7 +13530,7 @@ export type DeleteCollectionsByCollectionIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this collection don't exist
+     * Keyframe for this collection doesn't exist
      */
     404: unknown;
     /**
@@ -12666,11 +13564,15 @@ export type GetCollectionsByCollectionIdKeyframesByKeyframeIdData = {
 
 export type GetCollectionsByCollectionIdKeyframesByKeyframeIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
     /**
-     * Keyframe for this collection don't exist
+     * Keyframe for this collection doesn't exist
      */
     404: unknown;
     /**
@@ -12696,7 +13598,7 @@ export type PatchCollectionsByCollectionIdKeyframesByKeyframeIdData = {
     /**
      * body
      */
-    body: CollectionKeyframeSchemaWritable;
+    body: CollectionKeyframeUpdateSchemaWritable;
     path: {
         collection_id: string;
         keyframe_id: string;
@@ -12715,7 +13617,7 @@ export type PatchCollectionsByCollectionIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this collection don't exist
+     * Keyframe for this collection doesn't exist
      */
     404: unknown;
     /**
@@ -12741,7 +13643,7 @@ export type PutCollectionsByCollectionIdKeyframesByKeyframeIdData = {
     /**
      * body
      */
-    body: CollectionKeyframeSchemaWritable;
+    body: CollectionKeyframeUpdateSchemaWritable;
     path: {
         collection_id: string;
         keyframe_id: string;
@@ -12760,7 +13662,7 @@ export type PutCollectionsByCollectionIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this collection don't exist
+     * Keyframe for this collection doesn't exist
      */
     404: unknown;
     /**
@@ -12801,6 +13703,10 @@ export type DeleteDeleteQueueFileSetsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -12857,6 +13763,10 @@ export type GetDeleteQueueFileSetsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -12973,6 +13883,10 @@ export type DeleteDeleteQueueFormatsErrors = {
      */
     401: unknown;
     /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13028,6 +13942,10 @@ export type GetDeleteQueueFormatsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -13202,15 +14120,27 @@ export type GetExportLocationsData = {
          * A comma separated list of fieldnames with order. For example - name,asc;id,desc
          */
         sort?: string;
+        /**
+         * Which page number to fetch
+         */
+        page?: number;
     };
     url: '/v1/export_locations/';
 };
 
 export type GetExportLocationsErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Requested page does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -13250,6 +14180,10 @@ export type PostExportLocationsErrors = {
      */
     401: unknown;
     /**
+     * Storage doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13278,6 +14212,10 @@ export type DeleteExportLocationsByExportLocationIdData = {
 };
 
 export type DeleteExportLocationsByExportLocationIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -13316,6 +14254,10 @@ export type GetExportLocationsByExportLocationIdData = {
 
 export type GetExportLocationsByExportLocationIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -13335,7 +14277,7 @@ export type GetExportLocationsByExportLocationIdError = GetExportLocationsByExpo
 
 export type GetExportLocationsByExportLocationIdResponses = {
     /**
-     * Returns a export_location
+     * Returns an export_location
      */
     200: ExportLocationSchema;
 };
@@ -13363,6 +14305,10 @@ export type PatchExportLocationsByExportLocationIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * ExportLocation or storage doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -13403,6 +14349,10 @@ export type PutExportLocationsByExportLocationIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * ExportLocation or storage doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -13449,6 +14399,10 @@ export type PostExportLocationsByExportLocationIdBulkExportErrors = {
      */
     401: unknown;
     /**
+     * Export location or storage not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13467,11 +14421,9 @@ export type PostExportLocationsByExportLocationIdBulkExportResponses = {
 
 export type PostExportLocationsByExportLocationIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexExportLocationSchema;
     path: {
         export_location_id: string;
     };
@@ -13481,9 +14433,17 @@ export type PostExportLocationsByExportLocationIdReindexData = {
 
 export type PostExportLocationsByExportLocationIdReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * ExportLocation doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -13535,6 +14495,10 @@ export type PostExportsTemporaryFileSetsByFileSetIdStoragesByStorageIdErrors = {
      */
     404: unknown;
     /**
+     * Source and destination storages are the same
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13566,6 +14530,10 @@ export type GetFileSetsByFileSetIdFilesData = {
 };
 
 export type GetFileSetsByFileSetIdFilesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Error response
      */
@@ -13625,8 +14593,13 @@ export type PostFileSetsByFileSetIdStoragesByStorageIdErrors = {
     404: unknown;
     /**
      * File set with same components already exists on storage.
+     *
      */
     409: unknown;
+    /**
+     * Source and/or destination storage methods are not supported for transfers
+     */
+    501: unknown;
     /**
      * Error response
      */
@@ -13657,6 +14630,10 @@ export type DeleteFileSetsByFileSetIdTransfersFromByStorageIdData = {
 };
 
 export type DeleteFileSetsByFileSetIdTransfersFromByStorageIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Transfer job does not exist
      */
@@ -13693,6 +14670,10 @@ export type DeleteFileSetsByFileSetIdTransfersToByStorageIdData = {
 };
 
 export type DeleteFileSetsByFileSetIdTransfersToByStorageIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Transfer job does not exist
      */
@@ -13733,9 +14714,17 @@ export type GetFilesChecksumByChecksumData = {
 
 export type GetFilesChecksumByChecksumErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Files with this checksum don't exist
      */
@@ -13752,7 +14741,7 @@ export type GetFilesChecksumByChecksumError = GetFilesChecksumByChecksumErrors[k
 
 export type GetFilesChecksumByChecksumResponses = {
     /**
-     * Returns all files that has specified checksum
+     * Returns all files that have the specified checksum
      */
     200: FilesSchema;
 };
@@ -13771,6 +14760,10 @@ export type DeleteFilesMissingStoragesByStorageIdData = {
 };
 
 export type DeleteFilesMissingStoragesByStorageIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -13818,9 +14811,17 @@ export type PostFilesStoragesByStorageIdData = {
 
 export type PostFilesStoragesByStorageIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * File doesn't exist
      */
@@ -13863,6 +14864,10 @@ export type PostFilesUploadErrors = {
      */
     403: unknown;
     /**
+     * Storage not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13890,6 +14895,10 @@ export type DeleteFilesByFileIdDeletionsFromByStorageIdData = {
 };
 
 export type DeleteFilesByFileIdDeletionsFromByStorageIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Deletion job does not exist
      */
@@ -13943,13 +14952,18 @@ export type PostFormatsByFormatIdStoragesByStorageIdErrors = {
      */
     403: unknown;
     /**
-     * File set or storage not found
+     * Format, file sets or storage not found
      */
     404: unknown;
     /**
-     * File set with same components already exists on storage.
+     * Format is already on the storage.
+     *
      */
     409: unknown;
+    /**
+     * Source and/or destination storage methods are not supported for transfers
+     */
+    501: unknown;
     /**
      * Error response
      */
@@ -14083,6 +15097,10 @@ export type GetLogosData = {
 
 export type GetLogosErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -14125,6 +15143,10 @@ export type PostLogosErrors = {
      */
     401: unknown;
     /**
+     * Logo storage not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -14153,6 +15175,10 @@ export type DeleteLogosByLogoIdData = {
 };
 
 export type DeleteLogosByLogoIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -14185,11 +15211,20 @@ export type GetLogosByLogoIdData = {
     path: {
         logo_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Set to false if you don't need a URL, will speed things up
+         */
+        generate_signed_url?: boolean;
+    };
     url: '/v1/logos/{logo_id}/';
 };
 
 export type GetLogosByLogoIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -14261,6 +15296,51 @@ export type PatchLogosByLogoIdResponses = {
 
 export type PatchLogosByLogoIdResponse = PatchLogosByLogoIdResponses[keyof PatchLogosByLogoIdResponses];
 
+export type PutMultipartGcsComposeData = {
+    /**
+     * Component objects to concatenate
+     */
+    body: Blob | File;
+    path?: never;
+    query: {
+        /**
+         * Compose capability token, as issued in compose_url
+         */
+        token: string;
+    };
+    url: '/v1/multipart/gcs/compose/';
+};
+
+export type PutMultipartGcsComposeErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    403: unknown;
+    /**
+     * Object is missing
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutMultipartGcsComposeError = PutMultipartGcsComposeErrors[keyof PutMultipartGcsComposeErrors];
+
+export type PutMultipartGcsComposeResponses = {
+    /**
+     * Without body
+     */
+    200: unknown;
+};
+
 export type GetPlaylistsByPlaylistIdKeyframesData = {
     body?: never;
     path: {
@@ -14284,6 +15364,10 @@ export type GetPlaylistsByPlaylistIdKeyframesData = {
 };
 
 export type GetPlaylistsByPlaylistIdKeyframesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -14333,6 +15417,10 @@ export type PostPlaylistsByPlaylistIdKeyframesErrors = {
      */
     401: unknown;
     /**
+     * Storage not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -14362,6 +15450,12 @@ export type DeletePlaylistsByPlaylistIdKeyframesByKeyframeIdData = {
          * set to true to force a regeneration of default keyframes
          */
         regenerate_keyframes?: boolean;
+        /**
+         * set to false to keep custom_poster and custom_keyframe on playlist
+         * when deleting its custom keyframe
+         *
+         */
+        update_playlist?: boolean;
     };
     url: '/v1/playlists/{playlist_id}/keyframes/{keyframe_id}/';
 };
@@ -14376,7 +15470,7 @@ export type DeletePlaylistsByPlaylistIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this playlist don't exist
+     * Keyframe for this playlist doesn't exist
      */
     404: unknown;
     /**
@@ -14410,11 +15504,15 @@ export type GetPlaylistsByPlaylistIdKeyframesByKeyframeIdData = {
 
 export type GetPlaylistsByPlaylistIdKeyframesByKeyframeIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
     /**
-     * Keyframe for this playlist don't exist
+     * Keyframe for this playlist doesn't exist
      */
     404: unknown;
     /**
@@ -14440,7 +15538,7 @@ export type PatchPlaylistsByPlaylistIdKeyframesByKeyframeIdData = {
     /**
      * body
      */
-    body: PlaylistKeyframeSchemaWritable;
+    body: PlaylistKeyframeUpdateSchemaWritable;
     path: {
         playlist_id: string;
         keyframe_id: string;
@@ -14459,7 +15557,7 @@ export type PatchPlaylistsByPlaylistIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this playlist don't exist
+     * Keyframe for this playlist doesn't exist
      */
     404: unknown;
     /**
@@ -14485,7 +15583,7 @@ export type PutPlaylistsByPlaylistIdKeyframesByKeyframeIdData = {
     /**
      * body
      */
-    body: PlaylistKeyframeSchemaWritable;
+    body: PlaylistKeyframeUpdateSchemaWritable;
     path: {
         playlist_id: string;
         keyframe_id: string;
@@ -14504,7 +15602,7 @@ export type PutPlaylistsByPlaylistIdKeyframesByKeyframeIdErrors = {
      */
     401: unknown;
     /**
-     * Keyframe for this playlist don't exist
+     * Keyframe for this playlist doesn't exist
      */
     404: unknown;
     /**
@@ -14526,6 +15624,234 @@ export type PutPlaylistsByPlaylistIdKeyframesByKeyframeIdResponses = {
 
 export type PutPlaylistsByPlaylistIdKeyframesByKeyframeIdResponse = PutPlaylistsByPlaylistIdKeyframesByKeyframeIdResponses[keyof PutPlaylistsByPlaylistIdKeyframesByKeyframeIdResponses];
 
+export type PostSearchCriteriaAssetsBulkKeyframesData = {
+    /**
+     * body
+     */
+    body: SearchBulkTranscodeSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/search_criteria/assets/bulk/keyframes/';
+};
+
+export type PostSearchCriteriaAssetsBulkKeyframesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaAssetsBulkKeyframesError = PostSearchCriteriaAssetsBulkKeyframesErrors[keyof PostSearchCriteriaAssetsBulkKeyframesErrors];
+
+export type PostSearchCriteriaAssetsBulkKeyframesResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
+
+export type PostSearchCriteriaFormatsByFormatNameArchiveBulkData = {
+    /**
+     * body
+     */
+    body: SearchBulkFilesetArchiveSchema;
+    path: {
+        format_name: string;
+    };
+    query?: {
+        /**
+         * Enable transfer through iconik host (creates egress)
+         */
+        allow_host_transfer?: boolean;
+    };
+    url: '/v1/search_criteria/formats/{format_name}/archive/bulk/';
+};
+
+export type PostSearchCriteriaFormatsByFormatNameArchiveBulkErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Storage not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaFormatsByFormatNameArchiveBulkError = PostSearchCriteriaFormatsByFormatNameArchiveBulkErrors[keyof PostSearchCriteriaFormatsByFormatNameArchiveBulkErrors];
+
+export type PostSearchCriteriaFormatsByFormatNameArchiveBulkResponses = {
+    /**
+     * Archive job created
+     */
+    202: unknown;
+};
+
+export type PostSearchCriteriaFormatsByFormatNameRestoreBulkData = {
+    /**
+     * body
+     */
+    body: SearchBulkFilesetRestoreSchema;
+    path: {
+        format_name: string;
+    };
+    query?: {
+        /**
+         * Enable transfer through iconik host (creates egress)
+         */
+        allow_host_transfer?: boolean;
+    };
+    url: '/v1/search_criteria/formats/{format_name}/restore/bulk/';
+};
+
+export type PostSearchCriteriaFormatsByFormatNameRestoreBulkErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Storage not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaFormatsByFormatNameRestoreBulkError = PostSearchCriteriaFormatsByFormatNameRestoreBulkErrors[keyof PostSearchCriteriaFormatsByFormatNameRestoreBulkErrors];
+
+export type PostSearchCriteriaFormatsByFormatNameRestoreBulkResponses = {
+    /**
+     * Restore job created
+     */
+    202: unknown;
+};
+
+export type PostSearchCriteriaStoragesByStorageIdBulkData = {
+    /**
+     * body
+     */
+    body: SearchBulkTransferToStorageSchema;
+    path: {
+        /**
+         * Destination storage_id
+         */
+        storage_id: string;
+    };
+    query?: {
+        /**
+         * Enable transfer through iconik host (creates egress)
+         */
+        allow_host_transfer?: boolean;
+    };
+    url: '/v1/search_criteria/storages/{storage_id}/bulk/';
+};
+
+export type PostSearchCriteriaStoragesByStorageIdBulkErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Storage not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaStoragesByStorageIdBulkError = PostSearchCriteriaStoragesByStorageIdBulkErrors[keyof PostSearchCriteriaStoragesByStorageIdBulkErrors];
+
+export type PostSearchCriteriaStoragesByStorageIdBulkResponses = {
+    /**
+     * Copy job created
+     */
+    202: unknown;
+};
+
+export type DeleteSearchCriteriaStoragesByStorageIdFilesData = {
+    /**
+     * body
+     */
+    body: SearchStorageFilesDeleteBulkSchema;
+    path: {
+        storage_id: string;
+    };
+    query?: never;
+    url: '/v1/search_criteria/storages/{storage_id}/files/';
+};
+
+export type DeleteSearchCriteriaStoragesByStorageIdFilesErrors = {
+    /**
+     * Bad request, or the search has no results or too many results
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteSearchCriteriaStoragesByStorageIdFilesError = DeleteSearchCriteriaStoragesByStorageIdFilesErrors[keyof DeleteSearchCriteriaStoragesByStorageIdFilesErrors];
+
+export type DeleteSearchCriteriaStoragesByStorageIdFilesResponses = {
+    /**
+     * Delete job created
+     */
+    202: unknown;
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type DeleteSearchCriteriaStoragesByStorageIdFilesResponse = DeleteSearchCriteriaStoragesByStorageIdFilesResponses[keyof DeleteSearchCriteriaStoragesByStorageIdFilesResponses];
+
 export type GetSharesStoragesByStorageIdFilesData = {
     body?: never;
     path: {
@@ -14543,9 +15869,17 @@ export type GetSharesStoragesByStorageIdFilesData = {
 
 export type GetSharesStoragesByStorageIdFilesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Can only be used on shares
+     */
+    403: unknown;
     /**
      * No files found
      */
@@ -14564,10 +15898,8 @@ export type GetSharesStoragesByStorageIdFilesResponses = {
     /**
      * File exists
      */
-    204: void;
+    200: unknown;
 };
-
-export type GetSharesStoragesByStorageIdFilesResponse = GetSharesStoragesByStorageIdFilesResponses[keyof GetSharesStoragesByStorageIdFilesResponses];
 
 export type GetStorageGatewayClustersData = {
     body?: never;
@@ -14594,9 +15926,17 @@ export type GetStorageGatewayClustersData = {
 
 export type GetStorageGatewayClustersErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -14636,6 +15976,18 @@ export type PostStorageGatewayClustersErrors = {
      */
     401: unknown;
     /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
+    /**
+     * Storage does not exist
+     */
+    404: unknown;
+    /**
+     * Cluster limit reached, or the limit could not be validated (retry)
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -14669,6 +16021,10 @@ export type DeleteStorageGatewayClustersByClusterIdErrors = {
      */
     401: unknown;
     /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
+    /**
      * Cluster doesn't exist
      */
     404: unknown;
@@ -14699,6 +16055,10 @@ export type GetStorageGatewayClustersByClusterIdData = {
     query?: {
         view_nodes?: boolean;
         view_stats?: boolean;
+        /**
+         * Include the decrypted database connection URI in the response
+         */
+        get_connection_uri?: boolean;
     };
     url: '/v1/storage_gateway_clusters/{cluster_id}/';
 };
@@ -14708,6 +16068,10 @@ export type GetStorageGatewayClustersByClusterIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Cluster doesn't exist
      */
@@ -14753,6 +16117,10 @@ export type PatchStorageGatewayClustersByClusterIdErrors = {
      */
     401: unknown;
     /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
+    /**
      * Cluster doesn't exist
      */
     404: unknown;
@@ -14796,6 +16164,10 @@ export type PutStorageGatewayClustersByClusterIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Cluster doesn't exist
      */
@@ -14843,9 +16215,17 @@ export type GetStorageGatewaysData = {
 
 export type GetStorageGatewaysErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -14884,6 +16264,18 @@ export type PostStorageGatewaysErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
+    /**
+     * Storage does not exist
+     */
+    404: unknown;
+    /**
+     * Node limit reached, or the limit could not be validated (retry)
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -14925,6 +16317,10 @@ export type GetStorageGatewaysTelemetryErrors = {
      */
     401: unknown;
     /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -14954,9 +16350,17 @@ export type GetStorageGatewaysTelemetryByWorkerIdData = {
 
 export type GetStorageGatewaysTelemetryByWorkerIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Telemetry doesn't exist
      */
@@ -14991,9 +16395,17 @@ export type DeleteStorageGatewaysByStorageGatewayIdData = {
 
 export type DeleteStorageGatewaysByStorageGatewayIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Storage gateway doesn't exist
      */
@@ -15028,9 +16440,17 @@ export type GetStorageGatewaysByStorageGatewayIdData = {
 
 export type GetStorageGatewaysByStorageGatewayIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Storage gateway doesn't exist
      */
@@ -15076,6 +16496,10 @@ export type PatchStorageGatewaysByStorageGatewayIdErrors = {
      */
     401: unknown;
     /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
+    /**
      * Storage gateway doesn't exist
      */
     404: unknown;
@@ -15119,6 +16543,10 @@ export type PutStorageGatewaysByStorageGatewayIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Storage gateway doesn't exist
      */
@@ -15209,9 +16637,17 @@ export type GetStorageGatewaysByStorageGatewayIdTelemetryData = {
 
 export type GetStorageGatewaysByStorageGatewayIdTelemetryErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Storage gateway doesn't exist
      */
@@ -15256,6 +16692,10 @@ export type PostStorageGatewaysByStorageGatewayIdTelemetryErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Forbidden - requires admin, or ISG PRO is not enabled
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -15331,6 +16771,10 @@ export type GetStoragesData = {
 
 export type GetStoragesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -15373,6 +16817,15 @@ export type PostStoragesErrors = {
      */
     401: unknown;
     /**
+     * The DROPBOX feature is not enabled for the domain, purpose is 'faces', or creating a system storage without being a Super Admin
+     *
+     */
+    403: unknown;
+    /**
+     * Storage with this name already exists
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -15386,10 +16839,98 @@ export type PostStoragesResponses = {
     /**
      * Returns a created storage entry
      */
-    201: StorageSchema;
+    201: StorageReadSchema;
 };
 
 export type PostStoragesResponse = PostStoragesResponses[keyof PostStoragesResponses];
+
+export type GetStoragesDropboxOauthData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/storages/dropbox/oauth/';
+};
+
+export type GetStoragesDropboxOauthErrors = {
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetStoragesDropboxOauthError = GetStoragesDropboxOauthErrors[keyof GetStoragesDropboxOauthErrors];
+
+export type GetStoragesDropboxOauthResponses = {
+    /**
+     * The Dropbox OAuth parameters
+     */
+    200: unknown;
+};
+
+export type GetStoragesDropboxWebhookData = {
+    body?: never;
+    path?: never;
+    query: {
+        challenge: string;
+    };
+    url: '/v1/storages/dropbox/webhook/';
+};
+
+export type GetStoragesDropboxWebhookErrors = {
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetStoragesDropboxWebhookError = GetStoragesDropboxWebhookErrors[keyof GetStoragesDropboxWebhookErrors];
+
+export type GetStoragesDropboxWebhookResponses = {
+    /**
+     * The challenge, echoed back as text/plain
+     */
+    200: unknown;
+};
+
+export type PostStoragesDropboxWebhookData = {
+    body?: never;
+    headers: {
+        'X-Dropbox-Signature': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/storages/dropbox/webhook/';
+};
+
+export type PostStoragesDropboxWebhookErrors = {
+    /**
+     * Malformed notification body
+     */
+    400: unknown;
+    /**
+     * Signature is missing or invalid
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostStoragesDropboxWebhookError = PostStoragesDropboxWebhookErrors[keyof PostStoragesDropboxWebhookErrors];
+
+export type PostStoragesDropboxWebhookResponses = {
+    /**
+     * Notification accepted
+     */
+    200: unknown;
+};
 
 export type PostStoragesFilesReindexData = {
     /**
@@ -15442,10 +16983,6 @@ export type GetStoragesIsgLatestVersionErrors = {
      */
     401: unknown;
     /**
-     * Storage does not exist
-     */
-    404: unknown;
-    /**
      * Error response
      */
     default: {
@@ -15478,6 +17015,10 @@ export type GetStoragesMatchingByPurposeData = {
 };
 
 export type GetStoragesMatchingByPurposeErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -15516,6 +17057,10 @@ export type GetStoragesMatchingByPurposeMethodByMethodData = {
 };
 
 export type GetStoragesMatchingByPurposeMethodByMethodErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -15597,6 +17142,14 @@ export type PostStoragesSwapErrors = {
      */
     401: unknown;
     /**
+     * Permission denied, only for SuperAdmins
+     */
+    403: unknown;
+    /**
+     * Storage doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -15608,7 +17161,7 @@ export type PostStoragesSwapError = PostStoragesSwapErrors[keyof PostStoragesSwa
 
 export type PostStoragesSwapResponses = {
     /**
-     * Scan started
+     * Storages swapped
      */
     201: unknown;
 };
@@ -15677,10 +17230,6 @@ export type PostStoragesVerificationsPermissionsErrors = {
      * Token is invalid
      */
     401: unknown;
-    /**
-     * Storage does not exist
-     */
-    404: unknown;
     /**
      * Not implemented
      */
@@ -15770,9 +17319,17 @@ export type DeleteStoragesByStorageIdData = {
 
 export type DeleteStoragesByStorageIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Editing system storages is only for Super Admins
+     */
+    403: unknown;
     /**
      * Storage doesn't exist
      */
@@ -15807,6 +17364,10 @@ export type GetStoragesByStorageIdData = {
 
 export type GetStoragesByStorageIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -15828,7 +17389,7 @@ export type GetStoragesByStorageIdResponses = {
     /**
      * Returns a storage
      */
-    200: StorageSchema;
+    200: StorageReadSchema;
 };
 
 export type GetStoragesByStorageIdResponse = GetStoragesByStorageIdResponses[keyof GetStoragesByStorageIdResponses];
@@ -15841,7 +17402,12 @@ export type PatchStoragesByStorageIdData = {
     path: {
         storage_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Send a restart event to the storage gateway (file storages only)
+         */
+        send_storage_gateway_event?: boolean;
+    };
     url: '/v1/storages/{storage_id}/';
 };
 
@@ -15854,6 +17420,19 @@ export type PatchStoragesByStorageIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * The DROPBOX feature is not enabled for the domain, purpose is 'faces', or editing a system storage without being a Super Admin
+     *
+     */
+    403: unknown;
+    /**
+     * Storage doesn't exist
+     */
+    404: unknown;
+    /**
+     * Storage with this name already exists
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -15881,7 +17460,12 @@ export type PutStoragesByStorageIdData = {
     path: {
         storage_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Send a restart event to the storage gateway (file storages only)
+         */
+        send_storage_gateway_event?: boolean;
+    };
     url: '/v1/storages/{storage_id}/';
 };
 
@@ -15894,6 +17478,19 @@ export type PutStoragesByStorageIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * The DROPBOX feature is not enabled for the domain, purpose is 'faces', or editing a system storage without being a Super Admin
+     *
+     */
+    403: unknown;
+    /**
+     * Storage doesn't exist
+     */
+    404: unknown;
+    /**
+     * Storage with this name already exists
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -15923,6 +17520,10 @@ export type DeleteStoragesByStorageIdAutoScanData = {
 };
 
 export type DeleteStoragesByStorageIdAutoScanErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -15960,6 +17561,10 @@ export type GetStoragesByStorageIdAutoScanData = {
 };
 
 export type GetStoragesByStorageIdAutoScanErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -16001,6 +17606,10 @@ export type PostStoragesByStorageIdAutoScanData = {
 
 export type PostStoragesByStorageIdAutoScanErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -16022,7 +17631,7 @@ export type PostStoragesByStorageIdAutoScanResponses = {
     /**
      * Storage auto scan enabled
      */
-    200: StorageAutoScanSchema;
+    201: StorageAutoScanSchema;
 };
 
 export type PostStoragesByStorageIdAutoScanResponse = PostStoragesByStorageIdAutoScanResponses[keyof PostStoragesByStorageIdAutoScanResponses];
@@ -16096,6 +17705,10 @@ export type DeleteStoragesByStorageIdDefaultErrors = {
      */
     401: unknown;
     /**
+     * Storage doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -16133,6 +17746,10 @@ export type PostStoragesByStorageIdDefaultErrors = {
      */
     401: unknown;
     /**
+     * Storage doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -16169,6 +17786,10 @@ export type GetStoragesByStorageIdDeletionsData = {
 
 export type GetStoragesByStorageIdDeletionsErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Error response
      */
     default: {
@@ -16198,6 +17819,10 @@ export type DeleteStoragesByStorageIdDeletionsByDeletionIdData = {
 };
 
 export type DeleteStoragesByStorageIdDeletionsByDeletionIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Deletion job does not exist
      */
@@ -16240,6 +17865,10 @@ export type GetStoragesByStorageIdDeletionsFromData = {
 };
 
 export type GetStoragesByStorageIdDeletionsFromErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Error response
      */
@@ -16293,11 +17922,31 @@ export type DeleteStoragesByStorageIdFilesData = {
          * Filter by date_modified
          */
         date_modified?: string;
+        /**
+         * Filter by original_name
+         */
+        original_name?: string;
+        /**
+         * Filter by size
+         */
+        size?: string;
+        /**
+         * Filter by asset_id
+         */
+        asset_id?: string;
+        /**
+         * Filter by format_id
+         */
+        format_id?: string;
     };
     url: '/v1/storages/{storage_id}/files/';
 };
 
 export type DeleteStoragesByStorageIdFilesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -16318,11 +17967,7 @@ export type DeleteStoragesByStorageIdFilesError = DeleteStoragesByStorageIdFiles
 
 export type DeleteStoragesByStorageIdFilesResponses = {
     /**
-     * Returns files
-     */
-    200: FilesElasticSchema;
-    /**
-     * No Content
+     * Without body
      */
     204: void;
 };
@@ -16383,11 +18028,35 @@ export type GetStoragesByStorageIdFilesData = {
          * Filter by date_modified
          */
         date_modified?: string;
+        /**
+         * Filter by original_name
+         */
+        original_name?: string;
+        /**
+         * Filter by size
+         */
+        size?: string;
+        /**
+         * Filter by asset_id
+         */
+        asset_id?: string;
+        /**
+         * Filter by format_id
+         */
+        format_id?: string;
+        /**
+         * Include the statuses of the parent file sets and formats
+         */
+        include_parent_statuses?: boolean;
     };
     url: '/v1/storages/{storage_id}/files/';
 };
 
 export type GetStoragesByStorageIdFilesErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -16467,7 +18136,7 @@ export type PostStoragesByStorageIdFilesData = {
     /**
      * body
      */
-    body: FileBaseSchemaWritable;
+    body: StorageFileSchemaWritable;
     path: {
         storage_id: string;
     };
@@ -16567,6 +18236,10 @@ export type PostStoragesByStorageIdFilesReindexData = {
 
 export type PostStoragesByStorageIdFilesReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -16589,11 +18262,9 @@ export type PostStoragesByStorageIdFilesReindexResponses = {
 
 export type PostStoragesByStorageIdFilesByFileIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexStorageSchema;
     path: {
         storage_id: string;
         file_id: string;
@@ -16603,6 +18274,10 @@ export type PostStoragesByStorageIdFilesByFileIdReindexData = {
 };
 
 export type PostStoragesByStorageIdFilesByFileIdReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -16619,7 +18294,7 @@ export type PostStoragesByStorageIdFilesByFileIdReindexError = PostStoragesBySto
 
 export type PostStoragesByStorageIdFilesByFileIdReindexResponses = {
     /**
-     * ID and status of the job
+     * Reindexing scheduled
      */
     201: unknown;
 };
@@ -16660,7 +18335,7 @@ export type GetStoragesByStorageIdGatewayEventsError = GetStoragesByStorageIdGat
 
 export type GetStoragesByStorageIdGatewayEventsResponses = {
     /**
-     * Returns a gateway storage events
+     * Returns gateway storage events
      */
     200: IconikStorageGatewayEventsSchema;
 };
@@ -16688,6 +18363,10 @@ export type PostStoragesByStorageIdGatewayEventsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Storage write permission is required to create this event type
+     */
+    403: unknown;
     /**
      * No matching storage exists
      */
@@ -16770,6 +18449,10 @@ export type DeleteStoragesByStorageIdGatewayEventsByEventIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Event doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -16867,10 +18550,12 @@ export type PutStoragesByStorageIdGatewayReportError = PutStoragesByStorageIdGat
 
 export type PutStoragesByStorageIdGatewayReportResponses = {
     /**
-     * Returns empty dict
+     * Returns the storage gateway report
      */
-    200: unknown;
+    201: GatewayReportSchema;
 };
+
+export type PutStoragesByStorageIdGatewayReportResponse = PutStoragesByStorageIdGatewayReportResponses[keyof PutStoragesByStorageIdGatewayReportResponses];
 
 export type PutStoragesByStorageIdGatewayStatusData = {
     /**
@@ -16940,6 +18625,10 @@ export type PostStoragesByStorageIdLogsErrors = {
      */
     404: unknown;
     /**
+     * Failed to generate upload URL
+     */
+    503: unknown;
+    /**
      * Error response
      */
     default: {
@@ -16953,7 +18642,7 @@ export type PostStoragesByStorageIdLogsResponses = {
     /**
      * Returns upload_url and path for storage logs
      */
-    200: {
+    201: {
         path?: string | null;
         upload_url?: string | null;
     };
@@ -16963,11 +18652,9 @@ export type PostStoragesByStorageIdLogsResponse = PostStoragesByStorageIdLogsRes
 
 export type PostStoragesByStorageIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexStorageSchema;
     path: {
         storage_id: string;
     };
@@ -16977,9 +18664,17 @@ export type PostStoragesByStorageIdReindexData = {
 
 export type PostStoragesByStorageIdReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Storage doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -17018,6 +18713,10 @@ export type PostStoragesByStorageIdScanErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Storage doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -17149,6 +18848,10 @@ export type GetStoragesByStorageIdTranscodersData = {
 
 export type GetStoragesByStorageIdTranscodersErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -17183,11 +18886,15 @@ export type DeleteStoragesByStorageIdTranscodersByTranscoderIdData = {
 
 export type DeleteStoragesByStorageIdTranscodersByTranscoderIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
     /**
-     * Storage or transcoder does not exists
+     * Storage or transcoder does not exist
      */
     404: unknown;
     /**
@@ -17202,7 +18909,7 @@ export type DeleteStoragesByStorageIdTranscodersByTranscoderIdError = DeleteStor
 
 export type DeleteStoragesByStorageIdTranscodersByTranscoderIdResponses = {
     /**
-     * Returns a created transcoder entry
+     * Without body
      */
     204: void;
 };
@@ -17229,7 +18936,7 @@ export type PutStoragesByStorageIdTranscodersByTranscoderIdErrors = {
      */
     401: unknown;
     /**
-     * Storage or transcoder does not exists
+     * Storage or transcoder does not exist
      */
     404: unknown;
     /**
@@ -17271,6 +18978,10 @@ export type GetStoragesByStorageIdTransfersFromData = {
 
 export type GetStoragesByStorageIdTransfersFromErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Error response
      */
     default: {
@@ -17303,6 +19014,10 @@ export type DeleteStoragesByStorageIdTransfersFromByTransferIdData = {
 };
 
 export type DeleteStoragesByStorageIdTransfersFromByTransferIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Transfer job does not exist
      */
@@ -17388,6 +19103,10 @@ export type GetStoragesByStorageIdTransfersToData = {
 
 export type GetStoragesByStorageIdTransfersToErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Error response
      */
     default: {
@@ -17420,6 +19139,10 @@ export type DeleteStoragesByStorageIdTransfersToByTransferIdData = {
 };
 
 export type DeleteStoragesByStorageIdTransfersToByTransferIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Transfer job does not exist
      */
@@ -17508,6 +19231,10 @@ export type GetStoragesByStorageIdVerificationsAccessErrors = {
      */
     404: unknown;
     /**
+     * Verify access not implemented for the storage method
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -17551,6 +19278,10 @@ export type GetStoragesByStorageIdVerificationsPermissionsErrors = {
      * Storage does not exist
      */
     404: unknown;
+    /**
+     * Verify permissions not implemented for the storage method
+     */
+    501: unknown;
     /**
      * Error response
      */
@@ -17618,7 +19349,7 @@ export type DeleteStoragesByStorageIdByObjectTypeFilesError = DeleteStoragesBySt
 
 export type DeleteStoragesByStorageIdByObjectTypeFilesResponses = {
     /**
-     * Returns the updated objects
+     * Delete job created
      */
     202: unknown;
     /**
@@ -17663,9 +19394,21 @@ export type GetTranscodersData = {
 
 export type GetTranscodersErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * include_storages is only available for admins
+     */
+    403: unknown;
+    /**
+     * Page does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -17689,7 +19432,7 @@ export type PostTranscodersData = {
     /**
      * body
      */
-    body: TranscoderSchemaWritable;
+    body: TranscoderCreateSchemaWritable;
     path?: never;
     query?: never;
     url: '/v1/transcoders/';
@@ -17705,6 +19448,10 @@ export type PostTranscodersErrors = {
      */
     401: unknown;
     /**
+     * Multi-channel audio is not available (MULTI_CHANNEL_AUDIO feature is not enabled for this domain)
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -17718,7 +19465,7 @@ export type PostTranscodersResponses = {
     /**
      * Returns a created transcoder entry
      */
-    201: TranscoderSchema;
+    201: TranscoderReadSchema;
 };
 
 export type PostTranscodersResponse = PostTranscodersResponses[keyof PostTranscodersResponses];
@@ -17733,6 +19480,10 @@ export type DeleteTranscodersByTranscoderIdData = {
 };
 
 export type DeleteTranscodersByTranscoderIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -17771,6 +19522,10 @@ export type GetTranscodersByTranscoderIdData = {
 
 export type GetTranscodersByTranscoderIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -17792,7 +19547,7 @@ export type GetTranscodersByTranscoderIdResponses = {
     /**
      * Returns a transcoder
      */
-    200: TranscoderSchema;
+    200: TranscoderReadSchema;
 };
 
 export type GetTranscodersByTranscoderIdResponse = GetTranscodersByTranscoderIdResponses[keyof GetTranscodersByTranscoderIdResponses];
@@ -17801,7 +19556,7 @@ export type PatchTranscodersByTranscoderIdData = {
     /**
      * body
      */
-    body: TranscoderSchemaWritable;
+    body: TranscoderUpdateSchemaWritable;
     path: {
         transcoder_id: string;
     };
@@ -17819,6 +19574,15 @@ export type PatchTranscodersByTranscoderIdErrors = {
      */
     401: unknown;
     /**
+     * Multi-channel audio is not available (MULTI_CHANNEL_AUDIO feature is not enabled for this domain)
+     *
+     */
+    403: unknown;
+    /**
+     * Transcoder doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -17832,7 +19596,7 @@ export type PatchTranscodersByTranscoderIdResponses = {
     /**
      * Returns an updated transcoder
      */
-    200: TranscoderSchema;
+    200: TranscoderReadSchema;
 };
 
 export type PatchTranscodersByTranscoderIdResponse = PatchTranscodersByTranscoderIdResponses[keyof PatchTranscodersByTranscoderIdResponses];
@@ -17841,7 +19605,7 @@ export type PutTranscodersByTranscoderIdData = {
     /**
      * body
      */
-    body: TranscoderSchemaWritable;
+    body: TranscoderUpdateSchemaWritable;
     path: {
         transcoder_id: string;
     };
@@ -17859,6 +19623,15 @@ export type PutTranscodersByTranscoderIdErrors = {
      */
     401: unknown;
     /**
+     * Multi-channel audio is not available (MULTI_CHANNEL_AUDIO feature is not enabled for this domain)
+     *
+     */
+    403: unknown;
+    /**
+     * Transcoder doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -17872,19 +19645,20 @@ export type PutTranscodersByTranscoderIdResponses = {
     /**
      * Returns an updated transcoder
      */
-    200: TranscoderSchema;
+    200: TranscoderReadSchema;
 };
 
 export type PutTranscodersByTranscoderIdResponse = PutTranscodersByTranscoderIdResponses[keyof PutTranscodersByTranscoderIdResponses];
 
 export type PostTranscodersByTranscoderIdLogsData = {
-    body?: never;
+    /**
+     * body
+     */
+    body: UploadIconikStorageGatewayLogsSchema;
     path: {
         transcoder_id: string;
     };
-    query: {
-        filename: string;
-    };
+    query?: never;
     url: '/v1/transcoders/{transcoder_id}/logs/';
 };
 
@@ -17898,9 +19672,13 @@ export type PostTranscodersByTranscoderIdLogsErrors = {
      */
     401: unknown;
     /**
-     * Storage does not exist
+     * Transcoder does not exist
      */
     404: unknown;
+    /**
+     * Service unavailable
+     */
+    503: unknown;
     /**
      * Error response
      */
@@ -17915,7 +19693,7 @@ export type PostTranscodersByTranscoderIdLogsResponses = {
     /**
      * Returns upload_url and path for transcoder logs
      */
-    200: {
+    201: {
         path?: string | null;
         upload_url?: string | null;
     };
@@ -17942,9 +19720,21 @@ export type GetTranscodersByTranscoderIdOptionsByOptionNameData = {
 
 export type GetTranscodersByTranscoderIdOptionsByOptionNameErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Transcoder doesn't exist
+     */
+    404: unknown;
+    /**
+     * Transcoder configuration is invalid
+     */
+    412: unknown;
     /**
      * Error response
      */
@@ -17967,11 +19757,9 @@ export type GetTranscodersByTranscoderIdOptionsByOptionNameResponse = GetTransco
 
 export type PostTranscodersByTranscoderIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexTranscoderSchema;
     path: {
         transcoder_id: string;
     };
@@ -17981,9 +19769,17 @@ export type PostTranscodersByTranscoderIdReindexData = {
 
 export type PostTranscodersByTranscoderIdReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Transcoder doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -18021,6 +19817,10 @@ export type GetTranscodersByTranscoderIdStoragesData = {
 
 export type GetTranscodersByTranscoderIdStoragesErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -18054,7 +19854,7 @@ export type PostTransfersByTransferIdUrlsData = {
 
 export type PostTransfersByTransferIdUrlsErrors = {
     /**
-     * Failed to generate url
+     * Bad request
      */
     400: unknown;
     /**
@@ -18065,6 +19865,10 @@ export type PostTransfersByTransferIdUrlsErrors = {
      * Transfer job does not exist
      */
     404: unknown;
+    /**
+     * Failed to generate url
+     */
+    500: unknown;
     /**
      * Error response
      */
@@ -18098,9 +19902,13 @@ export type GetTransfersByTransferIdUrlsVerifyData = {
 
 export type GetTransfersByTransferIdUrlsVerifyErrors = {
     /**
-     * Not a valid signed url
+     * Bad request
      */
     400: unknown;
+    /**
+     * Not a valid signed url
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -18215,7 +20023,7 @@ export type PostAssetsBulkRestoreError = PostAssetsBulkRestoreErrors[keyof PostA
 
 export type PostAssetsBulkRestoreResponses = {
     /**
-     * Transfer jobs created
+     * Restore jobs created
      */
     202: unknown;
 };
@@ -18247,11 +20055,11 @@ export type PostAssetsExportLocationsByExportLocationIdBulkExportErrors = {
      */
     401: unknown;
     /**
-     * Permission on storage denied
+     * Permission on export location denied
      */
     403: unknown;
     /**
-     * Format or storage not found
+     * Export location or storage not found
      */
     404: unknown;
     /**
@@ -18270,7 +20078,7 @@ export type PostAssetsExportLocationsByExportLocationIdBulkExportError = PostAss
 
 export type PostAssetsExportLocationsByExportLocationIdBulkExportResponses = {
     /**
-     * Transfer jobs created
+     * Export jobs created
      */
     202: unknown;
 };
@@ -18566,11 +20374,11 @@ export type PostCollectionsExportLocationsByExportLocationIdBulkExportErrors = {
      */
     401: unknown;
     /**
-     * Permission on storage denied
+     * Permission on export location denied
      */
     403: unknown;
     /**
-     * Format or storage not found
+     * Export location or storage not found
      */
     404: unknown;
     /**
@@ -18589,7 +20397,7 @@ export type PostCollectionsExportLocationsByExportLocationIdBulkExportError = Po
 
 export type PostCollectionsExportLocationsByExportLocationIdBulkExportResponses = {
     /**
-     * Transfer jobs created
+     * Export jobs created
      */
     202: unknown;
 };
@@ -18700,7 +20508,7 @@ export type PostSavedSearchesBulkArchiveError = PostSavedSearchesBulkArchiveErro
 
 export type PostSavedSearchesBulkArchiveResponses = {
     /**
-     * Transfer jobs created
+     * Archive jobs created
      */
     202: unknown;
 };
@@ -18753,7 +20561,7 @@ export type PostSavedSearchesBulkRestoreError = PostSavedSearchesBulkRestoreErro
 
 export type PostSavedSearchesBulkRestoreResponses = {
     /**
-     * Transfer jobs created
+     * Restore jobs created
      */
     202: unknown;
 };
@@ -18785,11 +20593,11 @@ export type PostSavedSearchesExportLocationsByExportLocationIdBulkExportErrors =
      */
     401: unknown;
     /**
-     * Permission on storage denied
+     * Permission on export location denied
      */
     403: unknown;
     /**
-     * Format or storage not found
+     * Export location or storage not found
      */
     404: unknown;
     /**
@@ -18808,7 +20616,7 @@ export type PostSavedSearchesExportLocationsByExportLocationIdBulkExportError = 
 
 export type PostSavedSearchesExportLocationsByExportLocationIdBulkExportResponses = {
     /**
-     * Transfer jobs created
+     * Export jobs created
      */
     202: unknown;
 };

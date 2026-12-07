@@ -26,6 +26,11 @@ export type BaseQueryParamsSchema = {
     sort?: string | null;
 };
 
+export type BulkActionSchema = {
+    object_ids: Array<string>;
+    object_type: 'assets' | 'collections' | 'saved_searches';
+};
+
 export type BulkConfirmPersonSchema = {
     all_instances_except_unconfirmed?: boolean | null;
     version_ids?: Array<string> | null;
@@ -51,6 +56,25 @@ export type BulkFaceExtractSchema = {
     include_collections?: boolean | null;
     object_ids: Array<string>;
     object_type: 'assets' | 'collections' | 'saved_searches';
+};
+
+export type BulkFaceStatusUpdateResultSchema = {
+    readonly skipped_face_ids?: Array<string> | null;
+    readonly updated_face_ids?: Array<string> | null;
+};
+
+export type BulkFaceStatusUpdateSchema = {
+    face_ids: Array<string>;
+    status: 'LOW_CONFIDENCE' | 'USER_CONFIRMED';
+};
+
+export type BulkMetadataFillingSchema = {
+    auto_accept?: boolean | null;
+    field_names?: Array<string> | null;
+    object_ids: Array<string>;
+    object_type: 'assets' | 'collections' | 'saved_searches';
+    overwrite?: boolean | null;
+    view_id: string;
 };
 
 export type BulkPersonByAssetAndVersion = {
@@ -79,6 +103,152 @@ export type ChangePersonInstanceSchema = {
 
 export type CheckPersonsStatusSchema = {
     person_ids: Array<string>;
+};
+
+export type CleanupFinding = {
+    readonly action?: string | null;
+    readonly applied_at?: string | null;
+    readonly asset_id?: string | null;
+    readonly decided_at?: string | null;
+    readonly decided_by?: string | null;
+    readonly decision?: {
+        [key: string]: unknown;
+    } | null;
+    readonly decision_job_id?: string | null;
+    readonly distance?: number | null;
+    readonly evidence?: {
+        [key: string]: unknown;
+    } | null;
+    readonly face_ids?: Array<string> | null;
+    readonly id?: string | null;
+    readonly kind?: string | null;
+    readonly other_person_id?: string | null;
+    readonly other_person_name?: string | null;
+    readonly person_id?: string | null;
+    readonly person_name?: string | null;
+    readonly resolved?: boolean | null;
+    readonly role?: string | null;
+    readonly run_id?: string | null;
+    readonly version_id?: string | null;
+};
+
+export type CleanupFindingListSchema = {
+    readonly first_url?: string | null;
+    readonly last_url?: string | null;
+    readonly next_url?: string | null;
+    readonly objects?: Array<CleanupFinding> | null;
+    readonly page?: number | null;
+    readonly pages?: number | null;
+    readonly per_page?: number | null;
+    readonly prev_url?: string | null;
+    readonly run_id?: string | null;
+    readonly scroll_id?: string | null;
+    readonly total?: number | null;
+};
+
+export type CleanupFindingRefSchema = {
+    id: string;
+    kind: 'EMBEDDING_DRIFT' | 'FRAGMENT_PAIR' | 'LEGACY_BOTTOM_K' | 'LOOKALIKE_PAIR' | 'OUTLIER_TARGET' | 'SPLIT_CONFIRMED_BY_FRAME' | 'SPLIT_SUSPECT';
+    run_id: string;
+};
+
+export type CleanupFindingSchema = {
+    readonly action?: string | null;
+    readonly applied_at?: string | null;
+    readonly asset_id?: string | null;
+    readonly decided_at?: string | null;
+    readonly decided_by?: string | null;
+    readonly decision?: {
+        [key: string]: unknown;
+    } | null;
+    readonly decision_job_id?: string | null;
+    readonly distance?: number | null;
+    readonly evidence?: {
+        [key: string]: unknown;
+    } | null;
+    readonly face_ids?: Array<string> | null;
+    readonly id?: string | null;
+    readonly kind?: string | null;
+    readonly other_person_id?: string | null;
+    readonly other_person_name?: string | null;
+    readonly person_id?: string | null;
+    readonly person_name?: string | null;
+    readonly resolved?: boolean | null;
+    readonly role?: string | null;
+    readonly run_id?: string | null;
+    readonly version_id?: string | null;
+};
+
+export type CleanupFindingsQueryParamsSchema = {
+    action?: string | null;
+    kind?: CleanupFindingsQueryParamsSchemaKind | null;
+    /**
+     * Which page number to fetch
+     */
+    page?: number | null;
+    /**
+     * The number of items for each page
+     */
+    per_page?: number | null;
+    person_id?: string | null;
+    run_id?: string | null;
+    /**
+     * A comma separated list of fieldnames with order (asc/desc)
+     */
+    sort?: string | null;
+};
+
+export type CleanupFindingsQueryParamsSchemaKind = 'EMBEDDING_DRIFT' | 'FRAGMENT_PAIR' | 'LEGACY_BOTTOM_K' | 'LOOKALIKE_PAIR' | 'OUTLIER_TARGET' | 'SPLIT_CONFIRMED_BY_FRAME' | 'SPLIT_SUSPECT';
+
+export type CleanupRun = {
+    readonly counts?: {
+        [key: string]: number;
+    } | null;
+    readonly faces_scanned?: number | null;
+    readonly finished_at?: string | null;
+    readonly job_id?: string | null;
+    readonly metrics?: {
+        [key: string]: unknown;
+    } | null;
+    readonly mode?: string | null;
+    readonly persons_scanned?: number | null;
+    readonly run_id?: string | null;
+    readonly started_at?: string | null;
+    readonly status?: string | null;
+    readonly sweep_id?: string | null;
+    readonly trigger?: string | null;
+};
+
+export type CleanupRunListSchema = {
+    readonly first_url?: string | null;
+    readonly last_url?: string | null;
+    readonly next_url?: string | null;
+    readonly objects?: Array<CleanupRun> | null;
+    readonly page?: number | null;
+    readonly pages?: number | null;
+    readonly per_page?: number | null;
+    readonly prev_url?: string | null;
+    readonly scroll_id?: string | null;
+    readonly total?: number | null;
+};
+
+export type CleanupRunSchema = {
+    readonly counts?: {
+        [key: string]: number;
+    } | null;
+    readonly faces_scanned?: number | null;
+    readonly finished_at?: string | null;
+    readonly job_id?: string | null;
+    readonly metrics?: {
+        [key: string]: unknown;
+    } | null;
+    readonly mode?: string | null;
+    readonly persons_scanned?: number | null;
+    readonly run_id?: string | null;
+    readonly started_at?: string | null;
+    readonly status?: string | null;
+    readonly sweep_id?: string | null;
+    readonly trigger?: string | null;
 };
 
 export type CopyPersonsSchema = {
@@ -113,9 +283,16 @@ export type DeletePersonSchema = {
     version_id: string;
 };
 
+export type DifferentPeopleDecisionSchema = {
+    finding?: CleanupFindingRefSchema | null;
+    note?: string | null;
+    other_person_id: string;
+};
+
 export type EmbeddingBaseSchema = {
     readonly date_created?: string | null;
     embedding_vector?: Array<number> | null;
+    face_id?: string | null;
     type?: EmbeddingBaseSchemaType | null;
 };
 
@@ -135,6 +312,7 @@ export type EmbeddingByFaceSchemaType = 'AUGMENTED' | 'NORMAL';
 export type EmbeddingByPersonSchema = {
     readonly date_created?: string | null;
     embedding_vector?: Array<number> | null;
+    face_id?: string | null;
     readonly id?: string | null;
     readonly person_id?: string | null;
     readonly system_domain_id?: string | null;
@@ -147,6 +325,7 @@ export type EmbeddingByStatusSchema = {
     readonly date_created?: string | null;
     readonly date_modified?: string | null;
     embedding_vector?: Array<number> | null;
+    face_id?: string | null;
     readonly id?: string | null;
     person_id?: string | null;
     status?: EmbeddingByStatusSchemaStatus | null;
@@ -154,7 +333,7 @@ export type EmbeddingByStatusSchema = {
     type?: EmbeddingByStatusSchemaType | null;
 };
 
-export type EmbeddingByStatusSchemaStatus = 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+export type EmbeddingByStatusSchemaStatus = 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
 
 export type EmbeddingByStatusSchemaType = 'AUGMENTED' | 'NORMAL';
 
@@ -162,6 +341,7 @@ export type EmbeddingSchema = {
     readonly date_created?: string | null;
     readonly date_modified?: string | null;
     embedding_vector?: Array<number> | null;
+    face_id?: string | null;
     readonly id?: string | null;
     person_id?: string | null;
     status?: EmbeddingSchemaStatus | null;
@@ -169,7 +349,7 @@ export type EmbeddingSchema = {
     type?: EmbeddingSchemaType | null;
 };
 
-export type EmbeddingSchemaStatus = 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+export type EmbeddingSchemaStatus = 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
 
 export type EmbeddingSchemaType = 'AUGMENTED' | 'NORMAL';
 
@@ -187,8 +367,19 @@ export type Face = {
     readonly id?: string | null;
     readonly image_url?: string | null;
     landmarks?: Array<FaceLandmarkSchema> | null;
+    readonly low_confidence_reason?: string | null;
+    readonly match_distance?: number | null;
     readonly person_id?: string | null;
+    readonly quality_components?: {
+        [key: string]: number;
+    } | null;
+    readonly quality_flags?: Array<string> | null;
+    readonly quality_score?: number | null;
+    readonly src_image_height?: number | null;
+    readonly src_image_width?: number | null;
     status?: FaceStatus | null;
+    readonly status_changed_at?: string | null;
+    readonly status_source?: string | null;
     storage_id?: string | null;
     readonly system_domain_id?: string | null;
     timestamp_ms?: number | null;
@@ -204,11 +395,16 @@ export type FaceBaseSchema = {
     embedding_id?: string | null;
     filename?: string | null;
     readonly image_url?: string | null;
+    readonly low_confidence_reason?: string | null;
+    readonly quality_flags?: Array<string> | null;
+    readonly quality_score?: number | null;
     status?: FaceBaseSchemaStatus | null;
+    readonly status_changed_at?: string | null;
+    readonly status_source?: string | null;
     storage_id?: string | null;
 };
 
-export type FaceBaseSchemaStatus = 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+export type FaceBaseSchemaStatus = 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
 
 export type FaceByAssetAndVersionSchema = {
     readonly asset_id?: string | null;
@@ -221,14 +417,19 @@ export type FaceByAssetAndVersionSchema = {
     filename?: string | null;
     readonly id?: string | null;
     readonly image_url?: string | null;
+    readonly low_confidence_reason?: string | null;
     readonly person_id?: string | null;
+    readonly quality_flags?: Array<string> | null;
+    readonly quality_score?: number | null;
     status?: FaceByAssetAndVersionSchemaStatus | null;
+    readonly status_changed_at?: string | null;
+    readonly status_source?: string | null;
     storage_id?: string | null;
     readonly system_domain_id?: string | null;
     readonly version_id?: string | null;
 };
 
-export type FaceByAssetAndVersionSchemaStatus = 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+export type FaceByAssetAndVersionSchemaStatus = 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
 
 export type FaceByPersonSchema = {
     augmented_embedding_ids?: Array<string> | null;
@@ -240,13 +441,25 @@ export type FaceByPersonSchema = {
     filename?: string | null;
     readonly id?: string | null;
     readonly image_url?: string | null;
+    readonly low_confidence_reason?: string | null;
     readonly person_id?: string | null;
+    readonly quality_flags?: Array<string> | null;
+    readonly quality_score?: number | null;
     status?: FaceByPersonSchemaStatus | null;
+    readonly status_changed_at?: string | null;
+    readonly status_source?: string | null;
     storage_id?: string | null;
     readonly system_domain_id?: string | null;
 };
 
-export type FaceByPersonSchemaStatus = 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+export type FaceByPersonSchemaStatus = 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+
+export type FaceDecisionSchema = {
+    decision: 'demote' | 'keep';
+    face_ids: Array<string>;
+    finding?: CleanupFindingRefSchema | null;
+    note?: string | null;
+};
 
 export type FaceLandmarkSchema = {
     x?: number | null;
@@ -271,17 +484,32 @@ export type FaceSchema = {
     readonly id?: string | null;
     readonly image_url?: string | null;
     landmarks?: Array<FaceLandmarkSchema> | null;
+    readonly low_confidence_reason?: string | null;
+    readonly match_distance?: number | null;
     readonly person_id?: string | null;
+    readonly quality_components?: {
+        [key: string]: number;
+    } | null;
+    readonly quality_flags?: Array<string> | null;
+    readonly quality_score?: number | null;
+    readonly src_image_height?: number | null;
+    readonly src_image_width?: number | null;
     status?: FaceSchemaStatus | null;
+    readonly status_changed_at?: string | null;
+    readonly status_source?: string | null;
     storage_id?: string | null;
     readonly system_domain_id?: string | null;
     timestamp_ms?: number | null;
     version_id?: string | null;
 };
 
-export type FaceSchemaStatus = 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+export type FaceSchemaStatus = 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
 
-export type FaceStatus = 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+export type FaceStatus = 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+
+export type FaceStatusUpdateSchema = {
+    status: 'LOW_CONFIDENCE' | 'USER_CONFIRMED';
+};
 
 export type JobsPrioritySchema = {
     job_ids: Array<string>;
@@ -291,6 +519,26 @@ export type JobsPrioritySchema = {
 export type JobsStateSchema = {
     action: 'ABORT' | 'RESTART';
     job_ids: Array<string>;
+};
+
+export type KeepTogetherDecisionSchema = {
+    finding?: CleanupFindingRefSchema | null;
+    note?: string | null;
+};
+
+export type LlmMetadataJobSchema = {
+    asset_id?: string | null;
+    auto_accept?: boolean | null;
+    automation_id?: string | null;
+    field_names: Array<string>;
+    force_transcoder?: string | null;
+    group_ids?: Array<string> | null;
+    is_admin?: boolean | null;
+    overwrite?: boolean | null;
+    parent_job_id?: string | null;
+    requested_at?: number | null;
+    version_id?: string | null;
+    view_id: string;
 };
 
 export type ListObjectsSchema = {
@@ -326,6 +574,94 @@ export type MlDetectionQueueRecordSchema = {
     version_id?: string | null;
 };
 
+export type MergeDecisionResultSchema = {
+    decision?: PersonReviewDecision | null;
+    readonly destination_person_id?: string | null;
+    readonly job_id?: string | null;
+    readonly source_person_id?: string | null;
+    readonly status?: string | null;
+};
+
+export type MetadataFillingPlaygroundRunSchema = {
+    asset_id?: string | null;
+    date_created?: string | null;
+    date_finished?: string | null;
+    date_started?: string | null;
+    errors?: Array<string> | null;
+    field_names?: Array<string> | null;
+    /**
+     * Proposal shape: {field: {field_values: [{value, ai_generated}]}}
+     */
+    field_values?: unknown;
+    fields_remaining?: number | null;
+    llm_responded?: boolean | null;
+    run_id?: string | null;
+    selected_context_parts?: {
+        [key: string]: Array<string>;
+    } | null;
+    skipped_fields?: Array<string> | null;
+    status?: MetadataFillingPlaygroundRunSchemaStatus | null;
+    version_id?: string | null;
+    view_id?: string | null;
+    warnings?: Array<string> | null;
+};
+
+export type MetadataFillingPlaygroundRunSchemaStatus = 'FAILED' | 'FINISHED' | 'QUEUED' | 'STARTED';
+
+export type MetadataFillingPlaygroundSchema = {
+    /**
+     * Subset of the view's AI-eligible fields; all of them when omitted
+     */
+    field_names?: Array<string> | null;
+    /**
+     * Field name to ai_prompt_description, used for this run only
+     */
+    prompt_overrides?: {
+        [key: string]: string;
+    } | null;
+    version_id?: string | null;
+};
+
+export type MetadataFillingProposalByAssetQueryParamsSchema = {
+    version_id?: string | null;
+};
+
+export type MetadataFillingProposalSchema = {
+    asset_id?: string | null;
+    readonly bulk_review_in_progress?: boolean | null;
+    date_created?: string | null;
+    errors?: Array<string> | null;
+    field_names?: Array<string> | null;
+    field_values?: unknown;
+    job_id?: string | null;
+    parent_job_id?: string | null;
+    review_status?: MetadataFillingProposalSchemaReviewStatus | null;
+    user_id?: string | null;
+    version_id?: string | null;
+    view_id?: string | null;
+    warnings?: Array<string> | null;
+};
+
+export type MetadataFillingProposalSchemaReviewStatus = 'ACCEPTED' | 'PENDING_USER' | 'REJECTED';
+
+export type MetadataFillingResponseSchema = {
+    errors?: Array<string> | null;
+    /**
+     * Map of field names to generated values. Values can be a string, a list of strings, or an object with 'value' and optional 'label' keys.
+     */
+    metadata_values?: {
+        [key: string]: unknown;
+    } | null;
+    warnings?: Array<string> | null;
+};
+
+export type MetadataFillingSchema = {
+    auto_accept?: boolean | null;
+    field_names: Array<string>;
+    overwrite?: boolean | null;
+    view_id: string;
+};
+
 export type Person = {
     readonly created_by_user: string | null;
     readonly date_created: string;
@@ -336,7 +672,7 @@ export type Person = {
     main_face_id: string | null;
     name: string | null;
     readonly person_version_face_image_url: string | null;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     readonly system_domain_id?: string | null;
 };
 
@@ -358,14 +694,16 @@ export type PersonByAssetAndVersion = {
     readonly created_by_user: string | null;
     readonly date_created: string;
     readonly date_modified: string;
+    readonly face_count?: number | null;
     readonly has_unconfirmed_instances: boolean;
     readonly id: string;
     readonly image_url: string | null;
+    readonly low_confidence_face_count?: number | null;
     main_face_id: string | null;
     name: string | null;
     person_version_face_id: string;
     readonly person_version_face_image_url: string | null;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     readonly system_domain_id?: string | null;
     version_id: string;
 };
@@ -376,14 +714,16 @@ export type PersonByAssetAndVersionInAdmin = {
     readonly created_by_user: string | null;
     readonly date_created: string;
     readonly date_modified: string;
+    readonly face_count?: number | null;
     readonly has_unconfirmed_instances: boolean;
     readonly id: string;
     readonly image_url: string | null;
+    readonly low_confidence_face_count?: number | null;
     main_face_id: string | null;
     name: string | null;
     person_version_face_id: string;
     readonly person_version_face_image_url: string | null;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     readonly system_domain_id?: string | null;
     version_id: string;
     version_number?: string | null;
@@ -395,14 +735,16 @@ export type PersonByAssetAndVersionInAdminSchema = {
     readonly created_by_user: string | null;
     readonly date_created: string;
     readonly date_modified: string;
+    readonly face_count?: number | null;
     readonly has_unconfirmed_instances: boolean;
     readonly id: string;
     readonly image_url: string | null;
+    readonly low_confidence_face_count?: number | null;
     main_face_id: string | null;
     name: string | null;
     person_version_face_id: string;
     readonly person_version_face_image_url: string | null;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     readonly system_domain_id?: string | null;
     version_id: string;
     version_number?: string | null;
@@ -417,14 +759,16 @@ export type PersonByAssetAndVersionSchema = {
     readonly created_by_user: string | null;
     readonly date_created: string;
     readonly date_modified: string;
+    readonly face_count?: number | null;
     readonly has_unconfirmed_instances: boolean;
     readonly id: string;
     readonly image_url: string | null;
+    readonly low_confidence_face_count?: number | null;
     main_face_id: string | null;
     name: string | null;
     person_version_face_id: string;
     readonly person_version_face_image_url: string | null;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     readonly system_domain_id?: string | null;
     version_id: string;
 };
@@ -445,6 +789,7 @@ export type PersonInstancesQueryParamsSchema = {
      * A comma separated list of fieldnames with order (asc/desc)
      */
     sort?: string | null;
+    status?: string | null;
     use_instance_as_main_face?: boolean | null;
 };
 
@@ -464,6 +809,42 @@ export type PersonListSchema = {
     readonly total?: number | null;
 };
 
+export type PersonReviewDecision = {
+    readonly decided_at?: string | null;
+    readonly decided_by?: string | null;
+    readonly decision?: string | null;
+    readonly face_ids?: Array<string> | null;
+    readonly finding_id?: string | null;
+    readonly finding_kind?: string | null;
+    readonly job_id?: string | null;
+    readonly note?: string | null;
+    readonly other_person_id?: string | null;
+    readonly other_person_name?: string | null;
+    readonly person_id?: string | null;
+    readonly run_id?: string | null;
+    readonly source?: string | null;
+};
+
+export type PersonReviewDecisionListSchema = {
+    readonly objects?: Array<PersonReviewDecision> | null;
+};
+
+export type PersonReviewDecisionSchema = {
+    readonly decided_at?: string | null;
+    readonly decided_by?: string | null;
+    readonly decision?: string | null;
+    readonly face_ids?: Array<string> | null;
+    readonly finding_id?: string | null;
+    readonly finding_kind?: string | null;
+    readonly job_id?: string | null;
+    readonly note?: string | null;
+    readonly other_person_id?: string | null;
+    readonly other_person_name?: string | null;
+    readonly person_id?: string | null;
+    readonly run_id?: string | null;
+    readonly source?: string | null;
+};
+
 export type PersonSchema = {
     readonly created_by_user: string | null;
     readonly date_created: string;
@@ -474,7 +855,7 @@ export type PersonSchema = {
     main_face_id: string | null;
     name: string | null;
     readonly person_version_face_image_url: string | null;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     readonly system_domain_id?: string | null;
 };
 
@@ -510,6 +891,63 @@ export type ReindexPersonSchema = {
 
 export type ReindexQueueRecordSchema = {
     sync_to_another_dc?: boolean | null;
+};
+
+export type ReviewDecisionBaseSchema = {
+    finding?: CleanupFindingRefSchema | null;
+    note?: string | null;
+};
+
+export type SamePersonDecisionSchema = {
+    finding?: CleanupFindingRefSchema | null;
+    keep_person_id?: string | null;
+    note?: string | null;
+    other_person_id: string;
+    override?: boolean | null;
+};
+
+export type SearchBulkFaceExtractSchema = {
+    face_image_analysis_profile_id?: string | null;
+    face_video_analysis_profile_id?: string | null;
+    force?: boolean | null;
+    include_assets?: boolean | null;
+    include_collections?: boolean | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchBulkMetadataFillingSchema = {
+    auto_accept?: boolean | null;
+    field_names?: Array<string> | null;
+    overwrite?: boolean | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+    view_id: string;
+};
+
+export type SplitDecisionResultSchema = {
+    decision?: PersonReviewDecisionSchema | null;
+    readonly face_moves?: Array<{
+        [key: string]: unknown;
+    }> | null;
+    readonly face_moves_total?: number | null;
+    readonly instance_moves?: Array<{
+        [key: string]: unknown;
+    }> | null;
+    readonly instance_moves_total?: number | null;
+    readonly job_id?: string | null;
+    readonly new_person_id?: string | null;
+    readonly status?: string | null;
+};
+
+export type SplitDecisionSchema = {
+    face_ids?: Array<string> | null;
+    finding?: CleanupFindingRefSchema | null;
+    group_face_id?: string | null;
+    new_person_name?: string | null;
+    note?: string | null;
 };
 
 export type UrlSchema = {
@@ -548,6 +986,7 @@ export type BulkPersonByAssetAndVersionSchemaWritable = {
 
 export type EmbeddingBaseSchemaWritable = {
     embedding_vector?: Array<number> | null;
+    face_id?: string | null;
     type?: EmbeddingBaseSchemaType | null;
 };
 
@@ -558,11 +997,13 @@ export type EmbeddingByFaceSchemaWritable = {
 
 export type EmbeddingByPersonSchemaWritable = {
     embedding_vector?: Array<number> | null;
+    face_id?: string | null;
     type?: EmbeddingByPersonSchemaType | null;
 };
 
 export type EmbeddingByStatusSchemaWritable = {
     embedding_vector?: Array<number> | null;
+    face_id?: string | null;
     person_id?: string | null;
     status?: EmbeddingByStatusSchemaStatus | null;
     type?: EmbeddingByStatusSchemaType | null;
@@ -570,6 +1011,7 @@ export type EmbeddingByStatusSchemaWritable = {
 
 export type EmbeddingSchemaWritable = {
     embedding_vector?: Array<number> | null;
+    face_id?: string | null;
     person_id?: string | null;
     status?: EmbeddingSchemaStatus | null;
     type?: EmbeddingSchemaType | null;
@@ -636,10 +1078,25 @@ export type FaceSchemaWritable = {
     version_id?: string | null;
 };
 
+export type MetadataFillingProposalSchemaWritable = {
+    asset_id?: string | null;
+    date_created?: string | null;
+    errors?: Array<string> | null;
+    field_names?: Array<string> | null;
+    field_values?: unknown;
+    job_id?: string | null;
+    parent_job_id?: string | null;
+    review_status?: MetadataFillingProposalSchemaReviewStatus | null;
+    user_id?: string | null;
+    version_id?: string | null;
+    view_id?: string | null;
+    warnings?: Array<string> | null;
+};
+
 export type PersonWritable = {
     main_face_id: string | null;
     name: string | null;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
 };
 
 export type PersonAssetsVersionsListSchemaWritable = {
@@ -651,7 +1108,7 @@ export type PersonByAssetAndVersionWritable = {
     main_face_id: string | null;
     name: string | null;
     person_version_face_id: string;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     version_id: string;
 };
 
@@ -661,7 +1118,7 @@ export type PersonByAssetAndVersionInAdminWritable = {
     main_face_id: string | null;
     name: string | null;
     person_version_face_id: string;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     version_id: string;
     version_number?: string | null;
 };
@@ -672,7 +1129,7 @@ export type PersonByAssetAndVersionInAdminSchemaWritable = {
     main_face_id: string | null;
     name: string | null;
     person_version_face_id: string;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     version_id: string;
     version_number?: string | null;
 };
@@ -686,7 +1143,7 @@ export type PersonByAssetAndVersionSchemaWritable = {
     main_face_id: string | null;
     name: string | null;
     person_version_face_id: string;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
     version_id: string;
 };
 
@@ -699,7 +1156,7 @@ export type PersonListSchemaWritable = {
 export type PersonSchemaWritable = {
     main_face_id: string | null;
     name: string | null;
-    status: 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
+    status: 'LOW_CONFIDENCE' | 'NEW' | 'SYSTEM_CONFIRMED' | 'UNCONFIRMED' | 'USER_CONFIRMED';
 };
 
 export type DeleteFaceRecognitionAssetsByAssetIdPersonsBulkData = {
@@ -866,17 +1323,197 @@ export type PutFaceRecognitionChangePersonJobsStateResponses = {
     200: unknown;
 };
 
+export type PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissData = {
+    body?: never;
+    path: {
+        run_id: string;
+        kind: string;
+        finding_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/cleanup/findings/{run_id}/{kind}/{finding_id}/dismiss/';
+};
+
+export type PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissErrors = {
+    /**
+     * Unknown finding kind, or an id that is not a UUID1
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Finding not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissError = PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissErrors[keyof PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissErrors];
+
+export type PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissResponses = {
+    /**
+     * The dismissed finding
+     */
+    200: CleanupFindingSchema;
+};
+
+export type PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissResponse = PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissResponses[keyof PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissResponses];
+
+export type GetFaceRecognitionCleanupRunsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        per_page?: number;
+    };
+    url: '/v1/face_recognition/cleanup/runs/';
+};
+
+export type GetFaceRecognitionCleanupRunsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetFaceRecognitionCleanupRunsError = GetFaceRecognitionCleanupRunsErrors[keyof GetFaceRecognitionCleanupRunsErrors];
+
+export type GetFaceRecognitionCleanupRunsResponses = {
+    /**
+     * The runs without their metrics
+     */
+    200: CleanupRunListSchema;
+};
+
+export type GetFaceRecognitionCleanupRunsResponse = GetFaceRecognitionCleanupRunsResponses[keyof GetFaceRecognitionCleanupRunsResponses];
+
+export type GetFaceRecognitionCleanupRunsByRunIdData = {
+    body?: never;
+    path: {
+        run_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/cleanup/runs/{run_id}/';
+};
+
+export type GetFaceRecognitionCleanupRunsByRunIdErrors = {
+    /**
+     * Not a valid run id (run ids are UUID1)
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Run not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetFaceRecognitionCleanupRunsByRunIdError = GetFaceRecognitionCleanupRunsByRunIdErrors[keyof GetFaceRecognitionCleanupRunsByRunIdErrors];
+
+export type GetFaceRecognitionCleanupRunsByRunIdResponses = {
+    /**
+     * The run
+     */
+    200: CleanupRunSchema;
+};
+
+export type GetFaceRecognitionCleanupRunsByRunIdResponse = GetFaceRecognitionCleanupRunsByRunIdResponses[keyof GetFaceRecognitionCleanupRunsByRunIdResponses];
+
+export type GetFaceRecognitionCleanupRunsByRunIdFindingsData = {
+    body?: never;
+    path: {
+        run_id: string;
+    };
+    query?: {
+        kind?: string;
+        action?: string;
+        person_id?: string;
+        page?: number;
+        per_page?: number;
+    };
+    url: '/v1/face_recognition/cleanup/runs/{run_id}/findings/';
+};
+
+export type GetFaceRecognitionCleanupRunsByRunIdFindingsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Run not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetFaceRecognitionCleanupRunsByRunIdFindingsError = GetFaceRecognitionCleanupRunsByRunIdFindingsErrors[keyof GetFaceRecognitionCleanupRunsByRunIdFindingsErrors];
+
+export type GetFaceRecognitionCleanupRunsByRunIdFindingsResponses = {
+    /**
+     * The findings with person names, the resolving decision and a resolved flag, and the
+     * run_id of the run
+     *
+     */
+    200: CleanupFindingListSchema;
+};
+
+export type GetFaceRecognitionCleanupRunsByRunIdFindingsResponse = GetFaceRecognitionCleanupRunsByRunIdFindingsResponses[keyof GetFaceRecognitionCleanupRunsByRunIdFindingsResponses];
+
 export type PostFaceRecognitionEmbeddingsReindexData = {
     /**
      * body
      */
     body?: ReindexAllEmbeddingsSchema;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * If true, the embeddings are reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/face_recognition/embeddings/reindex/';
 };
 
 export type PostFaceRecognitionEmbeddingsReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -906,11 +1543,20 @@ export type PostFaceRecognitionEmbeddingsByEmbeddingIdReindexData = {
     path: {
         embedding_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the embedding is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/face_recognition/embeddings/{embedding_id}/reindex/';
 };
 
 export type PostFaceRecognitionEmbeddingsByEmbeddingIdReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -958,7 +1604,7 @@ export type PostFaceRecognitionExtractAssetsByAssetIdVersionsByVersionIdData = {
          */
         face_video_analysis_profile_id?: string;
         /**
-         * If true, run faces recognition again even if persons already exist on asset
+         * If true, run face recognition again even if persons already exist on asset
          */
         force?: boolean;
     };
@@ -1092,7 +1738,7 @@ export type GetFaceRecognitionPersonsData = {
          */
         sort?: string;
         /**
-         * Filter by status; NEW, UNCONFIRMED, USER_CONFIRMED or SYSTEM_CONFIRMED
+         * Filter by status; NEW, UNCONFIRMED, USER_CONFIRMED, SYSTEM_CONFIRMED or LOW_CONFIDENCE
          */
         status?: string;
         /**
@@ -1100,13 +1746,17 @@ export type GetFaceRecognitionPersonsData = {
          */
         name?: string;
         /**
-         * Filter by multiple statuses. Comma separated list of statuses.
+         * Filter by multiple statuses. Comma separated list of statuses (NEW, UNCONFIRMED, USER_CONFIRMED, SYSTEM_CONFIRMED, LOW_CONFIDENCE).
          */
         status_in?: string;
         /**
          * Filter by persons with or without name
          */
         has_name?: boolean;
+        /**
+         * Filter by person IDs. Comma separated list of IDs.
+         */
+        ids?: string;
     };
     url: '/v1/face_recognition/persons/';
 };
@@ -1120,6 +1770,10 @@ export type GetFaceRecognitionPersonsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Person not found
      */
@@ -1206,9 +1860,17 @@ export type PostFaceRecognitionPersonsReindexData = {
 
 export type PostFaceRecognitionPersonsReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Person does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1248,6 +1910,10 @@ export type DeleteFaceRecognitionPersonsByPersonIdErrors = {
      * Person not found
      */
     404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -1338,6 +2004,10 @@ export type PatchFaceRecognitionPersonsByPersonIdErrors = {
      */
     404: unknown;
     /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1382,6 +2052,10 @@ export type PutFaceRecognitionPersonsByPersonIdErrors = {
      */
     404: unknown;
     /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1424,6 +2098,10 @@ export type DeleteFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersi
      * Person not found
      */
     404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -1470,6 +2148,10 @@ export type PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersion
      * Person not found
      */
     404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -1519,6 +2201,10 @@ export type PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersion
      */
     404: unknown;
     /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1563,6 +2249,10 @@ export type DeleteFaceRecognitionPersonsByPersonIdBulkErrors = {
      */
     404: unknown;
     /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1584,6 +2274,346 @@ export type DeleteFaceRecognitionPersonsByPersonIdBulkResponses = {
 };
 
 export type DeleteFaceRecognitionPersonsByPersonIdBulkResponse = DeleteFaceRecognitionPersonsByPersonIdBulkResponses[keyof DeleteFaceRecognitionPersonsByPersonIdBulkResponses];
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupDecisionsData = {
+    body?: never;
+    path: {
+        person_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/';
+};
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupDecisionsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Person not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupDecisionsError = GetFaceRecognitionPersonsByPersonIdCleanupDecisionsErrors[keyof GetFaceRecognitionPersonsByPersonIdCleanupDecisionsErrors];
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupDecisionsResponses = {
+    /**
+     * The decisions recorded on this person's side of each pair
+     */
+    200: PersonReviewDecisionListSchema;
+};
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupDecisionsResponse = GetFaceRecognitionPersonsByPersonIdCleanupDecisionsResponses[keyof GetFaceRecognitionPersonsByPersonIdCleanupDecisionsResponses];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleData = {
+    /**
+     * body
+     */
+    body: DifferentPeopleDecisionSchema;
+    path: {
+        person_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/different_people/';
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Person or finding not found
+     */
+    404: unknown;
+    /**
+     * Another action is in progress for one of the persons
+     */
+    409: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleError = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleErrors[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleErrors];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleResponses = {
+    /**
+     * The recorded decision
+     */
+    201: PersonReviewDecisionSchema;
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleResponse = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleResponses[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleResponses];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesData = {
+    /**
+     * body
+     */
+    body: FaceDecisionSchema;
+    path: {
+        person_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/faces/';
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesErrors = {
+    /**
+     * Bad request, or the LOW_CONFIDENCE status is not enabled
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Person or finding not found
+     */
+    404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesError = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesErrors[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesErrors];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesResponses = {
+    /**
+     * The updated and the skipped face ids
+     */
+    200: BulkFaceStatusUpdateResultSchema;
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesResponse = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesResponses[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesResponses];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherData = {
+    /**
+     * body
+     */
+    body?: KeepTogetherDecisionSchema;
+    path: {
+        person_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/keep_together/';
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherErrors = {
+    /**
+     * Bad request, or the person has no split to keep
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Person or finding not found
+     */
+    404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherError = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherErrors[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherErrors];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherResponses = {
+    /**
+     * The recorded decision
+     */
+    201: PersonReviewDecisionSchema;
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherResponse = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherResponses[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherResponses];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonData = {
+    /**
+     * body
+     */
+    body: SamePersonDecisionSchema;
+    path: {
+        person_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/same_person/';
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Person or finding not found
+     */
+    404: unknown;
+    /**
+     * A CANNOT_LINK decision exists (pass override), or another action is in progress
+     */
+    409: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonError = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonErrors[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonErrors];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonResponses = {
+    /**
+     * The merge job; keep_person_id (or the default rule) decides who survives
+     */
+    201: MergeDecisionResultSchema;
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonResponse = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonResponses[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonResponses];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitData = {
+    /**
+     * body
+     */
+    body: SplitDecisionSchema;
+    path: {
+        person_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/split/';
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitErrors = {
+    /**
+     * Bad request, faces that are not targets, or a split that would empty the person
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Person or finding not found
+     */
+    404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
+     * The job could not be created, the request may be retried
+     */
+    502: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitError = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitErrors[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitErrors];
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitResponses = {
+    /**
+     * The split job, the new person and the scheduled moves; instance_moves and face_moves
+     * hold at most 50 moves each, instance_moves_total and face_moves_total count them all
+     *
+     */
+    201: SplitDecisionResultSchema;
+};
+
+export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitResponse = PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitResponses[keyof PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitResponses];
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupFindingsData = {
+    body?: never;
+    path: {
+        person_id: string;
+    };
+    query?: {
+        /**
+         * Defaults to the newest run that has findings about the person
+         */
+        run_id?: string;
+        kind?: string;
+        action?: string;
+        page?: number;
+        per_page?: number;
+    };
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/findings/';
+};
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupFindingsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Person not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupFindingsError = GetFaceRecognitionPersonsByPersonIdCleanupFindingsErrors[keyof GetFaceRecognitionPersonsByPersonIdCleanupFindingsErrors];
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupFindingsResponses = {
+    /**
+     * The findings of one run, whose id is run_id (the requested run, or the newest run with
+     * findings about the person; null when there are none); role says whether the person is
+     * the subject or the other person
+     *
+     */
+    200: CleanupFindingListSchema;
+};
+
+export type GetFaceRecognitionPersonsByPersonIdCleanupFindingsResponse = GetFaceRecognitionPersonsByPersonIdCleanupFindingsResponses[keyof GetFaceRecognitionPersonsByPersonIdCleanupFindingsResponses];
 
 export type PostFaceRecognitionPersonsByPersonIdConfirmPersonData = {
     /**
@@ -1610,6 +2640,10 @@ export type PostFaceRecognitionPersonsByPersonIdConfirmPersonErrors = {
      * Person not found
      */
     404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -1651,6 +2685,10 @@ export type GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlErrors = {
      */
     401: unknown;
     /**
+     * Face or face image not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1668,6 +2706,55 @@ export type GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlResponses = 
 };
 
 export type GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlResponse = GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlResponses[keyof GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlResponses];
+
+export type PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusData = {
+    /**
+     * body
+     */
+    body: FaceStatusUpdateSchema;
+    path: {
+        person_id: string;
+        face_id: string;
+    };
+    query?: never;
+    url: '/v1/face_recognition/persons/{person_id}/faces/{face_id}/status/';
+};
+
+export type PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusErrors = {
+    /**
+     * Bad request (unknown status, no change, LOW_CONFIDENCE not enabled)
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Person or face not found
+     */
+    404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusError = PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusErrors[keyof PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusErrors];
+
+export type PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusResponses = {
+    /**
+     * The updated person instance the face belongs to
+     */
+    200: PersonByAssetAndVersionSchema;
+};
+
+export type PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusResponse = PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusResponses[keyof PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusResponses];
 
 export type PostFaceRecognitionPersonsByPersonIdMergeByNewPersonIdData = {
     body?: never;
@@ -1692,6 +2779,10 @@ export type PostFaceRecognitionPersonsByPersonIdMergeByNewPersonIdErrors = {
      * Person not found
      */
     404: unknown;
+    /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -1732,11 +2823,15 @@ export type PostFaceRecognitionPersonsByPersonIdReindexData = {
 
 export type PostFaceRecognitionPersonsByPersonIdReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
     /**
-     * person does not exist
+     * Person does not exist
      */
     404: unknown;
     /**
@@ -1782,6 +2877,10 @@ export type PostFaceRecognitionPersonsByPersonIdUpdateAndConfirmErrors = {
      */
     404: unknown;
     /**
+     * Another action is in progress for this person
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1822,6 +2921,14 @@ export type GetFaceRecognitionPersonsByPersonIdVersionsData = {
          * Whether to use the instance face as main face or not
          */
         use_instance_as_main_face?: boolean;
+        /**
+         * Only instances whose face has one of these statuses; comma separated list of NEW, UNCONFIRMED, USER_CONFIRMED, SYSTEM_CONFIRMED, LOW_CONFIDENCE
+         */
+        status?: string;
+        /**
+         * Only `status,asc` (instances needing review first: UNCONFIRMED, NEW, LOW_CONFIDENCE, SYSTEM_CONFIRMED, USER_CONFIRMED) or `status,desc` are supported; newest versions first within a status
+         */
+        sort?: string;
     };
     url: '/v1/face_recognition/persons/{person_id}/versions/';
 };
@@ -1853,3 +2960,710 @@ export type GetFaceRecognitionPersonsByPersonIdVersionsResponses = {
 };
 
 export type GetFaceRecognitionPersonsByPersonIdVersionsResponse = GetFaceRecognitionPersonsByPersonIdVersionsResponses[keyof GetFaceRecognitionPersonsByPersonIdVersionsResponses];
+
+export type PostMetadataFillingAssetsByAssetIdVersionsByVersionIdData = {
+    /**
+     * body
+     */
+    body: MetadataFillingSchema;
+    path: {
+        asset_id: string;
+        version_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/assets/{asset_id}/versions/{version_id}/';
+};
+
+export type PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors = {
+    /**
+     * Bad request, or none of the requested fields can be filled by AI
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * AI metadata filling is not enabled for this domain, or is temporarily unavailable
+     * (METADATA_FILLING_ENABLED kill switch)
+     *
+     */
+    403: unknown;
+    /**
+     * Conflict, code is PROPOSAL_EXISTS (pending review) or JOB_IN_FLIGHT (lock held)
+     */
+    409: unknown;
+    /**
+     * The metadata filling queue is unavailable, the request may be retried
+     */
+    503: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostMetadataFillingAssetsByAssetIdVersionsByVersionIdError = PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors[keyof PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors];
+
+export type PostMetadataFillingAssetsByAssetIdVersionsByVersionIdResponses = {
+    /**
+     * Returns the job status and job ID
+     */
+    201: unknown;
+};
+
+export type GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateData = {
+    body?: never;
+    path: {
+        asset_id: string;
+        version_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/assets/{asset_id}/versions/{version_id}/state/';
+};
+
+export type GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * The lock state could not be read, the request may be retried
+     */
+    503: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateError = GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateErrors[keyof GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateErrors];
+
+export type GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateResponses = {
+    /**
+     * can_trigger, state (AVAILABLE, IN_PROGRESS or PENDING_REVIEW),
+     * reason and job_id
+     *
+     */
+    200: unknown;
+};
+
+export type PostMetadataFillingBulkData = {
+    /**
+     * body
+     */
+    body: BulkMetadataFillingSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/metadata_filling/bulk/';
+};
+
+export type PostMetadataFillingBulkErrors = {
+    /**
+     * Bad request, or none of the requested fields can be filled by AI
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * AI metadata filling is not enabled for this domain, or is temporarily unavailable
+     * (METADATA_FILLING_ENABLED kill switch)
+     *
+     */
+    403: unknown;
+    /**
+     * Metadata view doesn't exist
+     */
+    404: unknown;
+    /**
+     * The metadata view could not be read, the request may be retried
+     */
+    502: unknown;
+    /**
+     * The metadata filling queue is unavailable, the request may be retried
+     */
+    503: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostMetadataFillingBulkError = PostMetadataFillingBulkErrors[keyof PostMetadataFillingBulkErrors];
+
+export type PostMetadataFillingBulkResponses = {
+    /**
+     * Returns the job status and job ID
+     */
+    201: unknown;
+};
+
+export type GetMetadataFillingPlaygroundRunsByRunIdData = {
+    body?: never;
+    path: {
+        run_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/playground/runs/{run_id}/';
+};
+
+export type GetMetadataFillingPlaygroundRunsByRunIdErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * The run belongs to another user
+     */
+    403: unknown;
+    /**
+     * The playground is not available, or the run is unknown or has expired
+     */
+    404: unknown;
+    /**
+     * The playground is temporarily unavailable, the request may be retried
+     */
+    503: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetMetadataFillingPlaygroundRunsByRunIdError = GetMetadataFillingPlaygroundRunsByRunIdErrors[keyof GetMetadataFillingPlaygroundRunsByRunIdErrors];
+
+export type GetMetadataFillingPlaygroundRunsByRunIdResponses = {
+    /**
+     * The run has finished or failed; field_values is in the proposal shape
+     */
+    200: MetadataFillingPlaygroundRunSchema;
+    /**
+     * The run is still queued or running, poll again
+     */
+    202: MetadataFillingPlaygroundRunSchema;
+};
+
+export type GetMetadataFillingPlaygroundRunsByRunIdResponse = GetMetadataFillingPlaygroundRunsByRunIdResponses[keyof GetMetadataFillingPlaygroundRunsByRunIdResponses];
+
+export type PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdData = {
+    /**
+     * body
+     */
+    body?: MetadataFillingPlaygroundSchema;
+    path: {
+        view_id: string;
+        asset_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/playground/views/{view_id}/assets/{asset_id}/';
+};
+
+export type PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * AI metadata filling is not enabled for this domain, or is temporarily unavailable
+     *
+     */
+    403: unknown;
+    /**
+     * The playground is not available, or the metadata view or asset does not exist
+     *
+     */
+    404: unknown;
+    /**
+     * A playground run is already in progress for the user (run_id in the body), or the view
+     * is pinned to another asset (asset_id and retry_after in the body)
+     *
+     */
+    409: unknown;
+    /**
+     * The user's playground field budget is exhausted (retry_after in the body)
+     */
+    429: unknown;
+    /**
+     * The metadata view or asset could not be read, the request may be retried
+     */
+    502: unknown;
+    /**
+     * The playground is temporarily unavailable, the request may be retried
+     */
+    503: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdError = PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdErrors[keyof PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdErrors];
+
+export type PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdResponses = {
+    /**
+     * The run is queued; poll it with its run_id. Nothing is saved on the asset and no AI
+     * Credits are used. fields_remaining is what is left of the user's field budget.
+     *
+     */
+    202: MetadataFillingPlaygroundRunSchema;
+};
+
+export type PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdResponse = PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdResponses[keyof PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdResponses];
+
+export type GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdData = {
+    body?: never;
+    headers: {
+        'User-ID': string;
+    };
+    path: {
+        asset_id: string;
+        version_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/proposals/assets/{asset_id}/versions/{version_id}/';
+};
+
+export type GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * No pending proposal owned by the caller for this (asset, version)
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdError = GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors[keyof GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors];
+
+export type GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdResponses = {
+    /**
+     * The caller's PENDING_USER proposal for the (asset, version)
+     */
+    200: unknown;
+};
+
+export type GetMetadataFillingProposalsByJobIdData = {
+    body?: never;
+    path: {
+        job_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/proposals/{job_id}/';
+};
+
+export type GetMetadataFillingProposalsByJobIdErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Caller does not own this proposal and is not an admin
+     */
+    403: unknown;
+    /**
+     * No proposal found for this job_id
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetMetadataFillingProposalsByJobIdError = GetMetadataFillingProposalsByJobIdErrors[keyof GetMetadataFillingProposalsByJobIdErrors];
+
+export type GetMetadataFillingProposalsByJobIdResponses = {
+    /**
+     * The stored proposal
+     */
+    200: unknown;
+};
+
+export type PostMetadataFillingProposalsByJobIdAcceptData = {
+    body?: never;
+    headers: {
+        'User-ID': string;
+    };
+    path: {
+        job_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/proposals/{job_id}/accept/';
+};
+
+export type PostMetadataFillingProposalsByJobIdAcceptErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Caller does not own this proposal
+     */
+    403: unknown;
+    /**
+     * Proposal not found
+     */
+    404: unknown;
+    /**
+     * Proposal is no longer pending review, or its job is being bulk reviewed
+     */
+    409: unknown;
+    /**
+     * The job could not be updated, the request may be retried
+     */
+    502: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostMetadataFillingProposalsByJobIdAcceptError = PostMetadataFillingProposalsByJobIdAcceptErrors[keyof PostMetadataFillingProposalsByJobIdAcceptErrors];
+
+export type PostMetadataFillingProposalsByJobIdAcceptResponses = {
+    /**
+     * Returns the updated proposal
+     */
+    200: unknown;
+};
+
+export type PostMetadataFillingProposalsByJobIdDiscardData = {
+    body?: never;
+    headers: {
+        'User-ID': string;
+    };
+    path: {
+        job_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/proposals/{job_id}/discard/';
+};
+
+export type PostMetadataFillingProposalsByJobIdDiscardErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Caller does not own this proposal
+     */
+    403: unknown;
+    /**
+     * Proposal not found
+     */
+    404: unknown;
+    /**
+     * Proposal is no longer pending review, or its job is being bulk reviewed
+     */
+    409: unknown;
+    /**
+     * The job could not be updated, the request may be retried
+     */
+    502: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostMetadataFillingProposalsByJobIdDiscardError = PostMetadataFillingProposalsByJobIdDiscardErrors[keyof PostMetadataFillingProposalsByJobIdDiscardErrors];
+
+export type PostMetadataFillingProposalsByJobIdDiscardResponses = {
+    /**
+     * Returns the updated proposal
+     */
+    200: unknown;
+};
+
+export type PostMetadataFillingProposalsByJobIdRegenerateData = {
+    body?: never;
+    headers: {
+        'User-ID': string;
+    };
+    path: {
+        job_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/proposals/{job_id}/regenerate/';
+};
+
+export type PostMetadataFillingProposalsByJobIdRegenerateErrors = {
+    /**
+     * None of the proposal's fields can be filled by AI
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Caller does not own this proposal, or AI metadata filling is not enabled for this
+     * domain or is temporarily unavailable (METADATA_FILLING_ENABLED kill switch)
+     *
+     */
+    403: unknown;
+    /**
+     * Proposal not found
+     */
+    404: unknown;
+    /**
+     * Proposal is no longer pending review, its job is being bulk reviewed, or
+     * another job is already in flight for this asset version
+     *
+     */
+    409: unknown;
+    /**
+     * The job could not be read or updated, the request may be retried
+     */
+    502: unknown;
+    /**
+     * The metadata filling queue is unavailable, the request may be retried
+     */
+    503: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostMetadataFillingProposalsByJobIdRegenerateError = PostMetadataFillingProposalsByJobIdRegenerateErrors[keyof PostMetadataFillingProposalsByJobIdRegenerateErrors];
+
+export type PostMetadataFillingProposalsByJobIdRegenerateResponses = {
+    /**
+     * Returns the fresh job_id (status WAITING)
+     */
+    201: unknown;
+};
+
+export type PostMetadataFillingProposalsByParentJobIdBulkAcceptData = {
+    body?: never;
+    headers: {
+        'User-ID': string;
+    };
+    path: {
+        parent_job_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/proposals/{parent_job_id}/bulk/accept/';
+};
+
+export type PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors = {
+    /**
+     * Not a metadata filling job, no children, or no children pending review
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * AI metadata filling is not enabled, or the caller did not trigger the job
+     */
+    403: unknown;
+    /**
+     * Parent job not found
+     */
+    404: unknown;
+    /**
+     * The job is still running, or a bulk review of its proposals is in progress
+     */
+    409: unknown;
+    /**
+     * The parent job or its children could not be read or paged
+     */
+    502: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostMetadataFillingProposalsByParentJobIdBulkAcceptError = PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors[keyof PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors];
+
+export type PostMetadataFillingProposalsByParentJobIdBulkAcceptResponses = {
+    /**
+     * The proposals will be accepted in the background
+     */
+    202: unknown;
+};
+
+export type PostMetadataFillingProposalsByParentJobIdBulkDiscardData = {
+    body?: never;
+    headers: {
+        'User-ID': string;
+    };
+    path: {
+        parent_job_id: string;
+    };
+    query?: never;
+    url: '/v1/metadata_filling/proposals/{parent_job_id}/bulk/discard/';
+};
+
+export type PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors = {
+    /**
+     * Not a metadata filling job, no children, or no children pending review
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * AI metadata filling is not enabled, or the caller did not trigger the job
+     */
+    403: unknown;
+    /**
+     * Parent job not found
+     */
+    404: unknown;
+    /**
+     * The job is still running, or a bulk review of its proposals is in progress
+     */
+    409: unknown;
+    /**
+     * The parent job or its children could not be read or paged
+     */
+    502: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostMetadataFillingProposalsByParentJobIdBulkDiscardError = PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors[keyof PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors];
+
+export type PostMetadataFillingProposalsByParentJobIdBulkDiscardResponses = {
+    /**
+     * The proposals will be discarded in the background
+     */
+    202: unknown;
+};
+
+export type PostSearchCriteriaFaceRecognitionBulkExtractData = {
+    /**
+     * body
+     */
+    body: SearchBulkFaceExtractSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/search_criteria/face_recognition/bulk/extract/';
+};
+
+export type PostSearchCriteriaFaceRecognitionBulkExtractErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Face recognition is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaFaceRecognitionBulkExtractError = PostSearchCriteriaFaceRecognitionBulkExtractErrors[keyof PostSearchCriteriaFaceRecognitionBulkExtractErrors];
+
+export type PostSearchCriteriaFaceRecognitionBulkExtractResponses = {
+    /**
+     * Process started
+     */
+    202: unknown;
+};
+
+export type PostSearchCriteriaMetadataFillingBulkData = {
+    /**
+     * body
+     */
+    body: SearchBulkMetadataFillingSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/search_criteria/metadata_filling/bulk/';
+};
+
+export type PostSearchCriteriaMetadataFillingBulkErrors = {
+    /**
+     * Bad request, or none of the requested fields can be filled by AI
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * AI metadata filling is not enabled for this domain, or is temporarily unavailable
+     * (METADATA_FILLING_ENABLED kill switch)
+     *
+     */
+    403: unknown;
+    /**
+     * Metadata view doesn't exist
+     */
+    404: unknown;
+    /**
+     * The metadata view could not be read, the request may be retried
+     */
+    502: unknown;
+    /**
+     * The metadata filling queue is unavailable, the request may be retried
+     */
+    503: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaMetadataFillingBulkError = PostSearchCriteriaMetadataFillingBulkErrors[keyof PostSearchCriteriaMetadataFillingBulkErrors];
+
+export type PostSearchCriteriaMetadataFillingBulkResponses = {
+    /**
+     * Returns the job status and job ID
+     */
+    201: unknown;
+};

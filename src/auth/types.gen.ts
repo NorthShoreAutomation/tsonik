@@ -7,6 +7,7 @@ export type ClientOptions = {
 export type AppCreateSchema = {
     allowed_origins?: Array<string> | null;
     allowed_scopes?: Array<string> | null;
+    client_id?: string | null;
     readonly client_secret?: string | null;
     readonly date_created?: string | null;
     readonly date_modified?: string | null;
@@ -28,6 +29,7 @@ export type AppCreateSchemaType = 'OAUTH' | 'PAT';
 export type AppSchema = {
     allowed_origins?: Array<string> | null;
     allowed_scopes?: Array<string> | null;
+    readonly client_id?: string | null;
     readonly date_created?: string | null;
     readonly date_modified?: string | null;
     default_user_id?: string | null;
@@ -413,6 +415,7 @@ export type OAuth2AuthorizeClientSchema = {
 export type OAuth2AuthorizeDescribeSchema = {
     client: OAuth2AuthorizeClientSchema;
     redirect_uri: string;
+    requires_admin_approval?: boolean | null;
     scopes: Array<string>;
     state?: string | null;
     system_domain: OAuth2AuthorizeSystemDomain;
@@ -448,6 +451,28 @@ export type OAuth2AuthorizeUserSchema = {
     last_name?: string | null;
     photo?: string | null;
 };
+
+export type OAuthClientRegistrationResponseSchema = {
+    client_id: string;
+    client_id_issued_at: number;
+    client_name?: string | null;
+    client_uri?: string | null;
+    grant_types: Array<string>;
+    redirect_uris: Array<string>;
+    response_types: Array<string>;
+    token_endpoint_auth_method: string;
+};
+
+export type OAuthClientRegistrationSchema = {
+    client_name?: string | null;
+    client_uri?: string | null;
+    grant_types?: Array<'authorization_code' | 'refresh_token'> | null;
+    redirect_uris: Array<string>;
+    response_types?: Array<'code'> | null;
+    token_endpoint_auth_method?: OAuthClientRegistrationSchemaTokenEndpointAuthMethod | null;
+};
+
+export type OAuthClientRegistrationSchemaTokenEndpointAuthMethod = 'none';
 
 export type OAuthScopesSchema = {
     readonly scopes?: Array<string> | null;
@@ -779,6 +804,26 @@ export type SystemDomainSuperAdminSchemaStatus = 'ACTIVE' | 'DEACTIVATED' | 'FRO
 
 export type SystemDomainSuperAdminSchemaType = 'CUSTOMER' | 'INTERNAL' | 'PARTNER' | 'TRIAL';
 
+export type SystemDomainWildmokaConfigPublicSchema = {
+    /**
+     * Wildmoka API endpoint URL
+     */
+    api_base_url?: string | null;
+    features?: Array<string> | null;
+    /**
+     * JWT issuer to use for authentication
+     */
+    issuer?: string | null;
+    /**
+     * JWT secret key to use for authentication
+     */
+    secret_key?: string | null;
+    /**
+     * Wildmoka UI endpoint URL
+     */
+    ui_base_url?: string | null;
+};
+
 export type SystemDomainWildmokaConfigSchema = {
     /**
      * Wildmoka API endpoint URL
@@ -788,10 +833,6 @@ export type SystemDomainWildmokaConfigSchema = {
      * JWT issuer to use for authentication
      */
     issuer?: string | null;
-    /**
-     * AWS IAM role ARN for Wildmoka S3 access
-     */
-    role_arn?: string | null;
     /**
      * JWT secret key to use for authentication
      */
@@ -885,6 +926,10 @@ export type TokenMultiplatformLoginSchema = {
     readonly is_saml_authenticated?: boolean | null;
     readonly is_super_admin?: boolean | null;
     readonly is_super_admin_light?: boolean | null;
+    /**
+     * Only returned when the login is requested with grant_type=refresh_token
+     */
+    readonly refresh_token?: string | null;
     readonly system_domain_id?: string | null;
     readonly system_domain_is_plg?: boolean | null;
     system_domain_status?: TokenMultiplatformLoginSchemaSystemDomainStatus | null;
@@ -997,6 +1042,7 @@ export type SystemDomainFeatureSchemaBase = {
 export type AppCreateSchemaWritable = {
     allowed_origins?: Array<string> | null;
     allowed_scopes?: Array<string> | null;
+    client_id?: string | null;
     default_user_id?: string | null;
     description?: string | null;
     name: string;
@@ -1318,7 +1364,7 @@ export type GetAppsData = {
          */
         per_page?: number;
         /**
-         * ID of a last file set on previous page
+         * ID of a last app on previous page
          */
         last_id?: string;
     };
@@ -1326,6 +1372,10 @@ export type GetAppsData = {
 };
 
 export type GetAppsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -1342,7 +1392,7 @@ export type GetAppsError = GetAppsErrors[keyof GetAppsErrors];
 
 export type GetAppsResponses = {
     /**
-     * Returns a list of app
+     * Returns a list of apps
      */
     200: AppsSchema;
 };
@@ -1493,7 +1543,7 @@ export type PostAppsInstanceError = PostAppsInstanceErrors[keyof PostAppsInstanc
 
 export type PostAppsInstanceResponses = {
     /**
-     * Returns a created app
+     * Returns a created app instance
      */
     201: ApprovedAppInstanceSchema;
 };
@@ -1518,6 +1568,10 @@ export type DeleteAppsInstanceByApprovedInstanceIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * App instance does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1556,6 +1610,10 @@ export type GetAppsInstanceByApprovedInstanceIdErrors = {
      */
     401: unknown;
     /**
+     * App instance does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1567,9 +1625,9 @@ export type GetAppsInstanceByApprovedInstanceIdError = GetAppsInstanceByApproved
 
 export type GetAppsInstanceByApprovedInstanceIdResponses = {
     /**
-     * Returns auth info
+     * Returns an approved app instance
      */
-    200: ExternalAuthSchema;
+    200: ApprovedAppInstanceSchema;
 };
 
 export type GetAppsInstanceByApprovedInstanceIdResponse = GetAppsInstanceByApprovedInstanceIdResponses[keyof GetAppsInstanceByApprovedInstanceIdResponses];
@@ -1624,6 +1682,14 @@ export type DeleteAppsByAppIdErrors = {
      */
     401: unknown;
     /**
+     * App is reserved and can not be deleted
+     */
+    403: unknown;
+    /**
+     * App does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1661,6 +1727,10 @@ export type GetAppsByAppIdErrors = {
      */
     401: unknown;
     /**
+     * App does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1672,7 +1742,7 @@ export type GetAppsByAppIdError = GetAppsByAppIdErrors[keyof GetAppsByAppIdError
 
 export type GetAppsByAppIdResponses = {
     /**
-     * Returns a app
+     * Returns an app
      */
     200: AppSchema;
 };
@@ -1700,6 +1770,14 @@ export type PatchAppsByAppIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * App is reserved and can not be edited
+     */
+    403: unknown;
+    /**
+     * App does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1740,6 +1818,14 @@ export type PutAppsByAppIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * App is reserved and can not be edited
+     */
+    403: unknown;
+    /**
+     * App does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1783,6 +1869,14 @@ export type PostAppsByAppIdTokenErrors = {
      */
     401: unknown;
     /**
+     * No permission to generate a token for the app
+     */
+    403: unknown;
+    /**
+     * App does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1819,6 +1913,10 @@ export type PostAuthAdLoginErrors = {
      */
     400: unknown;
     /**
+     * Not implemented
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1853,6 +1951,10 @@ export type PostAuthCurrentOtpGenerateErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -1960,7 +2062,12 @@ export type PostAuthMultidomainLoginData = {
         'Temp-Auth-Token': string;
     };
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Set to refresh_token to also issue a refresh token
+         */
+        grant_type?: string;
+    };
     url: '/v1/auth/multidomain/login/';
 };
 
@@ -1973,6 +2080,14 @@ export type PostAuthMultidomainLoginErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Trial or contract of the system domain has ended
+     */
+    403: unknown;
+    /**
+     * User or system domain does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -2036,7 +2151,12 @@ export type PostAuthSamlAcsByPublicIdData = {
     path: {
         public_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Name of the app to sign in to
+         */
+        'app-name'?: string;
+    };
     url: '/v1/auth/saml/acs/{public_id}/';
 };
 
@@ -2049,6 +2169,10 @@ export type PostAuthSamlAcsByPublicIdErrors = {
      * Unauthorized request
      */
     401: unknown;
+    /**
+     * Trial or contract of the system domain has ended
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -2080,7 +2204,12 @@ export type PostAuthSamlAcsBySystemDomainIdByIdentityProviderIdData = {
         system_domain_id: string;
         identity_provider_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Name of the app to sign in to
+         */
+        'app-name'?: string;
+    };
     url: '/v1/auth/saml/acs/{system_domain_id}/{identity_provider_id}/';
 };
 
@@ -2138,6 +2267,14 @@ export type PostAuthSamlDomainsErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * Identity provider does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2149,7 +2286,7 @@ export type PostAuthSamlDomainsError = PostAuthSamlDomainsErrors[keyof PostAuthS
 
 export type PostAuthSamlDomainsResponses = {
     /**
-     * Returns an identity provider
+     * Returns a created domain to identity provider mapping
      */
     201: DomainIdentityProviderMapSchema;
 };
@@ -2174,6 +2311,10 @@ export type DeleteAuthSamlDomainsByDomainErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Does not exist
      */
@@ -2307,7 +2448,7 @@ export type PostAuthSamlIdpConvertResponses = {
     /**
      * Returns an identity provider
      */
-    201: IdentityProviderSchema;
+    200: IdentityProviderSchema;
 };
 
 export type PostAuthSamlIdpConvertResponse = PostAuthSamlIdpConvertResponses[keyof PostAuthSamlIdpConvertResponses];
@@ -2494,6 +2635,10 @@ export type PostAuthSamlLoginData = {
 
 export type PostAuthSamlLoginErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -2509,7 +2654,7 @@ export type PostAuthSamlLoginError = PostAuthSamlLoginErrors[keyof PostAuthSamlL
 
 export type PostAuthSamlLoginResponses = {
     /**
-     * Returns an saml sso url
+     * Returns a saml sso url
      */
     200: {
         /**
@@ -2540,6 +2685,10 @@ export type PostAuthSamlLogoutByPublicIdErrors = {
      */
     401: unknown;
     /**
+     * Identity provider does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2551,11 +2700,11 @@ export type PostAuthSamlLogoutByPublicIdError = PostAuthSamlLogoutByPublicIdErro
 
 export type PostAuthSamlLogoutByPublicIdResponses = {
     /**
-     * Returns an saml slo url
+     * Returns a saml slo url
      */
     200: {
         /**
-         * saml sso url. No url is returned if Single Logout is unsupported by IdP
+         * saml slo url. No url is returned if Single Logout is unsupported by IdP
          */
         url?: string | null;
     };
@@ -2645,6 +2794,10 @@ export type PostAuthSamlMultidomainLoginData = {
 };
 
 export type PostAuthSamlMultidomainLoginErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Requested page does not exist
      */
@@ -2752,7 +2905,16 @@ export type GetAuthSamlSsoByPublicIdData = {
     path: {
         public_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Set to refresh_token to also issue a refresh token
+         */
+        grant_type?: string;
+        /**
+         * Path to redirect to after a successful login
+         */
+        next?: string;
+    };
     url: '/v1/auth/saml/sso/{public_id}/';
 };
 
@@ -2788,7 +2950,12 @@ export type GetAuthSamlSsoBySystemDomainIdByIdentityProviderIdData = {
         system_domain_id: string;
         identity_provider_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Path to redirect to after a successful login
+         */
+        next?: string;
+    };
     url: '/v1/auth/saml/sso/{system_domain_id}/{identity_provider_id}/';
 };
 
@@ -2824,7 +2991,12 @@ export type PostAuthSimpleLoginData = {
      */
     body: SimpleLoginSchemaWritable;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Set to refresh_token to also issue a refresh token
+         */
+        grant_type?: string;
+    };
     url: '/v1/auth/simple/login/';
 };
 
@@ -2833,6 +3005,18 @@ export type PostAuthSimpleLoginErrors = {
      * Bad request
      */
     400: unknown;
+    /**
+     * Trial or contract of the system domain has ended
+     */
+    403: unknown;
+    /**
+     * System domain does not exist
+     */
+    404: unknown;
+    /**
+     * Too many failed login attempts
+     */
+    429: unknown;
     /**
      * Error response
      */
@@ -2946,6 +3130,10 @@ export type PostAuthTokenErrors = {
      */
     401: unknown;
     /**
+     * OAuth tokens can't create new tokens
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3018,6 +3206,14 @@ export type DeleteAuthTokenByTokenIdErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * Token does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3059,6 +3255,14 @@ export type GetAuthTokenByTokenIdErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * Token does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3072,8 +3276,10 @@ export type GetAuthTokenByTokenIdResponses = {
     /**
      * Returns a token
      */
-    200: unknown;
+    200: TokenOutputSchema;
 };
+
+export type GetAuthTokenByTokenIdResponse = GetAuthTokenByTokenIdResponses[keyof GetAuthTokenByTokenIdResponses];
 
 export type GetAuthTokensData = {
     body?: never;
@@ -3084,7 +3290,7 @@ export type GetAuthTokensData = {
          */
         per_page?: number;
         /**
-         * ID of a last file set on previous page
+         * ID of a last token on previous page
          */
         last_id?: string;
     };
@@ -3093,9 +3299,17 @@ export type GetAuthTokensData = {
 
 export type GetAuthTokensErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -3126,7 +3340,7 @@ export type GetAuthByAppIdTokensData = {
          */
         per_page?: number;
         /**
-         * ID of a last file set on previous page
+         * ID of a last token on previous page
          */
         last_id?: string;
     };
@@ -3135,9 +3349,17 @@ export type GetAuthByAppIdTokensData = {
 
 export type GetAuthByAppIdTokensErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -3165,7 +3387,12 @@ export type PutInvitationCompleteByResetHashData = {
     path: {
         reset_hash: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Name of the app to log in to
+         */
+        app_name?: string;
+    };
     url: '/v1/invitation/complete/{reset_hash}/';
 };
 
@@ -3212,6 +3439,10 @@ export type PostMarketplaceGoogleLinkErrors = {
      * Bad request
      */
     400: unknown;
+    /**
+     * System domain does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -3334,7 +3565,7 @@ export type PostOauthAuthorizeData = {
          */
         redirect_uri: string;
         /**
-         * Space-separated list of scopes to request (e.g. "assets:read assets:write"). Unlike the GET describe step, this endpoint requires every requested scope to be within the application's allowed scopes and rejects the whole request otherwise (no partial grants), since this is the step that actually mints the authorization code. Every requested scope must also be one this platform supports.
+         * Space-separated list of scopes to request (e.g. "assets:read assets:write"). Unlike the GET describe step, this endpoint requires every requested scope to be within the application's allowed scopes and rejects the whole request otherwise (no partial grants), since this is the step that actually mints the authorization code. Every requested scope must also be one this platform supports. When an admin approves an application that isn't in the domain yet (requires_admin_approval), it is created with exactly these scopes.
          */
         scope: string;
         /**
@@ -3376,6 +3607,41 @@ export type PostOauthAuthorizeResponses = {
 };
 
 export type PostOauthAuthorizeResponse = PostOauthAuthorizeResponses[keyof PostOauthAuthorizeResponses];
+
+export type PostOauthRegisterData = {
+    body: OAuthClientRegistrationSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/oauth/register/';
+};
+
+export type PostOauthRegisterErrors = {
+    /**
+     * invalid_redirect_uri when a redirect_uri is not allowlisted, invalid_client_metadata for any other unsupported metadata
+     */
+    400: unknown;
+    /**
+     * Dynamic Client Registration is disabled
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostOauthRegisterError = PostOauthRegisterErrors[keyof PostOauthRegisterErrors];
+
+export type PostOauthRegisterResponses = {
+    /**
+     * The client was registered
+     */
+    201: OAuthClientRegistrationResponseSchema;
+};
+
+export type PostOauthRegisterResponse = PostOauthRegisterResponses[keyof PostOauthRegisterResponses];
 
 export type PostOauthTokenData = {
     body: {
@@ -3611,6 +3877,10 @@ export type GetReferralCodesErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3622,7 +3892,7 @@ export type GetReferralCodesError = GetReferralCodesErrors[keyof GetReferralCode
 
 export type GetReferralCodesResponses = {
     /**
-     * Returns a referral_code
+     * Returns a list of referral codes
      */
     200: ReferralCodesSchema;
 };
@@ -3648,6 +3918,10 @@ export type PostReferralCodesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Code already exists
      */
@@ -3690,6 +3964,14 @@ export type DeleteReferralCodesByCodeErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * Referral code does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3726,6 +4008,14 @@ export type GetReferralCodesByCodeErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * Referral code does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -3863,7 +4153,12 @@ export type PostRegistrationsVerifyByEmailHashData = {
     path: {
         email_hash: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Name of the app to log in to
+         */
+        app_name?: string;
+    };
     url: '/v1/registrations/verify/{email_hash}/';
 };
 
@@ -3876,6 +4171,10 @@ export type PostRegistrationsVerifyByEmailHashErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Registration is already being processed
+     */
+    425: unknown;
     /**
      * Error response
      */
@@ -3907,6 +4206,14 @@ export type GetSystemDomainsData = {
          * Comma separated list of statuses to show
          */
         statuses?: string;
+        /**
+         * Comma separated list of types to show
+         */
+        types?: string;
+        /**
+         * Comma separated list of fields to return
+         */
+        fields?: string;
     };
     url: '/v1/system_domains/';
 };
@@ -3916,6 +4223,10 @@ export type GetSystemDomainsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -3939,7 +4250,7 @@ export type PostSystemDomainsData = {
     /**
      * body
      */
-    body: SystemDomainSchemaWritable;
+    body: SystemDomainSuperAdminSchemaWritable;
     path?: never;
     query?: never;
     url: '/v1/system_domains/';
@@ -3955,6 +4266,10 @@ export type PostSystemDomainsErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3968,7 +4283,7 @@ export type PostSystemDomainsResponses = {
     /**
      * Returns a created system domain
      */
-    201: SystemDomainSchema;
+    201: SystemDomainSuperAdminSchema;
 };
 
 export type PostSystemDomainsResponse = PostSystemDomainsResponses[keyof PostSystemDomainsResponses];
@@ -3991,6 +4306,10 @@ export type GetSystemDomainsBasicBySystemDomainIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * System domain does not exist
      */
@@ -4036,6 +4355,10 @@ export type PostSystemDomainsReferralCodeByReferralCodeErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -4080,15 +4403,31 @@ export type GetSystemDomainsSearchData = {
          * filter by field_name
          */
         field_name?: string;
+        /**
+         * Comma separated list of system domain IDs to return
+         */
+        ids?: string;
+        /**
+         * Comma separated list of fields to return
+         */
+        fields?: string;
     };
     url: '/v1/system_domains/search/';
 };
 
 export type GetSystemDomainsSearchErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -4120,6 +4459,10 @@ export type GetSystemDomainsTemplatesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -4158,6 +4501,14 @@ export type DeleteSystemDomainsBySystemDomainIdErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * System domain does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -4194,6 +4545,10 @@ export type GetSystemDomainsBySystemDomainIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * System domain does not exist
      */
@@ -4239,6 +4594,10 @@ export type PatchSystemDomainsBySystemDomainIdErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
      * System domain does not exist
      */
     404: unknown;
@@ -4283,6 +4642,10 @@ export type PutSystemDomainsBySystemDomainIdErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
      * System domain does not exist
      */
     404: unknown;
@@ -4305,6 +4668,51 @@ export type PutSystemDomainsBySystemDomainIdResponses = {
 
 export type PutSystemDomainsBySystemDomainIdResponse = PutSystemDomainsBySystemDomainIdResponses[keyof PutSystemDomainsBySystemDomainIdResponses];
 
+export type GetSystemDomainsBySystemDomainIdConfigWildmokaPublicData = {
+    body?: never;
+    path: {
+        system_domain_id: string;
+    };
+    query?: never;
+    url: '/v1/system_domains/{system_domain_id}/config/wildmoka/public/';
+};
+
+export type GetSystemDomainsBySystemDomainIdConfigWildmokaPublicErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * System domain does not exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetSystemDomainsBySystemDomainIdConfigWildmokaPublicError = GetSystemDomainsBySystemDomainIdConfigWildmokaPublicErrors[keyof GetSystemDomainsBySystemDomainIdConfigWildmokaPublicErrors];
+
+export type GetSystemDomainsBySystemDomainIdConfigWildmokaPublicResponses = {
+    /**
+     * Returns the Wildmoka config of a system domain
+     */
+    200: SystemDomainWildmokaConfigPublicSchema;
+};
+
+export type GetSystemDomainsBySystemDomainIdConfigWildmokaPublicResponse = GetSystemDomainsBySystemDomainIdConfigWildmokaPublicResponses[keyof GetSystemDomainsBySystemDomainIdConfigWildmokaPublicResponses];
+
 export type DeleteSystemDomainsBySystemDomainIdE2eData = {
     body?: never;
     path: {
@@ -4323,6 +4731,14 @@ export type DeleteSystemDomainsBySystemDomainIdE2eErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * System domain does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -4364,6 +4780,18 @@ export type PostSystemDomainsBySystemDomainIdFeaturesErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * System domain does not exist
+     */
+    404: unknown;
+    /**
+     * Publishing is already enabled for this system domain
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -4375,12 +4803,10 @@ export type PostSystemDomainsBySystemDomainIdFeaturesError = PostSystemDomainsBy
 
 export type PostSystemDomainsBySystemDomainIdFeaturesResponses = {
     /**
-     * Returns a created system domain
+     * Feature was enabled
      */
-    200: EnableSystemDomainFeatureSchema;
+    200: unknown;
 };
-
-export type PostSystemDomainsBySystemDomainIdFeaturesResponse = PostSystemDomainsBySystemDomainIdFeaturesResponses[keyof PostSystemDomainsBySystemDomainIdFeaturesResponses];
 
 export type DeleteSystemDomainsBySystemDomainIdLogoData = {
     body?: never;
@@ -4400,6 +4826,10 @@ export type DeleteSystemDomainsBySystemDomainIdLogoErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * System domain does not exist
      */
@@ -4437,6 +4867,10 @@ export type PostSystemDomainsBySystemDomainIdLogoErrors = {
      * Bad request
      */
     400: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * System domain does not exist
      */
@@ -4487,6 +4921,10 @@ export type PatchSystemDomainsBySystemDomainIdProfileErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
      * System domain does not exist
      */
     404: unknown;
@@ -4530,6 +4968,14 @@ export type PostSystemDomainsBySystemDomainIdReindexErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * You can only reindex your own domain
+     */
+    403: unknown;
+    /**
+     * System domain does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */

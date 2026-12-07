@@ -49,7 +49,7 @@ export type GroupBaseSchema = {
     saml_primary_group_priority?: number | null;
 };
 
-export type GroupBaseSchemaDefaultUserType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type GroupBaseSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type GroupBaseSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
 
@@ -70,7 +70,7 @@ export type GroupCreateSchema = {
     saml_primary_group_priority?: number | null;
 };
 
-export type GroupCreateSchemaDefaultUserType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type GroupCreateSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type GroupCreateSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
 
@@ -89,7 +89,7 @@ export type GroupElasticSchema = {
     saml_primary_group_priority?: number | null;
 };
 
-export type GroupElasticSchemaDefaultUserType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type GroupElasticSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type GroupElasticSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
 
@@ -128,7 +128,7 @@ export type GroupSchema = {
     saml_primary_group_priority?: number | null;
 };
 
-export type GroupSchemaDefaultUserType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type GroupSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type GroupSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
 
@@ -147,7 +147,7 @@ export type GroupWithRolesBaseSchema = {
     saml_primary_group_priority?: number | null;
 };
 
-export type GroupWithRolesBaseSchemaDefaultUserType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type GroupWithRolesBaseSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type GroupWithRolesBaseSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
 
@@ -168,7 +168,7 @@ export type GroupWithRolesElasticSchema = {
     saml_primary_group_priority?: number | null;
 };
 
-export type GroupWithRolesElasticSchemaDefaultUserType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type GroupWithRolesElasticSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type GroupWithRolesElasticSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
 
@@ -258,6 +258,17 @@ export type ReindexGroupSchema = {
     sync_to_another_dc?: boolean | null;
 };
 
+export type ReindexJobSchema = {
+    /**
+     * ID of the scheduled reindex task
+     */
+    readonly job_id?: string | null;
+    /**
+     * State of the scheduled reindex task
+     */
+    readonly status?: string | null;
+};
+
 export type ReindexUserSchema = {
     sync_to_another_dc?: boolean | null;
 };
@@ -273,7 +284,10 @@ export type RoleCategories = {
     metadata_admin?: boolean | null;
     organize?: boolean | null;
     others?: boolean | null;
+    portals?: boolean | null;
+    publish?: boolean | null;
     storage_admin?: boolean | null;
+    themes?: boolean | null;
     upload?: boolean | null;
     users_groups_admin?: boolean | null;
 };
@@ -289,7 +303,10 @@ export type RoleCategoriesSchema = {
     metadata_admin?: boolean | null;
     organize?: boolean | null;
     others?: boolean | null;
+    portals?: boolean | null;
+    publish?: boolean | null;
     storage_admin?: boolean | null;
+    themes?: boolean | null;
     upload?: boolean | null;
     users_groups_admin?: boolean | null;
 };
@@ -311,7 +328,7 @@ export type RoleGroupSchema = {
     saml_primary_group_priority?: number | null;
 };
 
-export type RoleGroupSchemaDefaultUserType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type RoleGroupSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type RoleGroupSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
 
@@ -346,7 +363,7 @@ export type TeamSchema = {
     saml_primary_group_priority?: number | null;
 };
 
-export type TeamSchemaDefaultUserType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type TeamSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type TeamSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
 
@@ -400,7 +417,7 @@ export type UserBaseSchema = {
     system_domains?: Array<string> | null;
     system_metadata?: UserSystemMetadata | null;
     readonly system_name?: string | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserBaseSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
@@ -470,7 +487,7 @@ export type UserCreateSchema = {
     system_domains?: Array<string> | null;
     system_metadata?: UserSystemMetadata | null;
     readonly system_name?: string | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserCreateSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
@@ -516,7 +533,7 @@ export type UserEditInternalSchema = {
     system_domains?: Array<string> | null;
     system_metadata?: UserSystemMetadata | null;
     readonly system_name?: string | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserEditInternalSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
@@ -562,7 +579,7 @@ export type UserEditSchema = {
     system_domains?: Array<string> | null;
     system_metadata?: UserSystemMetadata | null;
     readonly system_name?: string | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserEditSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
@@ -610,7 +627,7 @@ export type UserElastic = {
     system_domains?: Array<string> | null;
     system_metadata?: UserSystemMetadata | null;
     readonly system_name?: string | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserElasticOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
@@ -656,7 +673,7 @@ export type UserElasticSchema = {
     system_domains?: Array<string> | null;
     system_metadata?: UserSystemMetadata | null;
     readonly system_name?: string | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserElasticSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
@@ -684,7 +701,7 @@ export type UserInviteRequestLinkSchema = {
     type?: UserInviteRequestLinkSchemaType | null;
 };
 
-export type UserInviteRequestLinkSchemaType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type UserInviteRequestLinkSchemaType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type UserLoginSchema = {
     email: string;
@@ -747,7 +764,7 @@ export type UserSamlCreateSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 
 
 export type UserSamlCreateSchemaStatus = 'ACTIVE' | 'BLOCKED' | 'DELETED' | 'INACTIVE';
 
-export type UserSamlCreateSchemaType = 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+export type UserSamlCreateSchemaType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type UserSamlIdpUpdateSchema = {
     email: string;
@@ -777,14 +794,14 @@ export type UserSchema = {
      */
     description?: string | null;
     readonly disable_mixpanel?: boolean | null;
-    email?: string | null;
+    email: string;
     email_marketing_consent?: boolean | null;
     first_name?: string | null;
-    groups?: Array<string> | null;
+    groups: Array<string>;
     readonly has_domain_been_migrated_to_simplified_acls?: boolean | null;
     hide_email?: boolean | null;
     hide_phone?: boolean | null;
-    readonly id?: string | null;
+    readonly id: string;
     readonly identity_provider_id?: string | null;
     is_admin?: boolean | null;
     readonly is_super_admin?: boolean | null;
@@ -793,7 +810,7 @@ export type UserSchema = {
     readonly last_successful_auth?: string | null;
     readonly last_unsuccessful_auth?: string | null;
     readonly last_web_login?: string | null;
-    metadata?: unknown;
+    metadata: unknown;
     onboarding_goal?: UserSchemaOnboardingGoal | null;
     readonly password_changed?: string | null;
     phone?: string | null;
@@ -803,11 +820,11 @@ export type UserSchema = {
     readonly photo_storage_id?: string | null;
     primary_group?: string | null;
     status?: UserSchemaStatus | null;
-    readonly system_domain_id?: string | null;
-    system_domains?: Array<string> | null;
+    readonly system_domain_id: string;
+    system_domains: Array<string>;
     system_metadata?: UserSystemMetadata | null;
     readonly system_name?: string | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
@@ -844,14 +861,14 @@ export type UserWithSeparatedGroupsSchema = {
      */
     description?: string | null;
     readonly disable_mixpanel?: boolean | null;
-    email?: string | null;
+    email: string;
     email_marketing_consent?: boolean | null;
     first_name?: string | null;
-    groups?: Array<string> | null;
+    groups: Array<string>;
     readonly has_domain_been_migrated_to_simplified_acls?: boolean | null;
     hide_email?: boolean | null;
     hide_phone?: boolean | null;
-    readonly id?: string | null;
+    readonly id: string;
     readonly identity_provider_id?: string | null;
     is_admin?: boolean | null;
     readonly is_super_admin?: boolean | null;
@@ -860,7 +877,7 @@ export type UserWithSeparatedGroupsSchema = {
     readonly last_successful_auth?: string | null;
     readonly last_unsuccessful_auth?: string | null;
     readonly last_web_login?: string | null;
-    metadata?: unknown;
+    metadata: unknown;
     onboarding_goal?: UserWithSeparatedGroupsSchemaOnboardingGoal | null;
     readonly password_changed?: string | null;
     phone?: string | null;
@@ -869,14 +886,14 @@ export type UserWithSeparatedGroupsSchema = {
     readonly photo_small?: string | null;
     readonly photo_storage_id?: string | null;
     primary_group?: string | null;
-    readonly role_groups?: Array<string> | null;
+    readonly role_groups: Array<string>;
     status?: UserWithSeparatedGroupsSchemaStatus | null;
-    readonly system_domain_id?: string | null;
-    system_domains?: Array<string> | null;
+    readonly system_domain_id: string;
+    system_domains: Array<string>;
     system_metadata?: UserSystemMetadataSchema | null;
     readonly system_name?: string | null;
-    readonly teams?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    readonly teams: Array<string>;
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserWithSeparatedGroupsSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
@@ -1080,7 +1097,7 @@ export type UserBaseSchemaWritable = {
     primary_group?: string | null;
     status?: UserBaseSchemaStatus | null;
     system_domains?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserBasicElasticSchemaWritable = {
@@ -1116,7 +1133,7 @@ export type UserCreateSchemaWritable = {
     primary_group?: string | null;
     status?: UserCreateSchemaStatus | null;
     system_domains?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserEditInternalSchemaWritable = {
@@ -1149,7 +1166,7 @@ export type UserEditInternalSchemaWritable = {
     primary_group?: string | null;
     status?: UserEditInternalSchemaStatus | null;
     system_domains?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserEditSchemaWritable = {
@@ -1179,7 +1196,7 @@ export type UserEditSchemaWritable = {
     primary_group?: string | null;
     status?: UserEditSchemaStatus | null;
     system_domains?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserElasticWritable = {
@@ -1208,7 +1225,7 @@ export type UserElasticWritable = {
     primary_group?: string | null;
     status?: UserElasticStatus | null;
     system_domains?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserElasticSchemaWritable = {
@@ -1237,7 +1254,7 @@ export type UserElasticSchemaWritable = {
     primary_group?: string | null;
     status?: UserElasticSchemaStatus | null;
     system_domains?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserLoginSchemaWritable = {
@@ -1283,22 +1300,22 @@ export type UserSchemaWritable = {
      * Available only for admin users
      */
     description?: string | null;
-    email?: string | null;
+    email: string;
     email_marketing_consent?: boolean | null;
     first_name?: string | null;
-    groups?: Array<string> | null;
+    groups: Array<string>;
     hide_email?: boolean | null;
     hide_phone?: boolean | null;
     is_admin?: boolean | null;
     last_name?: string | null;
-    metadata?: unknown;
+    metadata: unknown;
     onboarding_goal?: UserSchemaOnboardingGoal | null;
     password?: string | null;
     phone?: string | null;
     primary_group?: string | null;
     status?: UserSchemaStatus | null;
-    system_domains?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    system_domains: Array<string>;
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UserWithSeparatedGroupsSchemaWritable = {
@@ -1312,22 +1329,22 @@ export type UserWithSeparatedGroupsSchemaWritable = {
      * Available only for admin users
      */
     description?: string | null;
-    email?: string | null;
+    email: string;
     email_marketing_consent?: boolean | null;
     first_name?: string | null;
-    groups?: Array<string> | null;
+    groups: Array<string>;
     hide_email?: boolean | null;
     hide_phone?: boolean | null;
     is_admin?: boolean | null;
     last_name?: string | null;
-    metadata?: unknown;
+    metadata: unknown;
     onboarding_goal?: UserWithSeparatedGroupsSchemaOnboardingGoal | null;
     password?: string | null;
     phone?: string | null;
     primary_group?: string | null;
     status?: UserWithSeparatedGroupsSchemaStatus | null;
-    system_domains?: Array<string> | null;
-    type: 'BROWSE_API_ONLY' | 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
+    system_domains: Array<string>;
+    type: 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 };
 
 export type UsersBasicSchemaWritable = {
@@ -1355,7 +1372,7 @@ export type GetGroupsData = {
          */
         per_page?: number;
         /**
-         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
+         * A comma separated list of fieldnames with order. For example - name,asc;date_created,desc If omitted, results default to sorting by date_created,desc.
          */
         sort?: string;
         /**
@@ -1363,7 +1380,7 @@ export type GetGroupsData = {
          */
         alias?: string;
         /**
-         * Filter by descripton
+         * Filter by description
          */
         description?: string;
         /**
@@ -1383,7 +1400,7 @@ export type GetGroupsData = {
          */
         date_modified?: string;
         /**
-         * Filter by any of field with wildcard support
+         * Filter by any field with wildcard support
          */
         query?: string;
         /**
@@ -1403,6 +1420,10 @@ export type GetGroupsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to read groups denied
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -1446,6 +1467,14 @@ export type PostGroupsErrors = {
      */
     401: unknown;
     /**
+     * Not allowed to add these roles
+     */
+    403: unknown;
+    /**
+     * Endpoint removed after the transition from Groups to Teams and Role Groups
+     */
+    410: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1477,9 +1506,33 @@ export type GetGroupsAllBasicData = {
          */
         per_page?: number;
         /**
+         * A comma separated list of fieldnames with order. For example - name,asc;date_created,desc If omitted, results default to sorting by date_created,desc.
+         */
+        sort?: string;
+        /**
          * Filter list of id:s (comma separated)
          */
         ids?: string;
+        /**
+         * Filter by alias
+         */
+        alias?: string;
+        /**
+         * Filter by description
+         */
+        description?: string;
+        /**
+         * Filter by name
+         */
+        name?: string;
+        /**
+         * Filter by group_type
+         */
+        group_type?: string;
+        /**
+         * Filter by any field with wildcard support
+         */
+        query?: string;
     };
     url: '/v1/groups/all/basic/';
 };
@@ -1493,6 +1546,10 @@ export type GetGroupsAllBasicErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to get all groups denied
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -1529,7 +1586,7 @@ export type GetGroupsBasicData = {
          */
         per_page?: number;
         /**
-         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
+         * A comma separated list of fieldnames with order. For example - name,asc;date_created,desc If omitted, results default to sorting by date_created,desc.
          */
         sort?: string;
         /**
@@ -1537,7 +1594,7 @@ export type GetGroupsBasicData = {
          */
         alias?: string;
         /**
-         * Filter by descripton
+         * Filter by description
          */
         description?: string;
         /**
@@ -1557,7 +1614,7 @@ export type GetGroupsBasicData = {
          */
         date_modified?: string;
         /**
-         * Filter by any of first_name, last_name and email with wildcard support
+         * Filter by any field with wildcard support
          */
         query?: string;
         /**
@@ -1577,6 +1634,10 @@ export type GetGroupsBasicErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * User access restricted
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -1747,7 +1808,7 @@ export type GetGroupsMappingsByNameErrors = {
      */
     401: unknown;
     /**
-     * Requested page does not exist
+     * Group mapping does not exist
      */
     404: unknown;
     /**
@@ -1787,6 +1848,10 @@ export type DeleteGroupsByGroupIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to delete group denied
+     */
+    403: unknown;
     /**
      * Group does not exist
      */
@@ -1828,6 +1893,10 @@ export type GetGroupsByGroupIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to get group denied
+     */
+    403: unknown;
     /**
      * Group does not exist
      */
@@ -1873,6 +1942,10 @@ export type PatchGroupsByGroupIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to edit group denied, or not allowed to add or remove these roles
+     */
+    403: unknown;
+    /**
      * Group does not exist
      */
     404: unknown;
@@ -1916,6 +1989,10 @@ export type PutGroupsByGroupIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to edit group denied, or not allowed to add or remove these roles
+     */
+    403: unknown;
     /**
      * Group does not exist
      */
@@ -2008,7 +2085,7 @@ export type PostGroupsByGroupIdLogoResponses = {
     /**
      * Returns url for group logo
      */
-    200: {
+    201: {
         /**
          * Url for the group logo
          */
@@ -2020,11 +2097,9 @@ export type PostGroupsByGroupIdLogoResponse = PostGroupsByGroupIdLogoResponses[k
 
 export type PostGroupsByGroupIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexGroupSchema;
     path: {
         group_id: string;
     };
@@ -2057,12 +2132,9 @@ export type PostGroupsByGroupIdReindexError = PostGroupsByGroupIdReindexErrors[k
 
 export type PostGroupsByGroupIdReindexResponses = {
     /**
-     * Returns a job
+     * Returns the scheduled reindex job
      */
-    201: {
-        job_id?: string | null;
-        status?: string | null;
-    };
+    201: ReindexJobSchema;
 };
 
 export type PostGroupsByGroupIdReindexResponse = PostGroupsByGroupIdReindexResponses[keyof PostGroupsByGroupIdReindexResponses];
@@ -2086,6 +2158,10 @@ export type DeleteGroupsByGroupIdUsersByUserIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to delete user from group denied
+     */
+    403: unknown;
     /**
      * User or Group does not exist
      */
@@ -2119,11 +2195,20 @@ export type PostGroupsByGroupIdUsersByUserIdData = {
         group_id: string;
         user_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Reindex the user immediately instead of scheduling the reindexing
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/groups/{group_id}/users/{user_id}/';
 };
 
 export type PostGroupsByGroupIdUsersByUserIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -2164,7 +2249,7 @@ export type GetRoleGroupsData = {
          */
         per_page?: number;
         /**
-         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
+         * A comma separated list of fieldnames with order. For example - name,asc;date_created,desc If omitted, results default to sorting by date_created,desc.
          */
         sort?: string;
         /**
@@ -2172,7 +2257,7 @@ export type GetRoleGroupsData = {
          */
         alias?: string;
         /**
-         * Filter by descripton
+         * Filter by description
          */
         description?: string;
         /**
@@ -2192,7 +2277,7 @@ export type GetRoleGroupsData = {
          */
         date_modified?: string;
         /**
-         * Filter by any of field with wildcard support
+         * Filter by any field with wildcard support
          */
         query?: string;
         /**
@@ -2212,6 +2297,10 @@ export type GetRoleGroupsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to read role groups denied
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -2255,6 +2344,10 @@ export type PostRoleGroupsErrors = {
      */
     401: unknown;
     /**
+     * Not allowed to add these roles
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2286,7 +2379,7 @@ export type GetRoleGroupsBasicData = {
          */
         per_page?: number;
         /**
-         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
+         * A comma separated list of fieldnames with order. For example - name,asc;date_created,desc If omitted, results default to sorting by date_created,desc.
          */
         sort?: string;
         /**
@@ -2294,7 +2387,7 @@ export type GetRoleGroupsBasicData = {
          */
         alias?: string;
         /**
-         * Filter by descripton
+         * Filter by description
          */
         description?: string;
         /**
@@ -2314,7 +2407,7 @@ export type GetRoleGroupsBasicData = {
          */
         date_modified?: string;
         /**
-         * Filter by any of first_name, last_name and email with wildcard support
+         * Filter by any field with wildcard support
          */
         query?: string;
         /**
@@ -2334,6 +2427,10 @@ export type GetRoleGroupsBasicErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * User access restricted
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -2376,6 +2473,10 @@ export type DeleteRoleGroupsByGroupIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to delete role group denied
+     */
+    403: unknown;
+    /**
      * Role Group does not exist
      */
     404: unknown;
@@ -2416,6 +2517,10 @@ export type GetRoleGroupsByGroupIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to get role group denied
+     */
+    403: unknown;
     /**
      * Role Group does not exist
      */
@@ -2461,6 +2566,10 @@ export type PatchRoleGroupsByGroupIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to edit role group denied, or not allowed to add or remove roles
+     */
+    403: unknown;
+    /**
      * Role Group does not exist
      */
     404: unknown;
@@ -2505,6 +2614,10 @@ export type PutRoleGroupsByGroupIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to edit role group denied, or not allowed to add or remove roles
+     */
+    403: unknown;
+    /**
      * Role Group does not exist
      */
     404: unknown;
@@ -2547,6 +2660,10 @@ export type DeleteRoleGroupsByGroupIdUsersByUserIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to delete user from role group denied
+     */
+    403: unknown;
+    /**
      * User or Role Group does not exist
      */
     404: unknown;
@@ -2579,11 +2696,20 @@ export type PostRoleGroupsByGroupIdUsersByUserIdData = {
         group_id: string;
         user_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Reindex the user immediately instead of scheduling the reindexing
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/role_groups/{group_id}/users/{user_id}/';
 };
 
 export type PostRoleGroupsByGroupIdUsersByUserIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -2624,7 +2750,7 @@ export type GetTeamsData = {
          */
         per_page?: number;
         /**
-         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
+         * A comma separated list of fieldnames with order. For example - name,asc;date_created,desc If omitted, results default to sorting by date_created,desc.
          */
         sort?: string;
         /**
@@ -2632,7 +2758,7 @@ export type GetTeamsData = {
          */
         alias?: string;
         /**
-         * Filter by descripton
+         * Filter by description
          */
         description?: string;
         /**
@@ -2648,7 +2774,7 @@ export type GetTeamsData = {
          */
         date_modified?: string;
         /**
-         * Filter by any of field with wildcard support
+         * Filter by any field with wildcard support
          */
         query?: string;
         /**
@@ -2668,6 +2794,10 @@ export type GetTeamsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to read teams denied
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -2711,6 +2841,10 @@ export type PostTeamsErrors = {
      */
     401: unknown;
     /**
+     * Not allowed to add these roles
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2742,7 +2876,7 @@ export type GetTeamsBasicData = {
          */
         per_page?: number;
         /**
-         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
+         * A comma separated list of fieldnames with order. For example - name,asc;date_created,desc If omitted, results default to sorting by date_created,desc.
          */
         sort?: string;
         /**
@@ -2750,7 +2884,7 @@ export type GetTeamsBasicData = {
          */
         alias?: string;
         /**
-         * Filter by descripton
+         * Filter by description
          */
         description?: string;
         /**
@@ -2766,7 +2900,7 @@ export type GetTeamsBasicData = {
          */
         date_modified?: string;
         /**
-         * Filter by any of first_name, last_name and email with wildcard support
+         * Filter by any field with wildcard support
          */
         query?: string;
         /**
@@ -2786,6 +2920,10 @@ export type GetTeamsBasicErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * User access restricted
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -2828,6 +2966,10 @@ export type DeleteTeamsByTeamIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to delete team denied
+     */
+    403: unknown;
+    /**
      * Team does not exist
      */
     404: unknown;
@@ -2868,6 +3010,10 @@ export type GetTeamsByTeamIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to get team denied
+     */
+    403: unknown;
     /**
      * Team does not exist
      */
@@ -2913,6 +3059,10 @@ export type PatchTeamsByTeamIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to edit team denied, or not allowed to add or remove these roles
+     */
+    403: unknown;
+    /**
      * Team does not exist
      */
     404: unknown;
@@ -2956,6 +3106,10 @@ export type PutTeamsByTeamIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to edit team denied, or not allowed to add or remove these roles
+     */
+    403: unknown;
     /**
      * Team does not exist
      */
@@ -3048,7 +3202,7 @@ export type PostTeamsByTeamIdLogoResponses = {
     /**
      * Returns url for team logo
      */
-    200: {
+    201: {
         /**
          * Url for the team logo
          */
@@ -3077,6 +3231,10 @@ export type DeleteTeamsByTeamIdUsersByUserIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to delete user from team denied
+     */
+    403: unknown;
     /**
      * User or Team does not exist
      */
@@ -3110,11 +3268,20 @@ export type PostTeamsByTeamIdUsersByUserIdData = {
         team_id: string;
         user_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Reindex the user immediately instead of scheduling the reindexing
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/teams/{team_id}/users/{user_id}/';
 };
 
 export type PostTeamsByTeamIdUsersByUserIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -3155,7 +3322,7 @@ export type GetUsersData = {
          */
         per_page?: number;
         /**
-         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
+         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc If omitted, results default to sorting by date_created,desc.
          */
         sort?: string;
         /**
@@ -3195,6 +3362,14 @@ export type GetUsersData = {
          */
         is_admin?: string;
         /**
+         * Filter by is_super_admin (ignored unless the caller is a super admin)
+         */
+        is_super_admin?: string;
+        /**
+         * Filter by is_super_admin_light (ignored unless the caller is a super admin)
+         */
+        is_super_admin_light?: string;
+        /**
          * Filter by password_changed
          */
         password_changed?: string;
@@ -3231,6 +3406,10 @@ export type GetUsersErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users, or user access restricted
+     */
+    403: unknown;
     /**
      * Specified page does not exist
      */
@@ -3274,6 +3453,14 @@ export type PostUsersErrors = {
      */
     401: unknown;
     /**
+     * Access denied
+     */
+    403: unknown;
+    /**
+     * User already exists
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3305,7 +3492,7 @@ export type GetUsersBasicData = {
          */
         per_page?: number;
         /**
-         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
+         * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc If omitted, results default to sorting by date_created,desc.
          */
         sort?: string;
         /**
@@ -3346,6 +3533,10 @@ export type GetUsersBasicErrors = {
      */
     401: unknown;
     /**
+     * User access restricted, or not allowed to list users
+     */
+    403: unknown;
+    /**
      * Specified page does not exist
      */
     404: unknown;
@@ -3385,6 +3576,10 @@ export type GetUsersCurrentErrors = {
      */
     401: unknown;
     /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
      * User does not exist
      */
     404: unknown;
@@ -3411,7 +3606,7 @@ export type PatchUsersCurrentData = {
     /**
      * body
      */
-    body: UserSchemaWritable;
+    body: UserEditSchemaWritable;
     path?: never;
     query?: never;
     url: '/v1/users/current/';
@@ -3426,6 +3621,10 @@ export type PatchUsersCurrentErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied
+     */
+    403: unknown;
     /**
      * User does not exist
      */
@@ -3453,7 +3652,7 @@ export type PutUsersCurrentData = {
     /**
      * body
      */
-    body: UserSchemaWritable;
+    body: UserEditSchemaWritable;
     path?: never;
     query?: never;
     url: '/v1/users/current/';
@@ -3468,6 +3667,10 @@ export type PutUsersCurrentErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied
+     */
+    403: unknown;
     /**
      * User does not exist
      */
@@ -3507,6 +3710,10 @@ export type GetUsersCurrentOtpConfigureErrors = {
      * code is invalid
      */
     401: unknown;
+    /**
+     * User does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -3555,6 +3762,14 @@ export type PostUsersCurrentOtpConfigureErrors = {
      */
     401: unknown;
     /**
+     * Access denied
+     */
+    403: unknown;
+    /**
+     * User does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3591,6 +3806,14 @@ export type PutUsersCurrentOtpConfigureErrors = {
      */
     401: unknown;
     /**
+     * Access denied
+     */
+    403: unknown;
+    /**
+     * User does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3623,6 +3846,10 @@ export type DeleteUsersCurrentPhotoErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * User does not exist
      */
@@ -3658,6 +3885,10 @@ export type PostUsersCurrentPhotoErrors = {
      * Bad request
      */
     400: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * User does not exist
      */
@@ -3711,6 +3942,14 @@ export type GetUsersCurrentRolesErrors = {
      */
     401: unknown;
     /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
+     * User does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3745,6 +3984,14 @@ export type DeleteUsersCurrentTotpConfigureErrors = {
      */
     400: unknown;
     /**
+     * Access denied
+     */
+    403: unknown;
+    /**
+     * User does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3756,7 +4003,7 @@ export type DeleteUsersCurrentTotpConfigureError = DeleteUsersCurrentTotpConfigu
 
 export type DeleteUsersCurrentTotpConfigureResponses = {
     /**
-     * Configure TOTP
+     * TOTP configuration deleted
      */
     200: unknown;
     /**
@@ -3783,6 +4030,18 @@ export type PostUsersCurrentTotpConfigureErrors = {
      */
     400: unknown;
     /**
+     * code is invalid
+     */
+    401: unknown;
+    /**
+     * Access denied
+     */
+    403: unknown;
+    /**
+     * User does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3796,7 +4055,7 @@ export type PostUsersCurrentTotpConfigureResponses = {
     /**
      * Configure TOTP
      */
-    201: {
+    200: {
         /**
          * secret key
          */
@@ -3829,6 +4088,14 @@ export type PostUsersCurrentTotpValidateConfigurationErrors = {
      * code is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
+     * User does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -3878,11 +4145,7 @@ export type DeleteUsersInvitePurgeError = DeleteUsersInvitePurgeErrors[keyof Del
 
 export type DeleteUsersInvitePurgeResponses = {
     /**
-     * Okay
-     */
-    200: unknown;
-    /**
-     * No Content
+     * Without body
      */
     204: void;
 };
@@ -4089,6 +4352,10 @@ export type PostUsersPartnerDomainAccessErrors = {
      */
     403: unknown;
     /**
+     * Partner domain does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -4123,6 +4390,10 @@ export type DeleteUsersByUserIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to delete user denied
+     */
+    403: unknown;
     /**
      * User does not exist
      */
@@ -4165,6 +4436,10 @@ export type GetUsersByUserIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to get user denied
+     */
+    403: unknown;
+    /**
      * User does not exist
      */
     404: unknown;
@@ -4191,7 +4466,7 @@ export type PatchUsersByUserIdData = {
     /**
      * body
      */
-    body: UserSchemaWritable;
+    body: UserEditSchemaWritable;
     path: {
         user_id: string;
     };
@@ -4209,9 +4484,17 @@ export type PatchUsersByUserIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to edit user denied
+     */
+    403: unknown;
+    /**
      * User does not exist
      */
     404: unknown;
+    /**
+     * User with this email already exists
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -4235,7 +4518,7 @@ export type PutUsersByUserIdData = {
     /**
      * body
      */
-    body: UserSchemaWritable;
+    body: UserEditSchemaWritable;
     path: {
         user_id: string;
     };
@@ -4253,9 +4536,17 @@ export type PutUsersByUserIdErrors = {
      */
     401: unknown;
     /**
+     * Permission to edit user denied
+     */
+    403: unknown;
+    /**
      * User does not exist
      */
     404: unknown;
+    /**
+     * User with this email already exists
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -4368,11 +4659,9 @@ export type PostUsersByUserIdPhotoResponse = PostUsersByUserIdPhotoResponses[key
 
 export type PostUsersByUserIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexUserSchema;
     path: {
         user_id: string;
     };
@@ -4405,12 +4694,9 @@ export type PostUsersByUserIdReindexError = PostUsersByUserIdReindexErrors[keyof
 
 export type PostUsersByUserIdReindexResponses = {
     /**
-     * Returns a job
+     * Returns the scheduled reindex job
      */
-    201: {
-        job_id?: string | null;
-        status?: string | null;
-    };
+    201: ReindexJobSchema;
 };
 
 export type PostUsersByUserIdReindexResponse = PostUsersByUserIdReindexResponses[keyof PostUsersByUserIdReindexResponses];
@@ -4433,6 +4719,10 @@ export type GetUsersByUserIdRolesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * User does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -4468,9 +4758,9 @@ export type GetUsersByUserIdRolesByRoleErrors = {
      */
     401: unknown;
     /**
-     * Returns 404 if user doesn't have role
+     * Returns 403 if user doesn't have role
      */
-    404: unknown;
+    403: unknown;
     /**
      * Error response
      */
@@ -4502,6 +4792,10 @@ export type DeleteUsersByUserIdSamlErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to this resource is denied
+     */
+    403: unknown;
     /**
      * User does not exist
      */
@@ -4550,6 +4844,10 @@ export type PutUsersByUserIdSamlErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to this resource is denied
+     */
+    403: unknown;
     /**
      * User does not exist
      */

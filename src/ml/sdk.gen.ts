@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from '../_base/client/index.js';
-import type { DeleteFaceRecognitionAssetsByAssetIdPersonsBulkData, DeleteFaceRecognitionAssetsByAssetIdPersonsBulkErrors, DeleteFaceRecognitionAssetsByAssetIdPersonsBulkResponses, DeleteFaceRecognitionPersonsBulkDeleteData, DeleteFaceRecognitionPersonsBulkDeleteErrors, DeleteFaceRecognitionPersonsBulkDeleteResponses, DeleteFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdData, DeleteFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdErrors, DeleteFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdResponses, DeleteFaceRecognitionPersonsByPersonIdBulkData, DeleteFaceRecognitionPersonsByPersonIdBulkErrors, DeleteFaceRecognitionPersonsByPersonIdBulkResponses, DeleteFaceRecognitionPersonsByPersonIdData, DeleteFaceRecognitionPersonsByPersonIdErrors, DeleteFaceRecognitionPersonsByPersonIdResponses, GetFaceRecognitionAssetsByAssetIdVersionsByVersionIdPersonsData, GetFaceRecognitionAssetsByAssetIdVersionsByVersionIdPersonsErrors, GetFaceRecognitionAssetsByAssetIdVersionsByVersionIdPersonsResponses, GetFaceRecognitionPersonsByPersonIdData, GetFaceRecognitionPersonsByPersonIdErrors, GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlData, GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlErrors, GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlResponses, GetFaceRecognitionPersonsByPersonIdResponses, GetFaceRecognitionPersonsByPersonIdVersionsData, GetFaceRecognitionPersonsByPersonIdVersionsErrors, GetFaceRecognitionPersonsByPersonIdVersionsResponses, GetFaceRecognitionPersonsData, GetFaceRecognitionPersonsErrors, GetFaceRecognitionPersonsResponses, PatchFaceRecognitionPersonsByPersonIdData, PatchFaceRecognitionPersonsByPersonIdErrors, PatchFaceRecognitionPersonsByPersonIdResponses, PostFaceRecognitionBulkExtractData, PostFaceRecognitionBulkExtractErrors, PostFaceRecognitionBulkExtractResponses, PostFaceRecognitionEmbeddingsByEmbeddingIdReindexData, PostFaceRecognitionEmbeddingsByEmbeddingIdReindexErrors, PostFaceRecognitionEmbeddingsByEmbeddingIdReindexResponses, PostFaceRecognitionEmbeddingsReindexData, PostFaceRecognitionEmbeddingsReindexErrors, PostFaceRecognitionEmbeddingsReindexResponses, PostFaceRecognitionExtractAssetsByAssetIdVersionsByVersionIdData, PostFaceRecognitionExtractAssetsByAssetIdVersionsByVersionIdErrors, PostFaceRecognitionExtractAssetsByAssetIdVersionsByVersionIdResponses, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdChangePersonData, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdChangePersonErrors, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdChangePersonResponses, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdConfirmPersonData, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdConfirmPersonErrors, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdConfirmPersonResponses, PostFaceRecognitionPersonsByPersonIdConfirmPersonData, PostFaceRecognitionPersonsByPersonIdConfirmPersonErrors, PostFaceRecognitionPersonsByPersonIdConfirmPersonResponses, PostFaceRecognitionPersonsByPersonIdMergeByNewPersonIdData, PostFaceRecognitionPersonsByPersonIdMergeByNewPersonIdErrors, PostFaceRecognitionPersonsByPersonIdMergeByNewPersonIdResponses, PostFaceRecognitionPersonsByPersonIdReindexData, PostFaceRecognitionPersonsByPersonIdReindexErrors, PostFaceRecognitionPersonsByPersonIdReindexResponses, PostFaceRecognitionPersonsByPersonIdUpdateAndConfirmData, PostFaceRecognitionPersonsByPersonIdUpdateAndConfirmErrors, PostFaceRecognitionPersonsByPersonIdUpdateAndConfirmResponses, PostFaceRecognitionPersonsReindexData, PostFaceRecognitionPersonsReindexErrors, PostFaceRecognitionPersonsReindexResponses, PutFaceRecognitionChangePersonJobsStateData, PutFaceRecognitionChangePersonJobsStateErrors, PutFaceRecognitionChangePersonJobsStateResponses, PutFaceRecognitionJobsPriorityData, PutFaceRecognitionJobsPriorityErrors, PutFaceRecognitionJobsPriorityResponses, PutFaceRecognitionJobsStateData, PutFaceRecognitionJobsStateErrors, PutFaceRecognitionJobsStateResponses, PutFaceRecognitionPersonsByPersonIdData, PutFaceRecognitionPersonsByPersonIdErrors, PutFaceRecognitionPersonsByPersonIdResponses } from './types.gen.js';
+import type { DeleteFaceRecognitionAssetsByAssetIdPersonsBulkData, DeleteFaceRecognitionAssetsByAssetIdPersonsBulkErrors, DeleteFaceRecognitionAssetsByAssetIdPersonsBulkResponses, DeleteFaceRecognitionPersonsBulkDeleteData, DeleteFaceRecognitionPersonsBulkDeleteErrors, DeleteFaceRecognitionPersonsBulkDeleteResponses, DeleteFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdData, DeleteFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdErrors, DeleteFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdResponses, DeleteFaceRecognitionPersonsByPersonIdBulkData, DeleteFaceRecognitionPersonsByPersonIdBulkErrors, DeleteFaceRecognitionPersonsByPersonIdBulkResponses, DeleteFaceRecognitionPersonsByPersonIdData, DeleteFaceRecognitionPersonsByPersonIdErrors, DeleteFaceRecognitionPersonsByPersonIdResponses, GetFaceRecognitionAssetsByAssetIdVersionsByVersionIdPersonsData, GetFaceRecognitionAssetsByAssetIdVersionsByVersionIdPersonsErrors, GetFaceRecognitionAssetsByAssetIdVersionsByVersionIdPersonsResponses, GetFaceRecognitionCleanupRunsByRunIdData, GetFaceRecognitionCleanupRunsByRunIdErrors, GetFaceRecognitionCleanupRunsByRunIdFindingsData, GetFaceRecognitionCleanupRunsByRunIdFindingsErrors, GetFaceRecognitionCleanupRunsByRunIdFindingsResponses, GetFaceRecognitionCleanupRunsByRunIdResponses, GetFaceRecognitionCleanupRunsData, GetFaceRecognitionCleanupRunsErrors, GetFaceRecognitionCleanupRunsResponses, GetFaceRecognitionPersonsByPersonIdCleanupDecisionsData, GetFaceRecognitionPersonsByPersonIdCleanupDecisionsErrors, GetFaceRecognitionPersonsByPersonIdCleanupDecisionsResponses, GetFaceRecognitionPersonsByPersonIdCleanupFindingsData, GetFaceRecognitionPersonsByPersonIdCleanupFindingsErrors, GetFaceRecognitionPersonsByPersonIdCleanupFindingsResponses, GetFaceRecognitionPersonsByPersonIdData, GetFaceRecognitionPersonsByPersonIdErrors, GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlData, GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlErrors, GetFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrlResponses, GetFaceRecognitionPersonsByPersonIdResponses, GetFaceRecognitionPersonsByPersonIdVersionsData, GetFaceRecognitionPersonsByPersonIdVersionsErrors, GetFaceRecognitionPersonsByPersonIdVersionsResponses, GetFaceRecognitionPersonsData, GetFaceRecognitionPersonsErrors, GetFaceRecognitionPersonsResponses, GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateData, GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateErrors, GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateResponses, GetMetadataFillingPlaygroundRunsByRunIdData, GetMetadataFillingPlaygroundRunsByRunIdErrors, GetMetadataFillingPlaygroundRunsByRunIdResponses, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdData, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdResponses, GetMetadataFillingProposalsByJobIdData, GetMetadataFillingProposalsByJobIdErrors, GetMetadataFillingProposalsByJobIdResponses, PatchFaceRecognitionPersonsByPersonIdData, PatchFaceRecognitionPersonsByPersonIdErrors, PatchFaceRecognitionPersonsByPersonIdResponses, PostFaceRecognitionBulkExtractData, PostFaceRecognitionBulkExtractErrors, PostFaceRecognitionBulkExtractResponses, PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissData, PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissErrors, PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissResponses, PostFaceRecognitionEmbeddingsByEmbeddingIdReindexData, PostFaceRecognitionEmbeddingsByEmbeddingIdReindexErrors, PostFaceRecognitionEmbeddingsByEmbeddingIdReindexResponses, PostFaceRecognitionEmbeddingsReindexData, PostFaceRecognitionEmbeddingsReindexErrors, PostFaceRecognitionEmbeddingsReindexResponses, PostFaceRecognitionExtractAssetsByAssetIdVersionsByVersionIdData, PostFaceRecognitionExtractAssetsByAssetIdVersionsByVersionIdErrors, PostFaceRecognitionExtractAssetsByAssetIdVersionsByVersionIdResponses, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdChangePersonData, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdChangePersonErrors, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdChangePersonResponses, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdConfirmPersonData, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdConfirmPersonErrors, PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdConfirmPersonResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleData, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleErrors, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesData, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesErrors, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherData, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherErrors, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonData, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonErrors, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitData, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitErrors, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitResponses, PostFaceRecognitionPersonsByPersonIdConfirmPersonData, PostFaceRecognitionPersonsByPersonIdConfirmPersonErrors, PostFaceRecognitionPersonsByPersonIdConfirmPersonResponses, PostFaceRecognitionPersonsByPersonIdMergeByNewPersonIdData, PostFaceRecognitionPersonsByPersonIdMergeByNewPersonIdErrors, PostFaceRecognitionPersonsByPersonIdMergeByNewPersonIdResponses, PostFaceRecognitionPersonsByPersonIdReindexData, PostFaceRecognitionPersonsByPersonIdReindexErrors, PostFaceRecognitionPersonsByPersonIdReindexResponses, PostFaceRecognitionPersonsByPersonIdUpdateAndConfirmData, PostFaceRecognitionPersonsByPersonIdUpdateAndConfirmErrors, PostFaceRecognitionPersonsByPersonIdUpdateAndConfirmResponses, PostFaceRecognitionPersonsReindexData, PostFaceRecognitionPersonsReindexErrors, PostFaceRecognitionPersonsReindexResponses, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdData, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdResponses, PostMetadataFillingBulkData, PostMetadataFillingBulkErrors, PostMetadataFillingBulkResponses, PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdData, PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdErrors, PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdResponses, PostMetadataFillingProposalsByJobIdAcceptData, PostMetadataFillingProposalsByJobIdAcceptErrors, PostMetadataFillingProposalsByJobIdAcceptResponses, PostMetadataFillingProposalsByJobIdDiscardData, PostMetadataFillingProposalsByJobIdDiscardErrors, PostMetadataFillingProposalsByJobIdDiscardResponses, PostMetadataFillingProposalsByJobIdRegenerateData, PostMetadataFillingProposalsByJobIdRegenerateErrors, PostMetadataFillingProposalsByJobIdRegenerateResponses, PostMetadataFillingProposalsByParentJobIdBulkAcceptData, PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors, PostMetadataFillingProposalsByParentJobIdBulkAcceptResponses, PostMetadataFillingProposalsByParentJobIdBulkDiscardData, PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors, PostMetadataFillingProposalsByParentJobIdBulkDiscardResponses, PostSearchCriteriaFaceRecognitionBulkExtractData, PostSearchCriteriaFaceRecognitionBulkExtractErrors, PostSearchCriteriaFaceRecognitionBulkExtractResponses, PostSearchCriteriaMetadataFillingBulkData, PostSearchCriteriaMetadataFillingBulkErrors, PostSearchCriteriaMetadataFillingBulkResponses, PutFaceRecognitionChangePersonJobsStateData, PutFaceRecognitionChangePersonJobsStateErrors, PutFaceRecognitionChangePersonJobsStateResponses, PutFaceRecognitionJobsPriorityData, PutFaceRecognitionJobsPriorityErrors, PutFaceRecognitionJobsPriorityResponses, PutFaceRecognitionJobsStateData, PutFaceRecognitionJobsStateErrors, PutFaceRecognitionJobsStateResponses, PutFaceRecognitionPersonsByPersonIdData, PutFaceRecognitionPersonsByPersonIdErrors, PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusData, PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusErrors, PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusResponses, PutFaceRecognitionPersonsByPersonIdResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -84,6 +84,63 @@ export const putFaceRecognitionChangePersonJobsState = <ThrowOnError extends boo
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * Dismiss a clean-up finding without acting on it
+ *
+ *
+ * Required roles:
+ * - can_delete_person
+ * - can_edit_person
+ *
+ */
+export const postFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismiss = <ThrowOnError extends boolean = false>(options: Options<PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissData, ThrowOnError>): RequestResult<PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissResponses, PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissErrors, ThrowOnError> => (options.client ?? client).post<PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissResponses, PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/cleanup/findings/{run_id}/{kind}/{finding_id}/dismiss/',
+    ...options
+});
+
+/**
+ * List the persons clean-up runs of the domain, newest first
+ *
+ *
+ * Required roles:
+ * - can_read_person
+ *
+ */
+export const getFaceRecognitionCleanupRuns = <ThrowOnError extends boolean = false>(options?: Options<GetFaceRecognitionCleanupRunsData, ThrowOnError>): RequestResult<GetFaceRecognitionCleanupRunsResponses, GetFaceRecognitionCleanupRunsErrors, ThrowOnError> => (options?.client ?? client).get<GetFaceRecognitionCleanupRunsResponses, GetFaceRecognitionCleanupRunsErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/cleanup/runs/',
+    ...options
+});
+
+/**
+ * One persons clean-up run with its counts and metrics
+ *
+ *
+ * Required roles:
+ * - can_read_person
+ *
+ */
+export const getFaceRecognitionCleanupRunsByRunId = <ThrowOnError extends boolean = false>(options: Options<GetFaceRecognitionCleanupRunsByRunIdData, ThrowOnError>): RequestResult<GetFaceRecognitionCleanupRunsByRunIdResponses, GetFaceRecognitionCleanupRunsByRunIdErrors, ThrowOnError> => (options.client ?? client).get<GetFaceRecognitionCleanupRunsByRunIdResponses, GetFaceRecognitionCleanupRunsByRunIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/cleanup/runs/{run_id}/',
+    ...options
+});
+
+/**
+ * List the findings of a persons clean-up run
+ *
+ *
+ * Required roles:
+ * - can_read_person
+ *
+ */
+export const getFaceRecognitionCleanupRunsByRunIdFindings = <ThrowOnError extends boolean = false>(options: Options<GetFaceRecognitionCleanupRunsByRunIdFindingsData, ThrowOnError>): RequestResult<GetFaceRecognitionCleanupRunsByRunIdFindingsResponses, GetFaceRecognitionCleanupRunsByRunIdFindingsErrors, ThrowOnError> => (options.client ?? client).get<GetFaceRecognitionCleanupRunsByRunIdFindingsResponses, GetFaceRecognitionCleanupRunsByRunIdFindingsErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/cleanup/runs/{run_id}/findings/',
+    ...options
 });
 
 /**
@@ -336,7 +393,7 @@ export const postFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersio
 });
 
 /**
- * Delete a persons's instances in bulk
+ * Delete a person's instances in bulk
  *
  *
  * Required roles:
@@ -351,6 +408,131 @@ export const deleteFaceRecognitionPersonsByPersonIdBulk = <ThrowOnError extends 
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * The review decisions recorded for a person
+ *
+ *
+ * Required roles:
+ * - can_read_person
+ *
+ */
+export const getFaceRecognitionPersonsByPersonIdCleanupDecisions = <ThrowOnError extends boolean = false>(options: Options<GetFaceRecognitionPersonsByPersonIdCleanupDecisionsData, ThrowOnError>): RequestResult<GetFaceRecognitionPersonsByPersonIdCleanupDecisionsResponses, GetFaceRecognitionPersonsByPersonIdCleanupDecisionsErrors, ThrowOnError> => (options.client ?? client).get<GetFaceRecognitionPersonsByPersonIdCleanupDecisionsResponses, GetFaceRecognitionPersonsByPersonIdCleanupDecisionsErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/',
+    ...options
+});
+
+/**
+ * Decide that two persons are different humans: the pair is never proposed again
+ *
+ *
+ * Required roles:
+ * - can_delete_person
+ * - can_edit_person
+ *
+ */
+export const postFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeople = <ThrowOnError extends boolean = false>(options: Options<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleData, ThrowOnError>): RequestResult<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleErrors, ThrowOnError> => (options.client ?? client).post<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/different_people/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Demote faces of a person to LOW_CONFIDENCE or confirm them, from a clean-up finding
+ *
+ *
+ * Required roles:
+ * - can_delete_person
+ * - can_edit_person
+ *
+ */
+export const postFaceRecognitionPersonsByPersonIdCleanupDecisionsFaces = <ThrowOnError extends boolean = false>(options: Options<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesData, ThrowOnError>): RequestResult<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesErrors, ThrowOnError> => (options.client ?? client).post<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/faces/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Decide that a split suspect is one human: the same split is not proposed again
+ *
+ *
+ * Required roles:
+ * - can_delete_person
+ * - can_edit_person
+ *
+ */
+export const postFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogether = <ThrowOnError extends boolean = false>(options: Options<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherData, ThrowOnError>): RequestResult<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherErrors, ThrowOnError> => (options.client ?? client).post<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/keep_together/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Decide that two persons are the same human: merge them and remember the decision
+ *
+ *
+ * Required roles:
+ * - can_delete_person
+ * - can_edit_person
+ * - can_add_person
+ *
+ */
+export const postFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePerson = <ThrowOnError extends boolean = false>(options: Options<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonData, ThrowOnError>): RequestResult<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonErrors, ThrowOnError> => (options.client ?? client).post<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/same_person/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Split a person: move one exemplar group (or explicit faces) to a new person
+ *
+ *
+ * Required roles:
+ * - can_delete_person
+ * - can_edit_person
+ * - can_add_person
+ *
+ */
+export const postFaceRecognitionPersonsByPersonIdCleanupDecisionsSplit = <ThrowOnError extends boolean = false>(options: Options<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitData, ThrowOnError>): RequestResult<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitErrors, ThrowOnError> => (options.client ?? client).post<PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitResponses, PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/decisions/split/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List the clean-up findings about a person, newest run first
+ *
+ *
+ * Required roles:
+ * - can_read_person
+ *
+ */
+export const getFaceRecognitionPersonsByPersonIdCleanupFindings = <ThrowOnError extends boolean = false>(options: Options<GetFaceRecognitionPersonsByPersonIdCleanupFindingsData, ThrowOnError>): RequestResult<GetFaceRecognitionPersonsByPersonIdCleanupFindingsResponses, GetFaceRecognitionPersonsByPersonIdCleanupFindingsErrors, ThrowOnError> => (options.client ?? client).get<GetFaceRecognitionPersonsByPersonIdCleanupFindingsResponses, GetFaceRecognitionPersonsByPersonIdCleanupFindingsErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/persons/{person_id}/cleanup/findings/',
+    ...options
 });
 
 /**
@@ -379,6 +561,25 @@ export const getFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrl = <ThrowOn
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
     url: '/v1/face_recognition/persons/{person_id}/faces/{face_id}/image_url/',
     ...options
+});
+
+/**
+ * Set the status of one face of a person
+ *
+ *
+ * Required roles:
+ * - can_delete_person
+ * - can_edit_person
+ *
+ */
+export const putFaceRecognitionPersonsByPersonIdFacesByFaceIdStatus = <ThrowOnError extends boolean = false>(options: Options<PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusData, ThrowOnError>): RequestResult<PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusResponses, PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusErrors, ThrowOnError> => (options.client ?? client).put<PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusResponses, PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/face_recognition/persons/{person_id}/faces/{face_id}/status/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -446,4 +647,228 @@ export const getFaceRecognitionPersonsByPersonIdVersions = <ThrowOnError extends
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
     url: '/v1/face_recognition/persons/{person_id}/versions/',
     ...options
+});
+
+/**
+ * Enqueue enriched metadata filling for a single asset version
+ *
+ *
+ * Required roles:
+ * - can_trigger_metadata_ai_filling
+ * - can_write_metadata_values
+ *
+ */
+export const postMetadataFillingAssetsByAssetIdVersionsByVersionId = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingAssetsByAssetIdVersionsByVersionIdData, ThrowOnError>): RequestResult<PostMetadataFillingAssetsByAssetIdVersionsByVersionIdResponses, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingAssetsByAssetIdVersionsByVersionIdResponses, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/assets/{asset_id}/versions/{version_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get whether the caller can trigger metadata filling for an asset version
+ *
+ *
+ * Required roles:
+ * - can_trigger_metadata_ai_filling
+ * - can_write_metadata_values
+ *
+ */
+export const getMetadataFillingAssetsByAssetIdVersionsByVersionIdState = <ThrowOnError extends boolean = false>(options: Options<GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateData, ThrowOnError>): RequestResult<GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateResponses, GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateErrors, ThrowOnError> => (options.client ?? client).get<GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateResponses, GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/assets/{asset_id}/versions/{version_id}/state/',
+    ...options
+});
+
+/**
+ * Run bulk AI metadata filling
+ *
+ *
+ * Required roles:
+ * - can_trigger_metadata_ai_filling
+ * - can_write_metadata_values
+ *
+ */
+export const postMetadataFillingBulk = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingBulkData, ThrowOnError>): RequestResult<PostMetadataFillingBulkResponses, PostMetadataFillingBulkErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingBulkResponses, PostMetadataFillingBulkErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/bulk/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Fetch the status and generated values of an AI metadata playground run
+ *
+ *
+ * Required roles:
+ * - can_write_metadata_views
+ * - can_write_metadata_fields
+ *
+ */
+export const getMetadataFillingPlaygroundRunsByRunId = <ThrowOnError extends boolean = false>(options: Options<GetMetadataFillingPlaygroundRunsByRunIdData, ThrowOnError>): RequestResult<GetMetadataFillingPlaygroundRunsByRunIdResponses, GetMetadataFillingPlaygroundRunsByRunIdErrors, ThrowOnError> => (options.client ?? client).get<GetMetadataFillingPlaygroundRunsByRunIdResponses, GetMetadataFillingPlaygroundRunsByRunIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/playground/runs/{run_id}/',
+    ...options
+});
+
+/**
+ * Run the AI metadata playground for one asset of a metadata view
+ *
+ *
+ * Required roles:
+ * - can_write_metadata_views
+ * - can_write_metadata_fields
+ *
+ */
+export const postMetadataFillingPlaygroundViewsByViewIdAssetsByAssetId = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdData, ThrowOnError>): RequestResult<PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdResponses, PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdResponses, PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/playground/views/{view_id}/assets/{asset_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Fetch the caller's PENDING_USER LLM proposal for an asset version
+ *
+ *
+ * Required roles:
+ * - can_read_metadata_values
+ *
+ */
+export const getMetadataFillingProposalsAssetsByAssetIdVersionsByVersionId = <ThrowOnError extends boolean = false>(options: Options<GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdData, ThrowOnError>): RequestResult<GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdResponses, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors, ThrowOnError> => (options.client ?? client).get<GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdResponses, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/proposals/assets/{asset_id}/versions/{version_id}/',
+    ...options
+});
+
+/**
+ * Fetch the LLM-generated metadata proposal for a completed sub-job
+ *
+ *
+ * Required roles:
+ * - can_read_metadata_values
+ *
+ */
+export const getMetadataFillingProposalsByJobId = <ThrowOnError extends boolean = false>(options: Options<GetMetadataFillingProposalsByJobIdData, ThrowOnError>): RequestResult<GetMetadataFillingProposalsByJobIdResponses, GetMetadataFillingProposalsByJobIdErrors, ThrowOnError> => (options.client ?? client).get<GetMetadataFillingProposalsByJobIdResponses, GetMetadataFillingProposalsByJobIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/proposals/{job_id}/',
+    ...options
+});
+
+/**
+ * Accept an AI metadata-filling proposal
+ *
+ *
+ * Required roles:
+ * - can_write_metadata_values
+ *
+ */
+export const postMetadataFillingProposalsByJobIdAccept = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByJobIdAcceptData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByJobIdAcceptResponses, PostMetadataFillingProposalsByJobIdAcceptErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByJobIdAcceptResponses, PostMetadataFillingProposalsByJobIdAcceptErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/proposals/{job_id}/accept/',
+    ...options
+});
+
+/**
+ * Discard an AI metadata-filling proposal
+ *
+ *
+ * Required roles:
+ * - can_write_metadata_values
+ *
+ */
+export const postMetadataFillingProposalsByJobIdDiscard = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByJobIdDiscardData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByJobIdDiscardResponses, PostMetadataFillingProposalsByJobIdDiscardErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByJobIdDiscardResponses, PostMetadataFillingProposalsByJobIdDiscardErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/proposals/{job_id}/discard/',
+    ...options
+});
+
+/**
+ * Regenerate an AI metadata-filling proposal
+ *
+ *
+ * Required roles:
+ * - can_write_metadata_values
+ *
+ */
+export const postMetadataFillingProposalsByJobIdRegenerate = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByJobIdRegenerateData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByJobIdRegenerateResponses, PostMetadataFillingProposalsByJobIdRegenerateErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByJobIdRegenerateResponses, PostMetadataFillingProposalsByJobIdRegenerateErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/proposals/{job_id}/regenerate/',
+    ...options
+});
+
+/**
+ * Accept every pending AI metadata-filling proposal under a bulk job
+ *
+ * <br/>Each proposal's values are written to the asset through the job's metadata view before<br/>the proposal is accepted. Only the user who triggered the job may run this. A regenerated<br/>proposal belongs to a new standalone job and is not part of this review.<br/>Each proposal's values are written to the asset through the job's metadata view before<br/>the proposal is accepted. Only the user who triggered the job may run this. A regenerated<br/>proposal belongs to a new standalone job and is not part of this review.
+ * Required roles:
+ * - can_write_metadata_values
+ *
+ */
+export const postMetadataFillingProposalsByParentJobIdBulkAccept = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByParentJobIdBulkAcceptData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByParentJobIdBulkAcceptResponses, PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByParentJobIdBulkAcceptResponses, PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/proposals/{parent_job_id}/bulk/accept/',
+    ...options
+});
+
+/**
+ * Discard every pending AI metadata-filling proposal under a bulk job
+ *
+ * <br/>Only the user who triggered the job may run this. A regenerated proposal belongs to a<br/>new standalone job and is not part of this review.<br/>Only the user who triggered the job may run this. A regenerated proposal belongs to a<br/>new standalone job and is not part of this review.
+ * Required roles:
+ * - can_write_metadata_values
+ *
+ */
+export const postMetadataFillingProposalsByParentJobIdBulkDiscard = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByParentJobIdBulkDiscardData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByParentJobIdBulkDiscardResponses, PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByParentJobIdBulkDiscardResponses, PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/metadata_filling/proposals/{parent_job_id}/bulk/discard/',
+    ...options
+});
+
+/**
+ * Run face recognition in bulk for the results of a search
+ *
+ *
+ * Required roles:
+ * - can_search
+ * - can_trigger_face_recognition
+ *
+ */
+export const postSearchCriteriaFaceRecognitionBulkExtract = <ThrowOnError extends boolean = false>(options: Options<PostSearchCriteriaFaceRecognitionBulkExtractData, ThrowOnError>): RequestResult<PostSearchCriteriaFaceRecognitionBulkExtractResponses, PostSearchCriteriaFaceRecognitionBulkExtractErrors, ThrowOnError> => (options.client ?? client).post<PostSearchCriteriaFaceRecognitionBulkExtractResponses, PostSearchCriteriaFaceRecognitionBulkExtractErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/search_criteria/face_recognition/bulk/extract/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Run bulk AI metadata filling for the results of a search
+ *
+ *
+ * Required roles:
+ * - can_search
+ * - can_trigger_metadata_ai_filling
+ * - can_write_metadata_values
+ *
+ */
+export const postSearchCriteriaMetadataFillingBulk = <ThrowOnError extends boolean = false>(options: Options<PostSearchCriteriaMetadataFillingBulkData, ThrowOnError>): RequestResult<PostSearchCriteriaMetadataFillingBulkResponses, PostSearchCriteriaMetadataFillingBulkErrors, ThrowOnError> => (options.client ?? client).post<PostSearchCriteriaMetadataFillingBulkResponses, PostSearchCriteriaMetadataFillingBulkErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/search_criteria/metadata_filling/bulk/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });

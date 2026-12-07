@@ -32,7 +32,7 @@ export const postDeviceTokens = <ThrowOnError extends boolean = false>(options: 
 });
 
 /**
- * Returns a particular notification_setting by id
+ * Returns a list of notification_settings
  *
  *
  * Required roles:
@@ -46,7 +46,7 @@ export const getNotificationSettings = <ThrowOnError extends boolean = false>(op
 });
 
 /**
- * Returns a particular notification_setting by id
+ * Returns a particular notification_setting
  *
  *
  * Required roles:
@@ -60,7 +60,7 @@ export const getNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProt
 });
 
 /**
- * Create a new notification_setting
+ * Create or update a notification_setting
  */
 export const putNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocol = <ThrowOnError extends boolean = false>(options: Options<PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolData, ThrowOnError>): RequestResult<PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponses, PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolErrors, ThrowOnError> => (options.client ?? client).put<PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponses, PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
@@ -100,7 +100,7 @@ export const postNotifications = <ThrowOnError extends boolean = false>(options:
 });
 
 /**
- * Update notification
+ * Mark the latest 100 notifications as read
  *
  *
  * Required roles:

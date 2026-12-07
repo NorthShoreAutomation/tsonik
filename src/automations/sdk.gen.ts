@@ -175,7 +175,7 @@ export const postAutomationsByAutomationIdRuns = <ThrowOnError extends boolean =
 });
 
 /**
- * Get estimated number objects that might be affected by an automation run
+ * Get estimated number of objects that might be affected by an automation run
  *
  *
  * Required roles:

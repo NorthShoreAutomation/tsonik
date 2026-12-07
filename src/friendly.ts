@@ -53,7 +53,7 @@ export const deleteAclTemplate = <ThrowOnError extends boolean = false>(template
   aclsApi.deleteAclTemplatesByTemplateId<ThrowOnError>({ ...rest[0], path: { template_id: templateId } });
 
 /**
- * Delete a particular acl by id for an object
+ * Delete a group acl for an object
  *
  * `DELETE /v1/groups/{group_id}/acl/{object_type}/{object_key}/` — acls.deleteGroupsByGroupIdAclByObjectTypeByObjectKey
  */
@@ -101,7 +101,7 @@ export const getAclObjectPermissionsByObjectKey = <ThrowOnError extends boolean 
   aclsApi.getAclByObjectTypeByObjectKeyPermissions<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_key: objectKey } });
 
 /**
- * Retreive all acl templates
+ * Retrieve all acl templates
  *
  * `GET /v1/acl/templates/` — acls.getAclTemplates
  */
@@ -109,7 +109,7 @@ export const getAclTemplates = <ThrowOnError extends boolean = false>(...rest: O
   aclsApi.getAclTemplates<ThrowOnError>(rest[0]);
 
 /**
- * Retreive an acl template
+ * Retrieve an acl template
  *
  * `GET /v1/acl/templates/{template_id}/` — acls.getAclTemplatesByTemplateId
  */
@@ -149,7 +149,7 @@ export const getShareAclObjectByObjectKey = <ThrowOnError extends boolean = fals
   aclsApi.getSharesByShareIdAclByObjectTypeByObjectKey<ThrowOnError>({ ...rest[0], path: { share_id: shareId, object_type: objectType, object_key: objectKey } });
 
 /**
- * Returns a share acl for an object
+ * Check if a share has a particular permission for an object
  *
  * `GET /v1/shares/{share_id}/acl/{object_type}/{object_key}/{permission}/` — acls.getSharesByShareIdAclByObjectTypeByObjectKeyByPermission
  */
@@ -165,7 +165,7 @@ export const getUserAclObjectByObjectKey = <ThrowOnError extends boolean = false
   aclsApi.getUsersByUserIdAclByObjectTypeByObjectKey<ThrowOnError>({ ...rest[0], path: { user_id: userId, object_type: objectType, object_key: objectKey } });
 
 /**
- * Returns a user acl for an object
+ * Check if a user has a particular permission for an object
  *
  * `GET /v1/users/{user_id}/acl/{object_type}/{object_key}/{permission}/` — acls.getUsersByUserIdAclByObjectTypeByObjectKeyByPermission
  */
@@ -245,6 +245,14 @@ export const putAclObjectContent = <ThrowOnError extends boolean = false>(object
   aclsApi.putAclByObjectTypeContent<ThrowOnError>({ ...rest[0], path: { object_type: objectType } });
 
 /**
+ * Create a new acl for the results of a search
+ *
+ * `PUT /v1/acl/search_criteria/content/` — acls.putAclSearchCriteriaContent
+ */
+export const putAclSearchCriteriaContent = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<aclsApi.Options<aclsApi.PutAclSearchCriteriaContentData, ThrowOnError>, 'path'>>) =>
+  aclsApi.putAclSearchCriteriaContent<ThrowOnError>(rest[0]);
+
+/**
  * Update an acl template
  *
  * `PUT /v1/acl/templates/{template_id}/` — acls.putAclTemplatesByTemplateId
@@ -309,7 +317,7 @@ export const deleteAssetPurge = <ThrowOnError extends boolean = false>(assetId: 
   assetsApi.deleteAssetsByAssetIdPurge<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
 
 /**
- * Delete a particular asset by id
+ * Delete a particular asset relation
  *
  * `DELETE /v1/assets/{asset_id}/relations/{relation_type}/{related_to_asset_id}/` — assets.deleteAssetsByAssetIdRelationsByRelationTypeByRelatedToAssetId
  */
@@ -333,7 +341,7 @@ export const deleteAssetSegment = <ThrowOnError extends boolean = false>(assetId
   assetsApi.deleteAssetsByAssetIdSegmentsBySegmentId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, segment_id: segmentId } });
 
 /**
- * Delete a particular asset by id on failed uplaod
+ * Delete a particular asset by id on failed upload
  *
  * `DELETE /v1/assets/{asset_id}/uploads/` — assets.deleteAssetsByAssetIdUploads
  */
@@ -373,7 +381,7 @@ export const deleteAssetsRelationTypesByRelationType = <ThrowOnError extends boo
   assetsApi.deleteAssetsRelationTypesByRelationType<ThrowOnError>({ ...rest[0], path: { relation_type: relationType } });
 
 /**
- * Deletes an objects approval status
+ * Deletes an object's approval status
  *
  * `DELETE /v1/{object_type}/{object_id}/approvals/` — assets.deleteByObjectTypeByObjectIdApprovals
  */
@@ -381,7 +389,7 @@ export const deleteObjectApprovals = <ThrowOnError extends boolean = false>(obje
   assetsApi.deleteByObjectTypeByObjectIdApprovals<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId } });
 
 /**
- * Deletes an objects approval status by user_id
+ * Deletes an object's approval status by email
  *
  * `DELETE /v1/{object_type}/{object_id}/approvals/external/{email}/` — assets.deleteByObjectTypeByObjectIdApprovalsExternalByEmail
  */
@@ -389,7 +397,7 @@ export const deleteObjectApprovalsExternalByEmail = <ThrowOnError extends boolea
   assetsApi.deleteByObjectTypeByObjectIdApprovalsExternalByEmail<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, email: email } });
 
 /**
- * Deletes an objects approval request
+ * Deletes an object's approval request
  *
  * `DELETE /v1/{object_type}/{object_id}/approvals/request/` — assets.deleteByObjectTypeByObjectIdApprovalsRequest
  */
@@ -397,7 +405,7 @@ export const deleteObjectApprovalsRequest = <ThrowOnError extends boolean = fals
   assetsApi.deleteByObjectTypeByObjectIdApprovalsRequest<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId } });
 
 /**
- * Deletes an objects approval status by user_id
+ * Deletes an object's approval status by user_id
  *
  * `DELETE /v1/{object_type}/{object_id}/approvals/user/{user_id}/` — assets.deleteByObjectTypeByObjectIdApprovalsUserByUserId
  */
@@ -413,7 +421,7 @@ export const deleteObjectShare = <ThrowOnError extends boolean = false>(objectTy
   assetsApi.deleteByObjectTypeByObjectIdSharesByShareId<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, share_id: shareId } });
 
 /**
- * Delete a particular share_user user by id
+ * Delete a particular share user by id
  *
  * `DELETE /v1/{object_type}/{object_id}/shares/{share_id}/users/{share_user_id}/` — assets.deleteByObjectTypeByObjectIdSharesByShareIdUsersByShareUserId
  */
@@ -453,7 +461,7 @@ export const deleteCollectionPurge = <ThrowOnError extends boolean = false>(coll
   assetsApi.deleteCollectionsByCollectionIdPurge<ThrowOnError>({ ...rest[0], path: { collection_id: collectionId } });
 
 /**
- * Deletes an custom action
+ * Deletes a custom action
  *
  * `DELETE /v1/custom_actions/{context}/{action_id}/` — assets.deleteCustomActionsByContextByActionId
  */
@@ -477,7 +485,7 @@ export const deleteDeleteQueueCollections = <ThrowOnError extends boolean = fals
   assetsApi.deleteDeleteQueueCollections<ThrowOnError>(rest[0]);
 
 /**
- * Deletes objects items from a list of favorites
+ * Deletes objects from a list of favorites
  *
  * `DELETE /v1/favorites/` — assets.deleteFavorites
  */
@@ -547,6 +555,22 @@ export const deleteProject = <ThrowOnError extends boolean = false>(projectId: s
  */
 export const deleteProjectMember = <ThrowOnError extends boolean = false>(projectId: string, memberId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.DeleteProjectsByProjectIdMembersByMemberIdData, ThrowOnError>, 'path'>>) =>
   assetsApi.deleteProjectsByProjectIdMembersByMemberId<ThrowOnError>({ ...rest[0], path: { project_id: projectId, member_id: memberId } });
+
+/**
+ * ⚠️ Beta: Deletes a publication draft and its backing Wildmoka clip
+ *
+ * `DELETE /v1/publications/drafts/{draft_id}/` — assets.deletePublicationsDraftsByDraftId
+ */
+export const deletePublicationsDraft = <ThrowOnError extends boolean = false>(draftId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.DeletePublicationsDraftsByDraftIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.deletePublicationsDraftsByDraftId<ThrowOnError>({ ...rest[0], path: { draft_id: draftId } });
+
+/**
+ * ⚠️ Beta: Delete a draft from iconik's mirror (pushed by the publishing backend on clip deletion)
+ *
+ * `DELETE /v1/publications/drafts/sync/{draft_id}/` — assets.deletePublicationsDraftsSyncByDraftId
+ */
+export const deletePublicationsDraftsSyncByDraft = <ThrowOnError extends boolean = false>(draftId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.DeletePublicationsDraftsSyncByDraftIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.deletePublicationsDraftsSyncByDraftId<ThrowOnError>({ ...rest[0], path: { draft_id: draftId } });
 
 /**
  * Delete a particular sequence by id
@@ -629,7 +653,15 @@ export const getAssetHistoryByHistoryEntity = <ThrowOnError extends boolean = fa
   assetsApi.getAssetsByAssetIdHistoryByHistoryEntityId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, history_entity_id: historyEntityId } });
 
 /**
- * Returns an assets relations
+ * Returns the portals an asset is in
+ *
+ * `GET /v1/assets/{asset_id}/portals/` — assets.getAssetsByAssetIdPortals
+ */
+export const getAssetPortals = <ThrowOnError extends boolean = false>(assetId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetAssetsByAssetIdPortalsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getAssetsByAssetIdPortals<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
+
+/**
+ * Returns an asset's relations
  *
  * `GET /v1/assets/{asset_id}/relations/` — assets.getAssetsByAssetIdRelations
  */
@@ -637,7 +669,7 @@ export const getAssetRelations = <ThrowOnError extends boolean = false>(assetId:
   assetsApi.getAssetsByAssetIdRelations<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
 
 /**
- * Returns assets that has a relation to this asset
+ * Returns assets that have a relation to this asset
  *
  * `GET /v1/assets/{asset_id}/relations/{relation_type}/` — assets.getAssetsByAssetIdRelationsByRelationType
  */
@@ -725,7 +757,7 @@ export const getAssetsRecent = <ThrowOnError extends boolean = false>(...rest: O
   assetsApi.getAssetsRecent<ThrowOnError>(rest[0]);
 
 /**
- * Create a new asset relation type
+ * Get list of asset relation types
  *
  * `GET /v1/assets/relation_types/` — assets.getAssetsRelationTypes
  */
@@ -741,7 +773,7 @@ export const getAssetsRelationTypesByRelationType = <ThrowOnError extends boolea
   assetsApi.getAssetsRelationTypesByRelationType<ThrowOnError>({ ...rest[0], path: { relation_type: relationType } });
 
 /**
- * Returns an objects approval request
+ * Returns a list of an object's approvals
  *
  * `GET /v1/{object_type}/{object_id}/approvals/` — assets.getByObjectTypeByObjectIdApprovals
  */
@@ -749,7 +781,7 @@ export const getObjectApprovals = <ThrowOnError extends boolean = false>(objectT
   assetsApi.getByObjectTypeByObjectIdApprovals<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId } });
 
 /**
- * Returns an objects approval request
+ * Returns an object's approval request
  *
  * `GET /v1/{object_type}/{object_id}/approvals/request/` — assets.getByObjectTypeByObjectIdApprovalsRequest
  */
@@ -789,7 +821,7 @@ export const getObjectShareUsersByShareUser = <ThrowOnError extends boolean = fa
   assetsApi.getByObjectTypeByObjectIdSharesByShareIdUsersByShareUserId<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, share_id: shareId, share_user_id: shareUserId } });
 
 /**
- * Returns an objects approval request by version
+ * Returns a list of an object's approvals by version
  *
  * `GET /v1/{object_type}/{object_id}/versions/{version_id}/approvals/` — assets.getByObjectTypeByObjectIdVersionsByVersionIdApprovals
  */
@@ -797,7 +829,7 @@ export const getObjectVersionApprovals = <ThrowOnError extends boolean = false>(
   assetsApi.getByObjectTypeByObjectIdVersionsByVersionIdApprovals<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, version_id: versionId } });
 
 /**
- * Returns an objects approval request by version
+ * Returns an object's approval request by version
  *
  * `GET /v1/{object_type}/{object_id}/versions/{version_id}/approvals/request/` — assets.getByObjectTypeByObjectIdVersionsByVersionIdApprovalsRequest
  */
@@ -893,7 +925,7 @@ export const getCustomActionsByContext = <ThrowOnError extends boolean = false>(
   assetsApi.getCustomActionsByContext<ThrowOnError>({ ...rest[0], path: { context: context } });
 
 /**
- * Get an asset custom action
+ * Get a custom action
  *
  * `GET /v1/custom_actions/{context}/{action_id}/` — assets.getCustomActionsByContextByActionId
  */
@@ -1021,12 +1053,28 @@ export const getPublicationsDestinationsPlatforms = <ThrowOnError extends boolea
   assetsApi.getPublicationsDestinationsPlatforms<ThrowOnError>(rest[0]);
 
 /**
+ * ⚠️ Beta: Lists publication drafts, optionally filtered
+ *
+ * `GET /v1/publications/drafts/` — assets.getPublicationsDrafts
+ */
+export const getPublicationsDrafts = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.GetPublicationsDraftsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getPublicationsDrafts<ThrowOnError>(rest[0]);
+
+/**
  * ⚠️ Beta: Returns the iconik-native fields of a saved draft so the panel can be pre-filled
  *
- * `GET /v1/publications/drafts/{asset_id}/` — assets.getPublicationsDraftsByAssetId
+ * `GET /v1/publications/drafts/assets/{asset_id}/` — assets.getPublicationsDraftsAssetsByAssetId
  */
-export const getPublicationsDraftsByAsset = <ThrowOnError extends boolean = false>(assetId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetPublicationsDraftsByAssetIdData, ThrowOnError>, 'path'>>) =>
-  assetsApi.getPublicationsDraftsByAssetId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
+export const getPublicationsDraftsAsset = <ThrowOnError extends boolean = false>(assetId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetPublicationsDraftsAssetsByAssetIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getPublicationsDraftsAssetsByAssetId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
+
+/**
+ * ⚠️ Beta: Returns a single publication draft
+ *
+ * `GET /v1/publications/drafts/{draft_id}/` — assets.getPublicationsDraftsByDraftId
+ */
+export const getPublicationsDraft = <ThrowOnError extends boolean = false>(draftId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetPublicationsDraftsByDraftIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getPublicationsDraftsByDraftId<ThrowOnError>({ ...rest[0], path: { draft_id: draftId } });
 
 /**
  * Returns publication templates that can be used for publishing
@@ -1189,7 +1237,7 @@ export const patchCollection = <ThrowOnError extends boolean = false>(collection
   assetsApi.patchCollectionsByCollectionId<ThrowOnError>({ ...rest[0], path: { collection_id: collectionId } });
 
 /**
- * Update an custom action
+ * Update a custom action
  *
  * `PATCH /v1/custom_actions/{context}/{action_id}/` — assets.patchCustomActionsByContextByActionId
  */
@@ -1227,6 +1275,14 @@ export const patchPortal = <ThrowOnError extends boolean = false>(portalId: stri
  */
 export const patchProject = <ThrowOnError extends boolean = false>(projectId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PatchProjectsByProjectIdData, ThrowOnError>, 'path'>>) =>
   assetsApi.patchProjectsByProjectId<ThrowOnError>({ ...rest[0], path: { project_id: projectId } });
+
+/**
+ * ⚠️ Beta: Apply a partial update to a draft in iconik's mirror (pushed by the publishing backend)
+ *
+ * `PATCH /v1/publications/drafts/sync/{draft_id}/` — assets.patchPublicationsDraftsSyncByDraftId
+ */
+export const patchPublicationsDraftsSyncByDraft = <ThrowOnError extends boolean = false>(draftId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PatchPublicationsDraftsSyncByDraftIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.patchPublicationsDraftsSyncByDraftId<ThrowOnError>({ ...rest[0], path: { draft_id: draftId } });
 
 /**
  * Update a sequence
@@ -1333,7 +1389,7 @@ export const postAssetSegmentsBulk = <ThrowOnError extends boolean = false>(asse
   assetsApi.postAssetsByAssetIdSegmentsBulk<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
 
 /**
- * Reindex assets segment
+ * Reindex asset segment
  *
  * `POST /v1/assets/{asset_id}/segments/{segment_id}/reindex/` — assets.postAssetsByAssetIdSegmentsBySegmentIdReindex
  */
@@ -1341,7 +1397,7 @@ export const postAssetSegmentReindex = <ThrowOnError extends boolean = false>(as
   assetsApi.postAssetsByAssetIdSegmentsBySegmentIdReindex<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, segment_id: segmentId } });
 
 /**
- * Reindex assets segments
+ * Reindex asset segments
  *
  * `POST /v1/assets/{asset_id}/segments/reindex/` — assets.postAssetsByAssetIdSegmentsReindex
  */
@@ -1365,7 +1421,7 @@ export const postAssetVersionTranscriptionsProperties = <ThrowOnError extends bo
   assetsApi.postAssetsByAssetIdVersionsByVersionIdTranscriptionsProperties<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, version_id: versionId } });
 
 /**
- * Add a new transcription properties
+ * Create a transcription from a subtitle
  *
  * `POST /v1/assets/{asset_id}/versions/{version_id}/transcriptions/subtitles/` — assets.postAssetsByAssetIdVersionsByVersionIdTranscriptionsSubtitles
  */
@@ -1421,7 +1477,7 @@ export const postAssetsSegmentsReindex = <ThrowOnError extends boolean = false>(
   assetsApi.postAssetsSegmentsReindex<ThrowOnError>(rest[0]);
 
 /**
- * Creates an objects approval request
+ * Creates an object's approval request
  *
  * `POST /v1/{object_type}/{object_id}/approvals/request/` — assets.postByObjectTypeByObjectIdApprovalsRequest
  */
@@ -1517,7 +1573,7 @@ export const postCollectionReindexContents = <ThrowOnError extends boolean = fal
   assetsApi.postCollectionsByCollectionIdReindexContents<ThrowOnError>({ ...rest[0], path: { collection_id: collectionId } });
 
 /**
- * Copy a collection (recursively) in to another collection
+ * Copy a collection (recursively) into another collection
  *
  * `POST /v1/collections/{collection_id}/subcollections/` — assets.postCollectionsByCollectionIdSubcollections
  */
@@ -1541,7 +1597,7 @@ export const postCollectionsReindex = <ThrowOnError extends boolean = false>(...
   assetsApi.postCollectionsReindex<ThrowOnError>(rest[0]);
 
 /**
- * Create an custom action
+ * Create a custom action
  *
  * `POST /v1/custom_actions/{context}/` — assets.postCustomActionsByContext
  */
@@ -1741,6 +1797,22 @@ export const postPublicationCancel = <ThrowOnError extends boolean = false>(publ
   assetsApi.postPublicationsByPublicationIdCancel<ThrowOnError>({ ...rest[0], path: { publication_id: publicationId } });
 
 /**
+ * Reindex a publication draft (also the cross-datacenter reindex target)
+ *
+ * `POST /v1/publications/drafts/{draft_id}/reindex/` — assets.postPublicationsDraftsByDraftIdReindex
+ */
+export const postPublicationsDraftReindex = <ThrowOnError extends boolean = false>(draftId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PostPublicationsDraftsByDraftIdReindexData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postPublicationsDraftsByDraftIdReindex<ThrowOnError>({ ...rest[0], path: { draft_id: draftId } });
+
+/**
+ * ⚠️ Beta: Create a draft in iconik's mirror (pushed by the publishing backend on clip creation)
+ *
+ * `POST /v1/publications/drafts/sync/` — assets.postPublicationsDraftsSync
+ */
+export const postPublicationsDraftsSync = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostPublicationsDraftsSyncData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postPublicationsDraftsSync<ThrowOnError>(rest[0]);
+
+/**
  * ⚠️ Beta: Schedules publishing for an asset to a list of destinations based on template_id
  *
  * `POST /v1/publications/jobs/` — assets.postPublicationsJobs
@@ -1755,6 +1827,38 @@ export const postPublicationsJobs = <ThrowOnError extends boolean = false>(...re
  */
 export const postReindexBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostReindexBulkData, ThrowOnError>, 'path'>>) =>
   assetsApi.postReindexBulk<ThrowOnError>(rest[0]);
+
+/**
+ * Create a job for bulk set approval of the results of a search
+ *
+ * `POST /v1/search_criteria/approvals/bulk/` — assets.postSearchCriteriaApprovalsBulk
+ */
+export const postSearchCriteriaApprovalsBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostSearchCriteriaApprovalsBulkData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postSearchCriteriaApprovalsBulk<ThrowOnError>(rest[0]);
+
+/**
+ * Create a job for bulk approval status removal of the results of a search
+ *
+ * `POST /v1/search_criteria/approvals/bulk_remove/` — assets.postSearchCriteriaApprovalsBulkRemove
+ */
+export const postSearchCriteriaApprovalsBulkRemove = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostSearchCriteriaApprovalsBulkRemoveData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postSearchCriteriaApprovalsBulkRemove<ThrowOnError>(rest[0]);
+
+/**
+ * Bulk delete the results of a search
+ *
+ * `POST /v1/search_criteria/delete_queue/bulk/` — assets.postSearchCriteriaDeleteQueueBulk
+ */
+export const postSearchCriteriaDeleteQueueBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostSearchCriteriaDeleteQueueBulkData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postSearchCriteriaDeleteQueueBulk<ThrowOnError>(rest[0]);
+
+/**
+ * Create a job for bulk reindexing of the results of a search
+ *
+ * `POST /v1/search_criteria/reindex/bulk/` — assets.postSearchCriteriaReindexBulk
+ */
+export const postSearchCriteriaReindexBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostSearchCriteriaReindexBulkData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postSearchCriteriaReindexBulk<ThrowOnError>(rest[0]);
 
 /**
  * Trigger reindexing of specific segment ids
@@ -1925,7 +2029,7 @@ export const putAssetsRelationTypesByRelationType = <ThrowOnError extends boolea
   assetsApi.putAssetsRelationTypesByRelationType<ThrowOnError>({ ...rest[0], path: { relation_type: relationType } });
 
 /**
- * Adds the approval by user and returns an objects approval status
+ * Adds the approval by user and returns an object's approval status
  *
  * `PUT /v1/{object_type}/{object_id}/approvals/` — assets.putByObjectTypeByObjectIdApprovals
  */
@@ -1989,7 +2093,7 @@ export const putCollectionSearchDocument = <ThrowOnError extends boolean = false
   assetsApi.putCollectionsByCollectionIdSearchDocument<ThrowOnError>({ ...rest[0], path: { collection_id: collectionId } });
 
 /**
- * Update an custom action
+ * Update a custom action
  *
  * `PUT /v1/custom_actions/{context}/{action_id}/` — assets.putCustomActionsByContextByActionId
  */
@@ -2221,7 +2325,7 @@ export const getAuthSamlIdpByIdentityProvider = <ThrowOnError extends boolean = 
   authApi.getAuthSamlIdpByIdentityProviderId<ThrowOnError>({ ...rest[0], path: { identity_provider_id: identityProviderId } });
 
 /**
- * SAML Single Logout Service
+ * SAML Service Provider metadata
  *
  * `GET /v1/auth/saml/metadata/{public_id}/` — auth.getAuthSamlMetadataByPublicId
  */
@@ -2229,7 +2333,7 @@ export const getAuthSamlMetadataByPublic = <ThrowOnError extends boolean = false
   authApi.getAuthSamlMetadataByPublicId<ThrowOnError>({ ...rest[0], path: { public_id: publicId } });
 
 /**
- * SAML Single Logout Service
+ * SAML Service Provider metadata
  *
  * `GET /v1/auth/saml/metadata/{system_domain_id}/{identity_provider_id}/` — auth.getAuthSamlMetadataBySystemDomainIdByIdentityProviderId
  */
@@ -2317,7 +2421,7 @@ export const getPasswordChecks = <ThrowOnError extends boolean = false>(...rest:
   authApi.getPasswordChecks<ThrowOnError>(rest[0]);
 
 /**
- * Get all referral_codes
+ * Get all referral codes
  *
  * `GET /v1/referral_codes/` — auth.getReferralCodes
  */
@@ -2371,6 +2475,14 @@ export const getSystemDomainsBasicBySystemDomain = <ThrowOnError extends boolean
  */
 export const getSystemDomain = <ThrowOnError extends boolean = false>(systemDomainId: string, ...rest: Opt<Omit<authApi.Options<authApi.GetSystemDomainsBySystemDomainIdData, ThrowOnError>, 'path'>>) =>
   authApi.getSystemDomainsBySystemDomainId<ThrowOnError>({ ...rest[0], path: { system_domain_id: systemDomainId } });
+
+/**
+ * Returns the Wildmoka config of a system domain with the secret key redacted
+ *
+ * `GET /v1/system_domains/{system_domain_id}/config/wildmoka/public/` — auth.getSystemDomainsBySystemDomainIdConfigWildmokaPublic
+ */
+export const getSystemDomainConfigWildmokaPublic = <ThrowOnError extends boolean = false>(systemDomainId: string, ...rest: Opt<Omit<authApi.Options<authApi.GetSystemDomainsBySystemDomainIdConfigWildmokaPublicData, ThrowOnError>, 'path'>>) =>
+  authApi.getSystemDomainsBySystemDomainIdConfigWildmokaPublic<ThrowOnError>({ ...rest[0], path: { system_domain_id: systemDomainId } });
 
 /**
  * List of system domains from Elasticsearch
@@ -2429,7 +2541,7 @@ export const postApps = <ThrowOnError extends boolean = false>(...rest: Opt<Omit
   authApi.postApps<ThrowOnError>(rest[0]);
 
 /**
- * Creates app token by id and returns it's data
+ * Creates app token by id and returns its data
  *
  * `POST /v1/apps/{app_id}/token/` — auth.postAppsByAppIdToken
  */
@@ -2605,6 +2717,14 @@ export const postOauthAuthorize = <ThrowOnError extends boolean = false>(...rest
   authApi.postOauthAuthorize<ThrowOnError>(rest[0]);
 
 /**
+ * Register an OAuth2 client (Dynamic Client Registration, RFC 7591)
+ *
+ * `POST /v1/oauth/register/` — auth.postOauthRegister
+ */
+export const postOauthRegister = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.PostOauthRegisterData, ThrowOnError>, 'path'>>) =>
+  authApi.postOauthRegister<ThrowOnError>(rest[0]);
+
+/**
  * Issue an OAuth token
  *
  * `POST /v1/oauth/token/` — auth.postOauthToken
@@ -2773,7 +2893,7 @@ export const getAutomationHistoryObjectByVersion = <ThrowOnError extends boolean
   automationsApi.getAutomationsByAutomationIdHistoryByObjectTypeByObjectIdByVersionId<ThrowOnError>({ ...rest[0], path: { automation_id: automationId, object_type: objectType, object_id: objectId, version_id: versionId } });
 
 /**
- * Get estimated number objects that might be affected by an automation run
+ * Get estimated number of objects that might be affected by an automation run
  *
  * `GET /v1/automations/{automation_id}/runs/estimate/` — automations.getAutomationsByAutomationIdRunsEstimate
  */
@@ -2981,7 +3101,7 @@ export const deleteAssetVersionsAllFileSets = <ThrowOnError extends boolean = fa
   filesApi.deleteAssetsByAssetIdVersionsAllFileSets<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
 
 /**
- * Delete asset's files entries by version (Not the actual file, use DELETE file_set for that)
+ * Delete asset's files entries for all versions (Not the actual file, use DELETE file_set)
  *
  * `DELETE /v1/assets/{asset_id}/versions/all/files/` — files.deleteAssetsByAssetIdVersionsAllFiles
  */
@@ -2997,7 +3117,7 @@ export const deleteAssetVersionsAllFormats = <ThrowOnError extends boolean = fal
   filesApi.deleteAssetsByAssetIdVersionsAllFormats<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
 
 /**
- * Delete asset's keyframes all versions
+ * Delete asset's keyframes for all versions
  *
  * `DELETE /v1/assets/{asset_id}/versions/all/keyframes/` — files.deleteAssetsByAssetIdVersionsAllKeyframes
  */
@@ -3013,7 +3133,7 @@ export const deleteAssetVersionsAllProxies = <ThrowOnError extends boolean = fal
   filesApi.deleteAssetsByAssetIdVersionsAllProxies<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
 
 /**
- * Delete asset's subtitles all versions
+ * Delete asset's subtitles for all versions
  *
  * `DELETE /v1/assets/{asset_id}/versions/all/subtitles/` — files.deleteAssetsByAssetIdVersionsAllSubtitles
  */
@@ -3147,6 +3267,14 @@ export const deleteLogo = <ThrowOnError extends boolean = false>(logoId: string,
  */
 export const deletePlaylistKeyframe = <ThrowOnError extends boolean = false>(playlistId: string, keyframeId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.DeletePlaylistsByPlaylistIdKeyframesByKeyframeIdData, ThrowOnError>, 'path'>>) =>
   filesApi.deletePlaylistsByPlaylistIdKeyframesByKeyframeId<ThrowOnError>({ ...rest[0], path: { playlist_id: playlistId, keyframe_id: keyframeId } });
+
+/**
+ * Delete files from a particular storage from the results of a search
+ *
+ * `DELETE /v1/search_criteria/storages/{storage_id}/files/` — files.deleteSearchCriteriaStoragesByStorageIdFiles
+ */
+export const deleteSearchCriteriaStorageFiles = <ThrowOnError extends boolean = false>(storageId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.DeleteSearchCriteriaStoragesByStorageIdFilesData, ThrowOnError>, 'path'>>) =>
+  filesApi.deleteSearchCriteriaStoragesByStorageIdFiles<ThrowOnError>({ ...rest[0], path: { storage_id: storageId } });
 
 /**
  * Delete a storage gateway cluster
@@ -3349,6 +3477,14 @@ export const getAssetFileDownloadUrl = <ThrowOnError extends boolean = false>(as
   filesApi.getAssetsByAssetIdFilesByFileIdDownloadUrl<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, file_id: fileId } });
 
 /**
+ * Get an imgproxy URL for an asset's file
+ *
+ * `GET /v1/assets/{asset_id}/files/{file_id}/imgproxy_url/` — files.getAssetsByAssetIdFilesByFileIdImgproxyUrl
+ */
+export const getAssetFileImgproxyUrl = <ThrowOnError extends boolean = false>(assetId: string, fileId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.GetAssetsByAssetIdFilesByFileIdImgproxyUrlData, ThrowOnError>, 'path'>>) =>
+  filesApi.getAssetsByAssetIdFilesByFileIdImgproxyUrl<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, file_id: fileId } });
+
+/**
  * Get asset's file handler URL for ISG
  *
  * `GET /v1/assets/{asset_id}/files/{file_id}/isg_handler_url/` — files.getAssetsByAssetIdFilesByFileIdIsgHandlerUrl
@@ -3413,7 +3549,7 @@ export const getAssetFormatFileSets = <ThrowOnError extends boolean = false>(ass
   filesApi.getAssetsByAssetIdFormatsByFormatIdFileSets<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, format_id: formatId } });
 
 /**
- * Get all file sets with matching format and storage method
+ * Get all file sets with matching format
  *
  * `GET /v1/assets/{asset_id}/formats/{format_id}/file_sets/sources/` — files.getAssetsByAssetIdFormatsByFormatIdFileSetsSources
  */
@@ -3445,7 +3581,7 @@ export const getAssetKeyframes = <ThrowOnError extends boolean = false>(assetId:
   filesApi.getAssetsByAssetIdKeyframes<ThrowOnError>({ ...rest[0], path: { asset_id: assetId } });
 
 /**
- * Get asset's proxy
+ * Get asset's keyframe by ID
  *
  * `GET /v1/assets/{asset_id}/keyframes/{keyframe_id}/` — files.getAssetsByAssetIdKeyframesByKeyframeId
  */
@@ -3475,6 +3611,14 @@ export const getAssetProxy = <ThrowOnError extends boolean = false>(assetId: str
  */
 export const getAssetProxyDownloadUrl = <ThrowOnError extends boolean = false>(assetId: string, proxyId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.GetAssetsByAssetIdProxiesByProxyIdDownloadUrlData, ThrowOnError>, 'path'>>) =>
   filesApi.getAssetsByAssetIdProxiesByProxyIdDownloadUrl<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, proxy_id: proxyId } });
+
+/**
+ * Get an imgproxy URL for an asset's proxy
+ *
+ * `GET /v1/assets/{asset_id}/proxies/{proxy_id}/imgproxy_url/` — files.getAssetsByAssetIdProxiesByProxyIdImgproxyUrl
+ */
+export const getAssetProxyImgproxyUrl = <ThrowOnError extends boolean = false>(assetId: string, proxyId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlData, ThrowOnError>, 'path'>>) =>
+  filesApi.getAssetsByAssetIdProxiesByProxyIdImgproxyUrl<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, proxy_id: proxyId } });
 
 /**
  * Get presigned urls for S3 multipart upload.
@@ -3541,7 +3685,7 @@ export const getAssetSubtitlesWebvttByLanguage = <ThrowOnError extends boolean =
   filesApi.getAssetsByAssetIdSubtitlesByLanguageWebvtt<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, language: language } });
 
 /**
- * Get asset's subtitle for a language
+ * Get asset's subtitle
  *
  * `GET /v1/assets/{asset_id}/subtitles/{subtitle_id}/` — files.getAssetsByAssetIdSubtitlesBySubtitleId
  */
@@ -3645,7 +3789,7 @@ export const getCollectionKeyframes = <ThrowOnError extends boolean = false>(col
   filesApi.getCollectionsByCollectionIdKeyframes<ThrowOnError>({ ...rest[0], path: { collection_id: collectionId } });
 
 /**
- * Get collection's proxy
+ * Get collection's keyframe
  *
  * `GET /v1/collections/{collection_id}/keyframes/{keyframe_id}/` — files.getCollectionsByCollectionIdKeyframesByKeyframeId
  */
@@ -3931,6 +4075,22 @@ export const getStorageVerificationsAccess = <ThrowOnError extends boolean = fal
  */
 export const getStorageVerificationsPermissions = <ThrowOnError extends boolean = false>(storageId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.GetStoragesByStorageIdVerificationsPermissionsData, ThrowOnError>, 'path'>>) =>
   filesApi.getStoragesByStorageIdVerificationsPermissions<ThrowOnError>({ ...rest[0], path: { storage_id: storageId } });
+
+/**
+ * Get the parameters needed to start a Dropbox authorization
+ *
+ * `GET /v1/storages/dropbox/oauth/` — files.getStoragesDropboxOauth
+ */
+export const getStoragesDropboxOauth = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<filesApi.Options<filesApi.GetStoragesDropboxOauthData, ThrowOnError>, 'path'>>) =>
+  filesApi.getStoragesDropboxOauth<ThrowOnError>(rest[0]);
+
+/**
+ * Echo the Dropbox webhook verification challenge
+ *
+ * `GET /v1/storages/dropbox/webhook/` — files.getStoragesDropboxWebhook
+ */
+export const getStoragesDropboxWebhook = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<filesApi.Options<filesApi.GetStoragesDropboxWebhookData, ThrowOnError>, 'path'>>) =>
+  filesApi.getStoragesDropboxWebhook<ThrowOnError>(rest[0]);
 
 /**
  * Get latest ISG version
@@ -4397,7 +4557,7 @@ export const postAssetFormatRestore = <ThrowOnError extends boolean = false>(ass
   filesApi.postAssetsByAssetIdFormatsByFormatIdRestore<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, format_id: formatId } });
 
 /**
- * Transfer formats file sets to another storage.
+ * Transfer format's file sets to another storage.
  *
  * `POST /v2/assets/{asset_id}/formats/{format_id}/storages/{storage_id}/` — files.postAssetsByAssetIdFormatsByFormatIdStoragesByStorageId
  */
@@ -4485,7 +4645,7 @@ export const postAssetSegmentAttachments = <ThrowOnError extends boolean = false
   filesApi.postAssetsByAssetIdSegmentsBySegmentIdAttachments<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, segment_id: segmentId } });
 
 /**
- * Create subtitle proxy and associate to asset
+ * Create subtitle and associate to asset
  *
  * `POST /v1/assets/{asset_id}/subtitles/` — files.postAssetsByAssetIdSubtitles
  */
@@ -4541,7 +4701,7 @@ export const postAssetsStorageBulkTransferV2 = <ThrowOnError extends boolean = f
   filesApi.postAssetsStoragesByStorageIdBulkTransfer<ThrowOnError>({ ...rest[0], path: { storage_id: storageId } });
 
 /**
- * Archive multiple assets to a storage.
+ * Archive multiple collections to a storage.
  *
  * `POST /v2/collections/bulk/archive/` — files.postCollectionsBulkArchive
  */
@@ -4581,7 +4741,7 @@ export const postCollectionKeyframesFiles = <ThrowOnError extends boolean = fals
   filesApi.postCollectionsByCollectionIdKeyframes<ThrowOnError>({ ...rest[0], path: { collection_id: collectionId } });
 
 /**
- * Copy collection keyframe to another collection
+ * Copy keyframes from another collection to this collection
  *
  * `POST /v1/collections/{collection_id}/keyframes/copy/` — files.postCollectionsByCollectionIdKeyframesCopy
  */
@@ -4661,7 +4821,7 @@ export const postExportLocationBulkExport = <ThrowOnError extends boolean = fals
   filesApi.postExportLocationsByExportLocationIdBulkExport<ThrowOnError>({ ...rest[0], path: { export_location_id: exportLocationId } });
 
 /**
- * Trigger reindexing of a export location
+ * Trigger reindexing of an export location
  *
  * `POST /v1/export_locations/{export_location_id}/reindex/` — files.postExportLocationsByExportLocationIdReindex
  */
@@ -4701,7 +4861,7 @@ export const postFilesUpload = <ThrowOnError extends boolean = false>(...rest: O
   filesApi.postFilesUpload<ThrowOnError>(rest[0]);
 
 /**
- * Queue copying of a formats file sets with files from one storage to another
+ * Queue copying of a format's file sets with files from one storage to another
  *
  * `POST /v1/formats/{format_id}/storages/{storage_id}/` — files.postFormatsByFormatIdStoragesByStorageId
  */
@@ -4741,7 +4901,7 @@ export const postPlaylistKeyframesFiles = <ThrowOnError extends boolean = false>
   filesApi.postPlaylistsByPlaylistIdKeyframes<ThrowOnError>({ ...rest[0], path: { playlist_id: playlistId } });
 
 /**
- * Transfer multiple objects.
+ * Archive multiple saved searches to a storage.
  *
  * `POST /v2/saved_searches/bulk/archive/` — files.postSavedSearchesBulkArchive
  */
@@ -4771,6 +4931,38 @@ export const postSavedSearchesExportLocationBulkExportV2 = <ThrowOnError extends
  */
 export const postSavedSearchesStorageBulkTransferV2 = <ThrowOnError extends boolean = false>(storageId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.PostSavedSearchesStoragesByStorageIdBulkTransferData, ThrowOnError>, 'path'>>) =>
   filesApi.postSavedSearchesStoragesByStorageIdBulkTransfer<ThrowOnError>({ ...rest[0], path: { storage_id: storageId } });
+
+/**
+ * Create a transcode job for proxy and keyframes generation of the results of a search
+ *
+ * `POST /v1/search_criteria/assets/bulk/keyframes/` — files.postSearchCriteriaAssetsBulkKeyframes
+ */
+export const postSearchCriteriaAssetsBulkKeyframes = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<filesApi.Options<filesApi.PostSearchCriteriaAssetsBulkKeyframesData, ThrowOnError>, 'path'>>) =>
+  filesApi.postSearchCriteriaAssetsBulkKeyframes<ThrowOnError>(rest[0]);
+
+/**
+ * Queue bulk archiving of the results of a search
+ *
+ * `POST /v1/search_criteria/formats/{format_name}/archive/bulk/` — files.postSearchCriteriaFormatsByFormatNameArchiveBulk
+ */
+export const postSearchCriteriaFormatsArchiveBulkByFormatName = <ThrowOnError extends boolean = false>(formatName: string, ...rest: Opt<Omit<filesApi.Options<filesApi.PostSearchCriteriaFormatsByFormatNameArchiveBulkData, ThrowOnError>, 'path'>>) =>
+  filesApi.postSearchCriteriaFormatsByFormatNameArchiveBulk<ThrowOnError>({ ...rest[0], path: { format_name: formatName } });
+
+/**
+ * Queue bulk restore of the previously archived results of a search
+ *
+ * `POST /v1/search_criteria/formats/{format_name}/restore/bulk/` — files.postSearchCriteriaFormatsByFormatNameRestoreBulk
+ */
+export const postSearchCriteriaFormatsRestoreBulkByFormatName = <ThrowOnError extends boolean = false>(formatName: string, ...rest: Opt<Omit<filesApi.Options<filesApi.PostSearchCriteriaFormatsByFormatNameRestoreBulkData, ThrowOnError>, 'path'>>) =>
+  filesApi.postSearchCriteriaFormatsByFormatNameRestoreBulk<ThrowOnError>({ ...rest[0], path: { format_name: formatName } });
+
+/**
+ * Queue copying of files of the results of a search from current storage to specified one
+ *
+ * `POST /v1/search_criteria/storages/{storage_id}/bulk/` — files.postSearchCriteriaStoragesByStorageIdBulk
+ */
+export const postSearchCriteriaStorageBulk = <ThrowOnError extends boolean = false>(storageId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.PostSearchCriteriaStoragesByStorageIdBulkData, ThrowOnError>, 'path'>>) =>
+  filesApi.postSearchCriteriaStoragesByStorageIdBulk<ThrowOnError>({ ...rest[0], path: { storage_id: storageId } });
 
 /**
  * Create a new storage gateway cluster
@@ -4853,7 +5045,7 @@ export const postStorageFileReindex = <ThrowOnError extends boolean = false>(sto
   filesApi.postStoragesByStorageIdFilesByFileIdReindex<ThrowOnError>({ ...rest[0], path: { storage_id: storageId, file_id: fileId } });
 
 /**
- * Trigger reindexing of all files
+ * Trigger reindexing of all files on a storage
  *
  * `POST /v1/storages/{storage_id}/files/reindex/` — files.postStoragesByStorageIdFilesReindex
  */
@@ -4899,6 +5091,14 @@ export const postStorageReindex = <ThrowOnError extends boolean = false>(storage
  */
 export const postStorageScan = <ThrowOnError extends boolean = false>(storageId: string, ...rest: Opt<Omit<filesApi.Options<filesApi.PostStoragesByStorageIdScanData, ThrowOnError>, 'path'>>) =>
   filesApi.postStoragesByStorageIdScan<ThrowOnError>({ ...rest[0], path: { storage_id: storageId } });
+
+/**
+ * Receive a Dropbox change notification
+ *
+ * `POST /v1/storages/dropbox/webhook/` — files.postStoragesDropboxWebhook
+ */
+export const postStoragesDropboxWebhook = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<filesApi.Options<filesApi.PostStoragesDropboxWebhookData, ThrowOnError>, 'path'>>) =>
+  filesApi.postStoragesDropboxWebhook<ThrowOnError>(rest[0]);
 
 /**
  * Trigger reindexing of all files
@@ -4965,7 +5165,7 @@ export const postTranscoderReindex = <ThrowOnError extends boolean = false>(tran
   filesApi.postTranscodersByTranscoderIdReindex<ThrowOnError>({ ...rest[0], path: { transcoder_id: transcoderId } });
 
 /**
- * Generates a url for direct file downloads (for IGSs)
+ * Generates a url for direct file downloads (for ISGs)
  *
  * `POST /v1/transfers/{transfer_id}/urls/` — files.postTransfersByTransferIdUrls
  */
@@ -4997,7 +5197,7 @@ export const putAssetFileSet = <ThrowOnError extends boolean = false>(assetId: s
   filesApi.putAssetsByAssetIdFileSetsByFileSetId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, file_set_id: fileSetId } });
 
 /**
- * Restore delete asset's file set
+ * Restore deleted asset's file set
  *
  * `PUT /v1/assets/{asset_id}/file_sets/{file_set_id}/restore/` — files.putAssetsByAssetIdFileSetsByFileSetIdRestore
  */
@@ -5109,6 +5309,14 @@ export const putExportLocation = <ThrowOnError extends boolean = false>(exportLo
   filesApi.putExportLocationsByExportLocationId<ThrowOnError>({ ...rest[0], path: { export_location_id: exportLocationId } });
 
 /**
+ * Compose the parts of a GCS parallel upload into a single object.
+ *
+ * `PUT /v1/multipart/gcs/compose/` — files.putMultipartGcsCompose
+ */
+export const putMultipartGcsCompose = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<filesApi.Options<filesApi.PutMultipartGcsComposeData, ThrowOnError>, 'path'>>) =>
+  filesApi.putMultipartGcsCompose<ThrowOnError>(rest[0]);
+
+/**
  * Update keyframe information
  *
  * `PUT /v1/playlists/{playlist_id}/keyframes/{keyframe_id}/` — files.putPlaylistsByPlaylistIdKeyframesByKeyframeId
@@ -5173,7 +5381,7 @@ export const putStorageSearchDocument = <ThrowOnError extends boolean = false>(s
   filesApi.putStoragesByStorageIdSearchDocument<ThrowOnError>({ ...rest[0], path: { storage_id: storageId } });
 
 /**
- * Create a new transcoder for storage
+ * Add a transcoder to storage
  *
  * `PUT /v1/storages/{storage_id}/transcoders/{transcoder_id}/` — files.putStoragesByStorageIdTranscodersByTranscoderId
  */
@@ -5349,7 +5557,7 @@ export const getAssetObjectViewMetadata = <ThrowOnError extends boolean = false>
   metadataApi.getAssetsByAssetIdByObjectTypeByObjectIdViewsByViewId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, object_type: objectType, object_id: objectId, view_id: viewId } });
 
 /**
- * Get object metadata by object type, object ID, version ID and view ID
+ * Get asset metadata by asset ID, version ID and view ID
  *
  * `GET /v1/assets/{asset_id}/versions/{version_id}/views/{view_id}/` — metadata.getAssetsByAssetIdVersionsByVersionIdViewsByViewId
  */
@@ -5661,6 +5869,14 @@ export const putFieldsMetadataByFieldName = <ThrowOnError extends boolean = fals
   metadataApi.putFieldsByFieldName<ThrowOnError>({ ...rest[0], path: { field_name: fieldName } });
 
 /**
+ * Edit view metadata values for the results of a search.
+ *
+ * `PUT /v1/search_criteria/content/views/{view_id}/` — metadata.putSearchCriteriaContentViewsByViewId
+ */
+export const putSearchCriteriaContentViewMetadata = <ThrowOnError extends boolean = false>(viewId: string, ...rest: Opt<Omit<metadataApi.Options<metadataApi.PutSearchCriteriaContentViewsByViewIdData, ThrowOnError>, 'path'>>) =>
+  metadataApi.putSearchCriteriaContentViewsByViewId<ThrowOnError>({ ...rest[0], path: { view_id: viewId } });
+
+/**
  * Update view
  *
  * `PUT /v1/views/{view_id}/` — metadata.putViewsByViewId
@@ -5701,7 +5917,7 @@ export const deleteFaceRecognitionPersonAssetVersion = <ThrowOnError extends boo
   mlApi.deleteFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionId<ThrowOnError>({ ...rest[0], path: { person_id: personId, asset_id: assetId, version_id: versionId } });
 
 /**
- * Delete a persons's instances in bulk
+ * Delete a person's instances in bulk
  *
  * `DELETE /v1/face_recognition/persons/{person_id}/bulk/` — ml.deleteFaceRecognitionPersonsByPersonIdBulk
  */
@@ -5715,6 +5931,30 @@ export const deleteFaceRecognitionPersonBulk = <ThrowOnError extends boolean = f
  */
 export const getFaceRecognitionAssetVersionPersons = <ThrowOnError extends boolean = false>(assetId: string, versionId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetFaceRecognitionAssetsByAssetIdVersionsByVersionIdPersonsData, ThrowOnError>, 'path'>>) =>
   mlApi.getFaceRecognitionAssetsByAssetIdVersionsByVersionIdPersons<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, version_id: versionId } });
+
+/**
+ * List the persons clean-up runs of the domain, newest first
+ *
+ * `GET /v1/face_recognition/cleanup/runs/` — ml.getFaceRecognitionCleanupRuns
+ */
+export const getFaceRecognitionCleanupRuns = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<mlApi.Options<mlApi.GetFaceRecognitionCleanupRunsData, ThrowOnError>, 'path'>>) =>
+  mlApi.getFaceRecognitionCleanupRuns<ThrowOnError>(rest[0]);
+
+/**
+ * One persons clean-up run with its counts and metrics
+ *
+ * `GET /v1/face_recognition/cleanup/runs/{run_id}/` — ml.getFaceRecognitionCleanupRunsByRunId
+ */
+export const getFaceRecognitionCleanupRun = <ThrowOnError extends boolean = false>(runId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetFaceRecognitionCleanupRunsByRunIdData, ThrowOnError>, 'path'>>) =>
+  mlApi.getFaceRecognitionCleanupRunsByRunId<ThrowOnError>({ ...rest[0], path: { run_id: runId } });
+
+/**
+ * List the findings of a persons clean-up run
+ *
+ * `GET /v1/face_recognition/cleanup/runs/{run_id}/findings/` — ml.getFaceRecognitionCleanupRunsByRunIdFindings
+ */
+export const getFaceRecognitionCleanupRunFindings = <ThrowOnError extends boolean = false>(runId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetFaceRecognitionCleanupRunsByRunIdFindingsData, ThrowOnError>, 'path'>>) =>
+  mlApi.getFaceRecognitionCleanupRunsByRunIdFindings<ThrowOnError>({ ...rest[0], path: { run_id: runId } });
 
 /**
  * Get all persons
@@ -5733,6 +5973,22 @@ export const getFaceRecognitionPerson = <ThrowOnError extends boolean = false>(p
   mlApi.getFaceRecognitionPersonsByPersonId<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
 
 /**
+ * The review decisions recorded for a person
+ *
+ * `GET /v1/face_recognition/persons/{person_id}/cleanup/decisions/` — ml.getFaceRecognitionPersonsByPersonIdCleanupDecisions
+ */
+export const getFaceRecognitionPersonCleanupDecisions = <ThrowOnError extends boolean = false>(personId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetFaceRecognitionPersonsByPersonIdCleanupDecisionsData, ThrowOnError>, 'path'>>) =>
+  mlApi.getFaceRecognitionPersonsByPersonIdCleanupDecisions<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
+
+/**
+ * List the clean-up findings about a person, newest run first
+ *
+ * `GET /v1/face_recognition/persons/{person_id}/cleanup/findings/` — ml.getFaceRecognitionPersonsByPersonIdCleanupFindings
+ */
+export const getFaceRecognitionPersonCleanupFindings = <ThrowOnError extends boolean = false>(personId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetFaceRecognitionPersonsByPersonIdCleanupFindingsData, ThrowOnError>, 'path'>>) =>
+  mlApi.getFaceRecognitionPersonsByPersonIdCleanupFindings<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
+
+/**
  * Get a presigned URL for a face image
  *
  * `GET /v1/face_recognition/persons/{person_id}/faces/{face_id}/image_url/` — ml.getFaceRecognitionPersonsByPersonIdFacesByFaceIdImageUrl
@@ -5749,6 +6005,38 @@ export const getFaceRecognitionPersonVersions = <ThrowOnError extends boolean = 
   mlApi.getFaceRecognitionPersonsByPersonIdVersions<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
 
 /**
+ * Get whether the caller can trigger metadata filling for an asset version
+ *
+ * `GET /v1/metadata_filling/assets/{asset_id}/versions/{version_id}/state/` — ml.getMetadataFillingAssetsByAssetIdVersionsByVersionIdState
+ */
+export const getMetadataFillingAssetVersionState = <ThrowOnError extends boolean = false>(assetId: string, versionId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetMetadataFillingAssetsByAssetIdVersionsByVersionIdStateData, ThrowOnError>, 'path'>>) =>
+  mlApi.getMetadataFillingAssetsByAssetIdVersionsByVersionIdState<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, version_id: versionId } });
+
+/**
+ * Fetch the status and generated values of an AI metadata playground run
+ *
+ * `GET /v1/metadata_filling/playground/runs/{run_id}/` — ml.getMetadataFillingPlaygroundRunsByRunId
+ */
+export const getMetadataFillingPlaygroundRun = <ThrowOnError extends boolean = false>(runId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetMetadataFillingPlaygroundRunsByRunIdData, ThrowOnError>, 'path'>>) =>
+  mlApi.getMetadataFillingPlaygroundRunsByRunId<ThrowOnError>({ ...rest[0], path: { run_id: runId } });
+
+/**
+ * Fetch the caller's PENDING_USER LLM proposal for an asset version
+ *
+ * `GET /v1/metadata_filling/proposals/assets/{asset_id}/versions/{version_id}/` — ml.getMetadataFillingProposalsAssetsByAssetIdVersionsByVersionId
+ */
+export const getMetadataFillingProposalsAssetVersion = <ThrowOnError extends boolean = false>(assetId: string, versionId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdData, ThrowOnError>, 'path'>>) =>
+  mlApi.getMetadataFillingProposalsAssetsByAssetIdVersionsByVersionId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, version_id: versionId } });
+
+/**
+ * Fetch the LLM-generated metadata proposal for a completed sub-job
+ *
+ * `GET /v1/metadata_filling/proposals/{job_id}/` — ml.getMetadataFillingProposalsByJobId
+ */
+export const getMetadataFillingProposalsByJob = <ThrowOnError extends boolean = false>(jobId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.GetMetadataFillingProposalsByJobIdData, ThrowOnError>, 'path'>>) =>
+  mlApi.getMetadataFillingProposalsByJobId<ThrowOnError>({ ...rest[0], path: { job_id: jobId } });
+
+/**
  * Update an existing person
  *
  * `PATCH /v1/face_recognition/persons/{person_id}/` — ml.patchFaceRecognitionPersonsByPersonId
@@ -5763,6 +6051,14 @@ export const patchFaceRecognitionPerson = <ThrowOnError extends boolean = false>
  */
 export const postFaceRecognitionBulkExtract = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<mlApi.Options<mlApi.PostFaceRecognitionBulkExtractData, ThrowOnError>, 'path'>>) =>
   mlApi.postFaceRecognitionBulkExtract<ThrowOnError>(rest[0]);
+
+/**
+ * Dismiss a clean-up finding without acting on it
+ *
+ * `POST /v1/face_recognition/cleanup/findings/{run_id}/{kind}/{finding_id}/dismiss/` — ml.postFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismiss
+ */
+export const postFaceRecognitionCleanupFindingsDismissByRunByKindByFinding = <ThrowOnError extends boolean = false>(runId: string, kind: string, findingId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismissData, ThrowOnError>, 'path'>>) =>
+  mlApi.postFaceRecognitionCleanupFindingsByRunIdByKindByFindingIdDismiss<ThrowOnError>({ ...rest[0], path: { run_id: runId, kind: kind, finding_id: findingId } });
 
 /**
  * Reindex embedding
@@ -5805,6 +6101,46 @@ export const postFaceRecognitionPersonAssetVersionConfirmPerson = <ThrowOnError 
   mlApi.postFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdConfirmPerson<ThrowOnError>({ ...rest[0], path: { person_id: personId, asset_id: assetId, version_id: versionId } });
 
 /**
+ * Decide that two persons are different humans: the pair is never proposed again
+ *
+ * `POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/different_people/` — ml.postFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeople
+ */
+export const postFaceRecognitionPersonCleanupDecisionsDifferentPeople = <ThrowOnError extends boolean = false>(personId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeopleData, ThrowOnError>, 'path'>>) =>
+  mlApi.postFaceRecognitionPersonsByPersonIdCleanupDecisionsDifferentPeople<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
+
+/**
+ * Demote faces of a person to LOW_CONFIDENCE or confirm them, from a clean-up finding
+ *
+ * `POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/faces/` — ml.postFaceRecognitionPersonsByPersonIdCleanupDecisionsFaces
+ */
+export const postFaceRecognitionPersonCleanupDecisionsFaces = <ThrowOnError extends boolean = false>(personId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesData, ThrowOnError>, 'path'>>) =>
+  mlApi.postFaceRecognitionPersonsByPersonIdCleanupDecisionsFaces<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
+
+/**
+ * Decide that a split suspect is one human: the same split is not proposed again
+ *
+ * `POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/keep_together/` — ml.postFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogether
+ */
+export const postFaceRecognitionPersonCleanupDecisionsKeepTogether = <ThrowOnError extends boolean = false>(personId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogetherData, ThrowOnError>, 'path'>>) =>
+  mlApi.postFaceRecognitionPersonsByPersonIdCleanupDecisionsKeepTogether<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
+
+/**
+ * Decide that two persons are the same human: merge them and remember the decision
+ *
+ * `POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/same_person/` — ml.postFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePerson
+ */
+export const postFaceRecognitionPersonCleanupDecisionsSamePerson = <ThrowOnError extends boolean = false>(personId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePersonData, ThrowOnError>, 'path'>>) =>
+  mlApi.postFaceRecognitionPersonsByPersonIdCleanupDecisionsSamePerson<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
+
+/**
+ * Split a person: move one exemplar group (or explicit faces) to a new person
+ *
+ * `POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/split/` — ml.postFaceRecognitionPersonsByPersonIdCleanupDecisionsSplit
+ */
+export const postFaceRecognitionPersonCleanupDecisionsSplit = <ThrowOnError extends boolean = false>(personId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostFaceRecognitionPersonsByPersonIdCleanupDecisionsSplitData, ThrowOnError>, 'path'>>) =>
+  mlApi.postFaceRecognitionPersonsByPersonIdCleanupDecisionsSplit<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
+
+/**
  * Confirms multiple person instances in bulk
  *
  * `POST /v1/face_recognition/persons/{person_id}/confirm_person/` — ml.postFaceRecognitionPersonsByPersonIdConfirmPerson
@@ -5845,6 +6181,86 @@ export const postFaceRecognitionPersonsReindex = <ThrowOnError extends boolean =
   mlApi.postFaceRecognitionPersonsReindex<ThrowOnError>(rest[0]);
 
 /**
+ * Enqueue enriched metadata filling for a single asset version
+ *
+ * `POST /v1/metadata_filling/assets/{asset_id}/versions/{version_id}/` — ml.postMetadataFillingAssetsByAssetIdVersionsByVersionId
+ */
+export const postMetadataFillingAssetVersion = <ThrowOnError extends boolean = false>(assetId: string, versionId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostMetadataFillingAssetsByAssetIdVersionsByVersionIdData, ThrowOnError>, 'path'>>) =>
+  mlApi.postMetadataFillingAssetsByAssetIdVersionsByVersionId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, version_id: versionId } });
+
+/**
+ * Run bulk AI metadata filling
+ *
+ * `POST /v1/metadata_filling/bulk/` — ml.postMetadataFillingBulk
+ */
+export const postMetadataFillingBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<mlApi.Options<mlApi.PostMetadataFillingBulkData, ThrowOnError>, 'path'>>) =>
+  mlApi.postMetadataFillingBulk<ThrowOnError>(rest[0]);
+
+/**
+ * Run the AI metadata playground for one asset of a metadata view
+ *
+ * `POST /v1/metadata_filling/playground/views/{view_id}/assets/{asset_id}/` — ml.postMetadataFillingPlaygroundViewsByViewIdAssetsByAssetId
+ */
+export const postMetadataFillingPlaygroundViewAsset = <ThrowOnError extends boolean = false>(viewId: string, assetId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostMetadataFillingPlaygroundViewsByViewIdAssetsByAssetIdData, ThrowOnError>, 'path'>>) =>
+  mlApi.postMetadataFillingPlaygroundViewsByViewIdAssetsByAssetId<ThrowOnError>({ ...rest[0], path: { view_id: viewId, asset_id: assetId } });
+
+/**
+ * Accept an AI metadata-filling proposal
+ *
+ * `POST /v1/metadata_filling/proposals/{job_id}/accept/` — ml.postMetadataFillingProposalsByJobIdAccept
+ */
+export const postMetadataFillingProposalsAcceptByJob = <ThrowOnError extends boolean = false>(jobId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostMetadataFillingProposalsByJobIdAcceptData, ThrowOnError>, 'path'>>) =>
+  mlApi.postMetadataFillingProposalsByJobIdAccept<ThrowOnError>({ ...rest[0], path: { job_id: jobId } });
+
+/**
+ * Discard an AI metadata-filling proposal
+ *
+ * `POST /v1/metadata_filling/proposals/{job_id}/discard/` — ml.postMetadataFillingProposalsByJobIdDiscard
+ */
+export const postMetadataFillingProposalsDiscardByJob = <ThrowOnError extends boolean = false>(jobId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostMetadataFillingProposalsByJobIdDiscardData, ThrowOnError>, 'path'>>) =>
+  mlApi.postMetadataFillingProposalsByJobIdDiscard<ThrowOnError>({ ...rest[0], path: { job_id: jobId } });
+
+/**
+ * Regenerate an AI metadata-filling proposal
+ *
+ * `POST /v1/metadata_filling/proposals/{job_id}/regenerate/` — ml.postMetadataFillingProposalsByJobIdRegenerate
+ */
+export const postMetadataFillingProposalsRegenerateByJob = <ThrowOnError extends boolean = false>(jobId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostMetadataFillingProposalsByJobIdRegenerateData, ThrowOnError>, 'path'>>) =>
+  mlApi.postMetadataFillingProposalsByJobIdRegenerate<ThrowOnError>({ ...rest[0], path: { job_id: jobId } });
+
+/**
+ * Accept every pending AI metadata-filling proposal under a bulk job
+ *
+ * `POST /v1/metadata_filling/proposals/{parent_job_id}/bulk/accept/` — ml.postMetadataFillingProposalsByParentJobIdBulkAccept
+ */
+export const postMetadataFillingProposalsBulkAcceptByParentJob = <ThrowOnError extends boolean = false>(parentJobId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostMetadataFillingProposalsByParentJobIdBulkAcceptData, ThrowOnError>, 'path'>>) =>
+  mlApi.postMetadataFillingProposalsByParentJobIdBulkAccept<ThrowOnError>({ ...rest[0], path: { parent_job_id: parentJobId } });
+
+/**
+ * Discard every pending AI metadata-filling proposal under a bulk job
+ *
+ * `POST /v1/metadata_filling/proposals/{parent_job_id}/bulk/discard/` — ml.postMetadataFillingProposalsByParentJobIdBulkDiscard
+ */
+export const postMetadataFillingProposalsBulkDiscardByParentJob = <ThrowOnError extends boolean = false>(parentJobId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PostMetadataFillingProposalsByParentJobIdBulkDiscardData, ThrowOnError>, 'path'>>) =>
+  mlApi.postMetadataFillingProposalsByParentJobIdBulkDiscard<ThrowOnError>({ ...rest[0], path: { parent_job_id: parentJobId } });
+
+/**
+ * Run face recognition in bulk for the results of a search
+ *
+ * `POST /v1/search_criteria/face_recognition/bulk/extract/` — ml.postSearchCriteriaFaceRecognitionBulkExtract
+ */
+export const postSearchCriteriaFaceRecognitionBulkExtract = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<mlApi.Options<mlApi.PostSearchCriteriaFaceRecognitionBulkExtractData, ThrowOnError>, 'path'>>) =>
+  mlApi.postSearchCriteriaFaceRecognitionBulkExtract<ThrowOnError>(rest[0]);
+
+/**
+ * Run bulk AI metadata filling for the results of a search
+ *
+ * `POST /v1/search_criteria/metadata_filling/bulk/` — ml.postSearchCriteriaMetadataFillingBulk
+ */
+export const postSearchCriteriaMetadataFillingBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<mlApi.Options<mlApi.PostSearchCriteriaMetadataFillingBulkData, ThrowOnError>, 'path'>>) =>
+  mlApi.postSearchCriteriaMetadataFillingBulk<ThrowOnError>(rest[0]);
+
+/**
  * Abort Change Person job
  *
  * `PUT /v1/face_recognition/change_person/jobs/state/` — ml.putFaceRecognitionChangePersonJobsState
@@ -5875,6 +6291,14 @@ export const putFaceRecognitionJobsState = <ThrowOnError extends boolean = false
  */
 export const putFaceRecognitionPerson = <ThrowOnError extends boolean = false>(personId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PutFaceRecognitionPersonsByPersonIdData, ThrowOnError>, 'path'>>) =>
   mlApi.putFaceRecognitionPersonsByPersonId<ThrowOnError>({ ...rest[0], path: { person_id: personId } });
+
+/**
+ * Set the status of one face of a person
+ *
+ * `PUT /v1/face_recognition/persons/{person_id}/faces/{face_id}/status/` — ml.putFaceRecognitionPersonsByPersonIdFacesByFaceIdStatus
+ */
+export const putFaceRecognitionPersonFaceStatus = <ThrowOnError extends boolean = false>(personId: string, faceId: string, ...rest: Opt<Omit<mlApi.Options<mlApi.PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusData, ThrowOnError>, 'path'>>) =>
+  mlApi.putFaceRecognitionPersonsByPersonIdFacesByFaceIdStatus<ThrowOnError>({ ...rest[0], path: { person_id: personId, face_id: faceId } });
 
 /**
  * Delete a webhook
@@ -5957,7 +6381,7 @@ export const deleteSearchSavedBySearch = <ThrowOnError extends boolean = false>(
   searchApi.deleteSearchSavedBySearchId<ThrowOnError>({ ...rest[0], path: { search_id: searchId } });
 
 /**
- * Delete a saved search group by it's id
+ * Delete a saved search group by its id
  *
  * `DELETE /v1/search/saved/group/{group_id}/` — search.deleteSearchSavedGroupByGroupId
  */
@@ -6701,7 +7125,7 @@ export const deleteBillingBySystemDomainByBilling = <ThrowOnError extends boolea
   statsApi.deleteBillingBySystemDomainIdByBillingId<ThrowOnError>({ ...rest[0], path: { system_domain_id: systemDomainId, billing_id: billingId } });
 
 /**
- * Creates billing customer card
+ * Deletes billing customer card
  *
  * `DELETE /v1/billing/customer/card/` — stats.deleteBillingCustomerCard
  */
@@ -6813,7 +7237,7 @@ export const getBillingPriceListsByNameByCurrency = <ThrowOnError extends boolea
   statsApi.getBillingPriceListsByNameByCurrency<ThrowOnError>({ ...rest[0], path: { name: name, currency: currency } });
 
 /**
- * Updates Billing Recipients
+ * Returns Billing Recipients
  *
  * `GET /v1/billing/recipients/` — stats.getBillingRecipients
  */
@@ -6821,7 +7245,7 @@ export const getBillingRecipients = <ThrowOnError extends boolean = false>(...re
   statsApi.getBillingRecipients<ThrowOnError>(rest[0]);
 
 /**
- * Updates Billing Settings
+ * Returns Billing Settings
  *
  * `GET /v1/billing/settings/` — stats.getBillingSettings
  */
@@ -6891,6 +7315,62 @@ export const getOrdwayBillingInvoices = <ThrowOnError extends boolean = false>(.
  */
 export const getPaygoCosts = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.GetPaygoCostsData, ThrowOnError>, 'path'>>) =>
   statsApi.getPaygoCosts<ThrowOnError>(rest[0]);
+
+/**
+ * Routing health check
+ *
+ * `GET /v2/ping/` — stats.getPing
+ */
+export const getPingStatsV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.GetPingData, ThrowOnError>, 'path'>>) =>
+  statsApi.getPing<ThrowOnError>(rest[0]);
+
+/**
+ * Pretty-print a PromQL expression
+ *
+ * `GET /v2/prometheus/api/v1/format_query` — stats.getPrometheusApiFormatQuery
+ */
+export const getPrometheusApiFormatQueryV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.GetPrometheusApiFormatQueryData, ThrowOnError>, 'path'>>) =>
+  statsApi.getPrometheusApiFormatQuery<ThrowOnError>(rest[0]);
+
+/**
+ * Values of one label
+ *
+ * `GET /v2/prometheus/api/v1/label/{name}/values` — stats.getPrometheusApiLabelByNameValues
+ */
+export const getPrometheusApiLabelValuesByNameV2 = <ThrowOnError extends boolean = false>(name: string, ...rest: Opt<Omit<statsApi.Options<statsApi.GetPrometheusApiLabelByNameValuesData, ThrowOnError>, 'path'>>) =>
+  statsApi.getPrometheusApiLabelByNameValues<ThrowOnError>({ ...rest[0], path: { name: name } });
+
+/**
+ * Label names
+ *
+ * `GET /v2/prometheus/api/v1/labels` — stats.getPrometheusApiLabels
+ */
+export const getPrometheusApiLabelsV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.GetPrometheusApiLabelsData, ThrowOnError>, 'path'>>) =>
+  statsApi.getPrometheusApiLabels<ThrowOnError>(rest[0]);
+
+/**
+ * Instant query
+ *
+ * `GET /v2/prometheus/api/v1/query` — stats.getPrometheusApiQuery
+ */
+export const getPrometheusApiQueryV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.GetPrometheusApiQueryData, ThrowOnError>, 'path'>>) =>
+  statsApi.getPrometheusApiQuery<ThrowOnError>(rest[0]);
+
+/**
+ * Range query
+ *
+ * `GET /v2/prometheus/api/v1/query_range` — stats.getPrometheusApiQueryRange
+ */
+export const getPrometheusApiQueryRangeV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.GetPrometheusApiQueryRangeData, ThrowOnError>, 'path'>>) =>
+  statsApi.getPrometheusApiQueryRange<ThrowOnError>(rest[0]);
+
+/**
+ * Series matching a selector
+ *
+ * `GET /v2/prometheus/api/v1/series` — stats.getPrometheusApiSeries
+ */
+export const getPrometheusApiSeriesV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.GetPrometheusApiSeriesData, ThrowOnError>, 'path'>>) =>
+  statsApi.getPrometheusApiSeries<ThrowOnError>(rest[0]);
 
 /**
  * Returns storage_access for all storages
@@ -6965,7 +7445,7 @@ export const postAssetsStats = <ThrowOnError extends boolean = false>(...rest: O
   statsApi.postAssets<ThrowOnError>(rest[0]);
 
 /**
- * Updates Billing (Requires super admin access).
+ * Creates a billing record (Requires super admin access).
  *
  * `POST /v1/billing/` — stats.postBilling
  */
@@ -7003,6 +7483,54 @@ export const postBillingCustomer = <ThrowOnError extends boolean = false>(...res
  */
 export const postBillingCustomerCard = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.PostBillingCustomerCardData, ThrowOnError>, 'path'>>) =>
   statsApi.postBillingCustomerCard<ThrowOnError>(rest[0]);
+
+/**
+ * Pretty-print a PromQL expression
+ *
+ * `POST /v2/prometheus/api/v1/format_query` — stats.postPrometheusApiFormatQuery
+ */
+export const postPrometheusApiFormatQueryV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.PostPrometheusApiFormatQueryData, ThrowOnError>, 'path'>>) =>
+  statsApi.postPrometheusApiFormatQuery<ThrowOnError>(rest[0]);
+
+/**
+ * Values of one label
+ *
+ * `POST /v2/prometheus/api/v1/label/{name}/values` — stats.postPrometheusApiLabelByNameValues
+ */
+export const postPrometheusApiLabelValuesByNameV2 = <ThrowOnError extends boolean = false>(name: string, ...rest: Opt<Omit<statsApi.Options<statsApi.PostPrometheusApiLabelByNameValuesData, ThrowOnError>, 'path'>>) =>
+  statsApi.postPrometheusApiLabelByNameValues<ThrowOnError>({ ...rest[0], path: { name: name } });
+
+/**
+ * Label names
+ *
+ * `POST /v2/prometheus/api/v1/labels` — stats.postPrometheusApiLabels
+ */
+export const postPrometheusApiLabelsV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.PostPrometheusApiLabelsData, ThrowOnError>, 'path'>>) =>
+  statsApi.postPrometheusApiLabels<ThrowOnError>(rest[0]);
+
+/**
+ * Instant query
+ *
+ * `POST /v2/prometheus/api/v1/query` — stats.postPrometheusApiQuery
+ */
+export const postPrometheusApiQueryV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.PostPrometheusApiQueryData, ThrowOnError>, 'path'>>) =>
+  statsApi.postPrometheusApiQuery<ThrowOnError>(rest[0]);
+
+/**
+ * Range query
+ *
+ * `POST /v2/prometheus/api/v1/query_range` — stats.postPrometheusApiQueryRange
+ */
+export const postPrometheusApiQueryRangeV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.PostPrometheusApiQueryRangeData, ThrowOnError>, 'path'>>) =>
+  statsApi.postPrometheusApiQueryRange<ThrowOnError>(rest[0]);
+
+/**
+ * Series matching a selector
+ *
+ * `POST /v2/prometheus/api/v1/series` — stats.postPrometheusApiSeries
+ */
+export const postPrometheusApiSeriesV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<statsApi.Options<statsApi.PostPrometheusApiSeriesData, ThrowOnError>, 'path'>>) =>
+  statsApi.postPrometheusApiSeries<ThrowOnError>(rest[0]);
 
 /**
  * Create logs recipient settings
@@ -7061,7 +7589,7 @@ export const putSystemLogsRecipientsByLogsRecipient = <ThrowOnError extends bool
   statsApi.putSystemLogsRecipientsByLogsRecipientId<ThrowOnError>({ ...rest[0], path: { logs_recipient_id: logsRecipientId } });
 
 /**
- * Delete a edge transcode worker
+ * Delete an edge transcode worker
  *
  * `DELETE /v1/edge_transcode/workers/{worker_id}/` — transcode.deleteEdgeTranscodeWorkersByWorkerId
  */
@@ -7109,7 +7637,7 @@ export const getEdgeTranscodeWorkers = <ThrowOnError extends boolean = false>(..
   transcodeApi.getEdgeTranscodeWorkers<ThrowOnError>(rest[0]);
 
 /**
- * Get a edge transcode worker
+ * Get an edge transcode worker
  *
  * `GET /v1/edge_transcode/workers/{worker_id}/` — transcode.getEdgeTranscodeWorkersByWorkerId
  */
@@ -7117,23 +7645,7 @@ export const getEdgeTranscodeWorker = <ThrowOnError extends boolean = false>(wor
   transcodeApi.getEdgeTranscodeWorkersByWorkerId<ThrowOnError>({ ...rest[0], path: { worker_id: workerId } });
 
 /**
- * Fetch the caller's PENDING_USER LLM proposal for an asset version
- *
- * `GET /v1/metadata_filling/proposals/assets/{asset_id}/versions/{version_id}/` — transcode.getMetadataFillingProposalsAssetsByAssetIdVersionsByVersionId
- */
-export const getMetadataFillingProposalsAssetVersion = <ThrowOnError extends boolean = false>(assetId: string, versionId: string, ...rest: Opt<Omit<transcodeApi.Options<transcodeApi.GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.getMetadataFillingProposalsAssetsByAssetIdVersionsByVersionId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, version_id: versionId } });
-
-/**
- * Fetch the LLM-generated metadata proposal for a completed sub-job
- *
- * `GET /v1/metadata_filling/proposals/{job_id}/` — transcode.getMetadataFillingProposalsByJobId
- */
-export const getMetadataFillingProposalsByJob = <ThrowOnError extends boolean = false>(jobId: string, ...rest: Opt<Omit<transcodeApi.Options<transcodeApi.GetMetadataFillingProposalsByJobIdData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.getMetadataFillingProposalsByJobId<ThrowOnError>({ ...rest[0], path: { job_id: jobId } });
-
-/**
- * Get a edge transcode jobs from the job queue
+ * Get edge transcode jobs from the job queue
  *
  * `GET /v1/storages/{storage_id}/edge_transcode/jobs/` — transcode.getStoragesByStorageIdEdgeTranscodeJobs
  */
@@ -7197,7 +7709,7 @@ export const getTranscodeQueueSystem = <ThrowOnError extends boolean = false>(..
   transcodeApi.getTranscodeQueueSystem<ThrowOnError>(rest[0]);
 
 /**
- * Update a edge transcode worker
+ * Update an edge transcode worker
  *
  * `PATCH /v1/edge_transcode/workers/{worker_id}/` — transcode.patchEdgeTranscodeWorkersByWorkerId
  */
@@ -7277,60 +7789,20 @@ export const postKeyframesPlaylist = <ThrowOnError extends boolean = false>(play
   transcodeApi.postKeyframesPlaylistsByPlaylistId<ThrowOnError>({ ...rest[0], path: { playlist_id: playlistId } });
 
 /**
- * Enqueue enriched metadata filling for a single asset version
+ * Start a job that sends the assets matching a search for analysis
  *
- * `POST /v1/metadata_filling/assets/{asset_id}/versions/{version_id}/` — transcode.postMetadataFillingAssetsByAssetIdVersionsByVersionId
+ * `POST /v1/search_criteria/analyze/bulk/` — transcode.postSearchCriteriaAnalyzeBulk
  */
-export const postMetadataFillingAssetVersion = <ThrowOnError extends boolean = false>(assetId: string, versionId: string, ...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostMetadataFillingAssetsByAssetIdVersionsByVersionIdData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.postMetadataFillingAssetsByAssetIdVersionsByVersionId<ThrowOnError>({ ...rest[0], path: { asset_id: assetId, version_id: versionId } });
+export const postSearchCriteriaAnalyzeBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostSearchCriteriaAnalyzeBulkData, ThrowOnError>, 'path'>>) =>
+  transcodeApi.postSearchCriteriaAnalyzeBulk<ThrowOnError>(rest[0]);
 
 /**
- * Run bulk AI metadata filling
+ * Start a job that sends the assets matching a search to transcription service
  *
- * `POST /v1/metadata_filling/bulk/` — transcode.postMetadataFillingBulk
+ * `POST /v1/search_criteria/transcribe/bulk/` — transcode.postSearchCriteriaTranscribeBulk
  */
-export const postMetadataFillingBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostMetadataFillingBulkData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.postMetadataFillingBulk<ThrowOnError>(rest[0]);
-
-/**
- * Accept an AI metadata-filling proposal
- *
- * `POST /v1/metadata_filling/proposals/{job_id}/accept/` — transcode.postMetadataFillingProposalsByJobIdAccept
- */
-export const postMetadataFillingProposalsAcceptByJob = <ThrowOnError extends boolean = false>(jobId: string, ...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostMetadataFillingProposalsByJobIdAcceptData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.postMetadataFillingProposalsByJobIdAccept<ThrowOnError>({ ...rest[0], path: { job_id: jobId } });
-
-/**
- * Discard an AI metadata-filling proposal
- *
- * `POST /v1/metadata_filling/proposals/{job_id}/discard/` — transcode.postMetadataFillingProposalsByJobIdDiscard
- */
-export const postMetadataFillingProposalsDiscardByJob = <ThrowOnError extends boolean = false>(jobId: string, ...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostMetadataFillingProposalsByJobIdDiscardData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.postMetadataFillingProposalsByJobIdDiscard<ThrowOnError>({ ...rest[0], path: { job_id: jobId } });
-
-/**
- * Regenerate an AI metadata-filling proposal
- *
- * `POST /v1/metadata_filling/proposals/{job_id}/regenerate/` — transcode.postMetadataFillingProposalsByJobIdRegenerate
- */
-export const postMetadataFillingProposalsRegenerateByJob = <ThrowOnError extends boolean = false>(jobId: string, ...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostMetadataFillingProposalsByJobIdRegenerateData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.postMetadataFillingProposalsByJobIdRegenerate<ThrowOnError>({ ...rest[0], path: { job_id: jobId } });
-
-/**
- * Accept every pending AI metadata-filling proposal under a bulk job
- *
- * `POST /v1/metadata_filling/proposals/{parent_job_id}/bulk/accept/` — transcode.postMetadataFillingProposalsByParentJobIdBulkAccept
- */
-export const postMetadataFillingProposalsBulkAcceptByParentJob = <ThrowOnError extends boolean = false>(parentJobId: string, ...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostMetadataFillingProposalsByParentJobIdBulkAcceptData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.postMetadataFillingProposalsByParentJobIdBulkAccept<ThrowOnError>({ ...rest[0], path: { parent_job_id: parentJobId } });
-
-/**
- * Discard every pending AI metadata-filling proposal under a bulk job
- *
- * `POST /v1/metadata_filling/proposals/{parent_job_id}/bulk/discard/` — transcode.postMetadataFillingProposalsByParentJobIdBulkDiscard
- */
-export const postMetadataFillingProposalsBulkDiscardByParentJob = <ThrowOnError extends boolean = false>(parentJobId: string, ...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostMetadataFillingProposalsByParentJobIdBulkDiscardData, ThrowOnError>, 'path'>>) =>
-  transcodeApi.postMetadataFillingProposalsByParentJobIdBulkDiscard<ThrowOnError>({ ...rest[0], path: { parent_job_id: parentJobId } });
+export const postSearchCriteriaTranscribeBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostSearchCriteriaTranscribeBulkData, ThrowOnError>, 'path'>>) =>
+  transcodeApi.postSearchCriteriaTranscribeBulk<ThrowOnError>(rest[0]);
 
 /**
  * Starts a new transcode.
@@ -7339,6 +7811,14 @@ export const postMetadataFillingProposalsBulkDiscardByParentJob = <ThrowOnError 
  */
 export const postTranscode = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostTranscodeData, ThrowOnError>, 'path'>>) =>
   transcodeApi.postTranscode<ThrowOnError>(rest[0]);
+
+/**
+ * Starts a new transcode.
+ *
+ * `POST /v2/transcode/` — transcode.postTranscode1
+ */
+export const postTranscodeV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<transcodeApi.Options<transcodeApi.PostTranscode1Data, ThrowOnError>, 'path'>>) =>
+  transcodeApi.postTranscode1<ThrowOnError>(rest[0]);
 
 /**
  * Move transcode job to top or bottom of the queue
@@ -7365,7 +7845,7 @@ export const postTranscribeBulk = <ThrowOnError extends boolean = false>(...rest
   transcodeApi.postTranscribeBulk<ThrowOnError>(rest[0]);
 
 /**
- * Update a edge transcode worker
+ * Update an edge transcode worker
  *
  * `PUT /v1/edge_transcode/workers/{worker_id}/` — transcode.putEdgeTranscodeWorkersByWorkerId
  */
@@ -7485,7 +7965,7 @@ export const deleteUsersCurrentPhoto = <ThrowOnError extends boolean = false>(..
   usersApi.deleteUsersCurrentPhoto<ThrowOnError>(rest[0]);
 
 /**
- * Delete totp confguration
+ * Delete totp configuration
  *
  * `DELETE /v1/users/current/totp/configure/` — users.deleteUsersCurrentTotpConfigure
  */
@@ -7637,7 +8117,7 @@ export const getUserRoles = <ThrowOnError extends boolean = false>(userId: strin
   usersApi.getUsersByUserIdRoles<ThrowOnError>({ ...rest[0], path: { user_id: userId } });
 
 /**
- * Returns user roles by user_id
+ * Check if a user has a particular role
  *
  * `GET /v1/users/{user_id}/roles/{role}/` — users.getUsersByUserIdRolesByRole
  */
@@ -7981,7 +8461,7 @@ export const getObjectSubscriptions = <ThrowOnError extends boolean = false>(obj
   usersNotificationsApi.getByObjectTypeByObjectIdSubscriptions<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId } });
 
 /**
- * Returns a particular notification_setting by id
+ * Returns a list of notification_settings
  *
  * `GET /v1/notification_settings/` — users-notifications.getNotificationSettings
  */
@@ -7989,7 +8469,7 @@ export const getNotificationSettings = <ThrowOnError extends boolean = false>(..
   usersNotificationsApi.getNotificationSettings<ThrowOnError>(rest[0]);
 
 /**
- * Returns a particular notification_setting by id
+ * Returns a particular notification_setting
  *
  * `GET /v1/notification_settings/{object_type}/{sub_object_type}/{event_type}/{protocol}/` — users-notifications.getNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocol
  */
@@ -8093,7 +8573,7 @@ export const postUserDeviceTokens = <ThrowOnError extends boolean = false>(userI
   usersNotificationsApi.postUsersByUserIdDeviceTokens<ThrowOnError>({ ...rest[0], path: { user_id: userId } });
 
 /**
- * Create a new notification_setting
+ * Create or update a notification_setting
  *
  * `PUT /v1/notification_settings/{object_type}/{sub_object_type}/{event_type}/{protocol}/` — users-notifications.putNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocol
  */
@@ -8101,7 +8581,7 @@ export const putNotificationSettingsObjectBySubObjectTypeByEventTypeByProtocol =
   usersNotificationsApi.putNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocol<ThrowOnError>({ ...rest[0], path: { object_type: objectType, sub_object_type: subObjectType, event_type: eventType, protocol: protocol } });
 
 /**
- * Update notification
+ * Mark the latest 100 notifications as read
  *
  * `PUT /v1/notifications/all/read/` — users-notifications.putNotificationsAllRead
  */

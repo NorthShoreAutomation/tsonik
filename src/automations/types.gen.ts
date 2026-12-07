@@ -32,6 +32,16 @@ export type AddToCollectionActionSchema = {
     type: 'ADD_TO_COLLECTION';
 };
 
+export type AddToPortalActionParameters = {
+    index_immediately?: boolean | null;
+    portal_id: string;
+};
+
+export type AddToPortalActionSchema = {
+    parameters: AddToPortalActionParameters;
+    type: 'ADD_TO_PORTAL';
+};
+
 export type AnalyzeActionParameters = {
     force?: boolean | null;
     force_type?: AnalyzeActionParametersForceType | null;
@@ -120,7 +130,7 @@ export type AutomationHistorySchema = {
 };
 
 export type AutomationInternalSchema = {
-    actions: Array<AnalyzeActionSchema | ExtractFacesAction | CreatePublicationJobAction | ArchiveActionSchema | RestoreAction | ExportAction | UpdateAclAction | MetadataUpdateAction | AiMetadataFillingActionSchema | TranscodeAction | TransferAction | RequestOriginalAction | AddToCollectionActionSchema | TranscribeAction | CreateShareAction | DeleteAction | DeleteFileSetAction | RestrictAssetAction | RemoveAssetRestrictionAction | RequestReviewAction | TriggerCustomAction>;
+    actions: Array<AnalyzeActionSchema | ExtractFacesAction | CreatePublicationJobAction | ArchiveActionSchema | RestoreAction | ExportAction | UpdateAclAction | MetadataUpdateAction | AiMetadataFillingActionSchema | TranscodeAction | TransferAction | RequestOriginalAction | AddToCollectionActionSchema | AddToPortalActionSchema | RemoveFromPortalAction | TranscribeAction | CreateShareAction | DeleteAction | DeleteFileSetAction | RestrictAssetAction | RemoveAssetRestrictionAction | RequestReviewAction | TriggerCustomAction>;
     conditions?: Array<Condition> | null;
     readonly created_by?: string | null;
     readonly date_created?: string | null;
@@ -173,6 +183,10 @@ export type AutomationSchema = {
         } & RequestOriginalAction) | ({
             type: 'ADD_TO_COLLECTION';
         } & AddToCollectionActionSchema) | ({
+            type: 'ADD_TO_PORTAL';
+        } & AddToPortalActionSchema) | ({
+            type: 'REMOVE_FROM_PORTAL';
+        } & RemoveFromPortalAction) | ({
             type: 'TRANSCRIBE';
         } & TranscribeAction) | ({
             type: 'CREATE_SHARE';
@@ -573,6 +587,21 @@ export type RemoveAssetRestrictionActionSchema = {
     type: 'REMOVE_ASSET_RESTRICTION';
 };
 
+export type RemoveFromPortalAction = {
+    parameters: RemoveFromPortalActionParameters;
+    type: 'REMOVE_FROM_PORTAL';
+};
+
+export type RemoveFromPortalActionParameters = {
+    index_immediately?: boolean | null;
+    portal_id: string;
+};
+
+export type RemoveFromPortalActionSchema = {
+    parameters: RemoveFromPortalActionParameters;
+    type: 'REMOVE_FROM_PORTAL';
+};
+
 export type RequestOriginalAction = {
     parameters: TransferActionParameters;
     type: 'REQUEST_ORIGINAL';
@@ -885,7 +914,7 @@ export type AutomationHistorySchemaWritable = {
 };
 
 export type AutomationInternalSchemaWritable = {
-    actions: Array<AnalyzeActionSchema | ExtractFacesAction | CreatePublicationJobAction | ArchiveActionSchema | RestoreAction | ExportAction | UpdateAclAction | MetadataUpdateAction | AiMetadataFillingActionSchema | TranscodeAction | TransferAction | RequestOriginalAction | AddToCollectionActionSchema | TranscribeAction | CreateShareActionWritable | DeleteAction | DeleteFileSetAction | RestrictAssetAction | RemoveAssetRestrictionAction | RequestReviewActionWritable | TriggerCustomAction>;
+    actions: Array<AnalyzeActionSchema | ExtractFacesAction | CreatePublicationJobAction | ArchiveActionSchema | RestoreAction | ExportAction | UpdateAclAction | MetadataUpdateAction | AiMetadataFillingActionSchema | TranscodeAction | TransferAction | RequestOriginalAction | AddToCollectionActionSchema | AddToPortalActionSchema | RemoveFromPortalAction | TranscribeAction | CreateShareActionWritable | DeleteAction | DeleteFileSetAction | RestrictAssetAction | RemoveAssetRestrictionAction | RequestReviewActionWritable | TriggerCustomAction>;
     conditions?: Array<ConditionWritable> | null;
     description?: string | null;
     name: string;
@@ -929,6 +958,10 @@ export type AutomationSchemaWritable = {
         } & RequestOriginalAction) | ({
             type: 'ADD_TO_COLLECTION';
         } & AddToCollectionActionSchema) | ({
+            type: 'ADD_TO_PORTAL';
+        } & AddToPortalActionSchema) | ({
+            type: 'REMOVE_FROM_PORTAL';
+        } & RemoveFromPortalAction) | ({
             type: 'TRANSCRIBE';
         } & TranscribeAction) | ({
             type: 'CREATE_SHARE';
@@ -1104,7 +1137,7 @@ export type GetAutomationsError = GetAutomationsErrors[keyof GetAutomationsError
 
 export type GetAutomationsResponses = {
     /**
-     * Returns a list of automation
+     * Returns a list of automations
      */
     200: AutomationsSchema;
 };
@@ -1382,7 +1415,7 @@ export type DeleteAutomationsByAutomationIdHistoryByObjectTypeByObjectIdByVersio
 
 export type DeleteAutomationsByAutomationIdHistoryByObjectTypeByObjectIdByVersionIdResponses = {
     /**
-     * Returns a history entity
+     * Without body
      */
     204: void;
 };
@@ -1494,7 +1527,7 @@ export type GetAutomationsByAutomationIdRunsEstimateError = GetAutomationsByAuto
 
 export type GetAutomationsByAutomationIdRunsEstimateResponses = {
     /**
-     * Returns estimated number objects that might be affected by an automation run
+     * Returns estimated number of objects that might be affected by an automation run
      */
     200: AutomationRunEstimateSchema;
 };

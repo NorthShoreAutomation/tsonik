@@ -112,6 +112,67 @@ export type BulkSavedSearchReindexSchema = {
     search_ids: Array<string>;
 };
 
+export type BulkSearchActionSchema = {
+    doc_types?: Array<'assets' | 'collections' | 'saved_search_groups' | 'saved_searches' | 'segments'> | null;
+    exclude_fields?: Array<string> | null;
+    facets?: Array<string> | null;
+    facets_filters?: Array<FacetFilter> | null;
+    filter?: CriteriaFilter | null;
+    include_fields?: Array<string> | null;
+    job_id: string;
+    metadata_view_id?: string | null;
+    query?: string | null;
+    search_fields?: Array<string> | null;
+    sort?: Array<CriteriaSort> | null;
+};
+
+export type BulkSearchFilesDeleteSchema = {
+    doc_types?: Array<'assets' | 'collections' | 'saved_search_groups' | 'saved_searches' | 'segments'> | null;
+    exclude_fields?: Array<string> | null;
+    facets?: Array<string> | null;
+    facets_filters?: Array<FacetFilter> | null;
+    filter?: CriteriaFilter | null;
+    include_fields?: Array<string> | null;
+    job_id: string;
+    metadata_view_id?: string | null;
+    query?: string | null;
+    search_fields?: Array<string> | null;
+    sort?: Array<CriteriaSort> | null;
+    storage_id: string;
+};
+
+export type BulkSearchIncludeObjectsSchema = {
+    doc_types?: Array<'assets' | 'collections' | 'saved_search_groups' | 'saved_searches' | 'segments'> | null;
+    exclude_fields?: Array<string> | null;
+    facets?: Array<string> | null;
+    facets_filters?: Array<FacetFilter> | null;
+    filter?: CriteriaFilter | null;
+    include_assets: boolean;
+    include_collections: boolean;
+    include_fields?: Array<string> | null;
+    job_id: string;
+    metadata_view_id?: string | null;
+    query?: string | null;
+    search_fields?: Array<string> | null;
+    sort?: Array<CriteriaSort> | null;
+};
+
+export type BulkSearchReindexSchema = {
+    doc_types?: Array<'assets' | 'collections' | 'saved_search_groups' | 'saved_searches' | 'segments'> | null;
+    exclude_fields?: Array<string> | null;
+    facets?: Array<string> | null;
+    facets_filters?: Array<FacetFilter> | null;
+    filter?: CriteriaFilter | null;
+    include_assets?: boolean | null;
+    include_collections?: boolean | null;
+    include_fields?: Array<string> | null;
+    job_id: string;
+    metadata_view_id?: string | null;
+    query?: string | null;
+    search_fields?: Array<string> | null;
+    sort?: Array<CriteriaSort> | null;
+};
+
 /**
  * Result of testing one configured backend against its remote provider.
  *
@@ -160,6 +221,11 @@ export type CriteriaRangeFilterSchema = {
      * Format: +02:00. Results returned in UTC by default
      */
     timezone?: string | null;
+};
+
+export type CriteriaSort = {
+    name: string;
+    order?: string | null;
 };
 
 export type CriteriaSortSchema = {
@@ -291,11 +357,9 @@ export type FilterDisposition = 'mandatory' | 'relaxable';
 export type FilterModifier = 'exclude_all_of' | 'exclude_any_of' | 'include_all_of' | 'include_any_of';
 
 /**
- * What a reported filter did to the results: excluded (``FILTER``) or only
- * ranked (``SCORING``).
+ * What a reported filter did: excluded (``FILTER``) or only ranked (``SCORING``).
  *
- * Deliberately not :class:`Tier`: a tier is what the compiler was free to do,
- * this is what the answering round actually did.
+ * Not :class:`Tier`, which is what the compiler was free to do.
  */
 export type FilterRole = 'filter' | 'scoring';
 
@@ -304,30 +368,20 @@ export type HttpValidationError = {
 };
 
 /**
+ * How a reading was produced: by the LLM, or by one deterministic shortcut.
+ *
+ * Carried on the replay block, so a replay re-runs a shortcut rather than
+ * restating its filters.
+ */
+export type InterpretationKind = 'advanced_syntax' | 'ai' | 'asset_id' | 'filename' | 'filepath';
+
+/**
  * Exact keyword / metadata constraint.
  *
- * Ops: ``eq`` (scalar), ``in`` (ANY of a list), ``all`` (EVERY value of a
- * list must be present -- multivalued fields), ``range`` (bounds),
- * ``exists`` (field presence; ``value`` is ignored and normalized to ``True``)
- * and ``any_of`` (see below). ``negate`` inverts whichever op is set ("not
- * archived", "not in July", "has no approval status"), composing with every op
- * instead of doubling the op vocabulary.
- *
- * ``any_of`` is the *disjunctive* op: ``value`` is a list of branches (each a
- * scalar / list / :class:`RangeBound`) on the **same field**, of which at least
- * one must match -- the one way to state a mandatory "A or B" that plain
- * clauses cannot, since those all AND together (two ranges on one field would
- * contradict). Its canonical use is an OR of date windows ("created this month
- * or three months ago"). Negated, De Morgan applies: "in none of the branches".
- * Cross-field OR is explicitly out of scope: it would explode both pushdown and
- * gate validation, and a disjunction across fields is better expressed as a
- * ``try`` probe.
- *
- * The Understanding compiler's ``_keyword_predicate`` is the single place
- * that builds these; each backend adapter folds only the ops it declares
- * support for (``FieldCapability.supported_ops``), so a simple plugin never
- * sees a shape it cannot express -- mandatory enforcement of the rest is the
- * authority gate's job.
+ * Ops: ``eq`` (scalar), ``in`` (any of a list), ``all`` (every value of a
+ * list), ``range``, ``exists`` (``value`` ignored) and ``any_of``: branches on
+ * the same field, at least one matching (e.g. an OR of date windows; plain
+ * clauses AND together). ``negate`` inverts any op.
  */
 export type KeywordPredicate = {
     kind?: string | null;
@@ -378,21 +432,9 @@ export type MatchAssessment = {
 export type MatchAssessmentBasis = 'judge' | 'reranker' | 'retrieval';
 
 /**
- * The *source perceptual signal* a field carries.
+ * The perceptual signal a field carries, orthogonal to :class:`RetrievalKind`.
  *
- * A field is characterised by the pair ``(RetrievalKind, Modality)``. Modality
- * is *orthogonal* to :class:`RetrievalKind` (how you query): any modality may
- * be queried by any retrieval kind — e.g. LEXICAL search over the SPOKEN
- * transcript, or SEMANTIC search over VISUAL frames.
- *
- * Modality is optional/nullable. ``None`` means descriptive data that is *not*
- * perceived in any media — title, description, tags and other structured
- * metadata. There is deliberately no ``METADATA`` member: the absence of a
- * modality expresses it.
- *
- * Like :class:`RetrievalKind`, shared vocabulary between capability
- * declarations and result-list contexts; re-exported by
- * ``backends.capabilities``.
+ * ``None`` (no member) means structured metadata perceived in no media.
  */
 export type Modality = 'audio' | 'document' | 'spoken' | 'visual';
 
@@ -488,9 +530,29 @@ export type NaturalSearchReplay = {
      */
     applied?: Array<ResponseFilterInput> | null;
     exact_text?: boolean | null;
+    /**
+     * How the block was produced. A shortcut kind (`advanced_syntax`, `filename`, `asset_id`, `filepath`) re-runs that shortcut on `query`; `ai`, or none, replays `applied`.
+     */
+    interpretation?: InterpretationKind | null;
     meaning_led?: boolean | null;
     order?: NaturalSearchReplayOrder | null;
+    /**
+     * The block's `query`. When present, it is the query the replay runs, whatever the request's own `query` says.
+     */
+    query?: string | null;
     ranking_unit?: NaturalSearchReplayRankingUnit | null;
+    /**
+     * Read `query` with the language model instead (the "Interpret with AI" alternative), keeping the keyword entries of `applied` as filters. Page 1 only: with `page` above 1 or `search_after`, a 400.
+     */
+    reinterpret?: boolean | null;
+    /**
+     * The block's `search_id`, sent back as received: ties this request to the search it continues. Has no effect on the results.
+     */
+    search_id?: string | null;
+    /**
+     * The shortcut round that answered, for a later page to walk.
+     */
+    shortcut_round?: number | null;
     /**
      * The block's `version`. One this server no longer replays is a 400.
      */
@@ -585,9 +647,11 @@ export type NaturalSearchResponse = {
     filters?: ResponseFilters | null;
     first_url?: string | null;
     /**
-     * Every way the query was read, best first; more than one when the query is ambiguous (e.g. a name to filter on, or a word in the content). The search stops at the first reading that finds something; `answered` marks it.
+     * Every way the query was read; more than one when the query is ambiguous (e.g. a name to filter on, or a word in the content). Entries with an `error` come first, then the others best first; do not take the first entry for the executed one.
      *
-     * Show another entry's `why` as a "did you mean ...?" and, if picked, re-post with that entry's `filters` as `replay`. Each is shaped like this response's `filters`; the `answered` entry carries it unchanged.
+     * At most one entry has `answered: true`: the reading that was executed and produced `objects`. The search stops at the first reading that finds something; when none does, the last one tried is `answered` and `objects` is empty. No entry is `answered` when nothing ran, e.g. an `advanced:` query with invalid syntax, whose entry carries the `error`.
+     *
+     * Show another entry's `why` as a "did you mean ...?" and, if picked, re-post with that entry's `filters` as `replay`; an entry with an `error` cannot be replayed. Each is shaped like this response's `filters`; the `answered` entry carries it unchanged.
      */
     interpretations?: Array<ResponseInterpretation> | null;
     /**
@@ -737,19 +801,11 @@ export type NltfParseResultSchema = {
 };
 
 /**
- * Why an answer cannot be paginated.
+ * Why an answer cannot be paginated: the cursor is the internal engine's, so
+ * its single list must be the whole answer.
  *
- * Pagination is the internal Elasticsearch cursor, so it only works when that
- * engine's single list *is* the answer:
- *
- * - ``MULTIPLE_ROUNDS`` -- several rounds' lists were interleaved;
- * - ``EXTERNAL_BACKEND`` -- another backend contributed (fusing page-N slices
- * yields duplicates and gaps);
- * - ``UNEXPRESSIBLE_QUERY`` -- the query has a shape the public filters
- * cannot state (a soft OR-gate over probes), so a replay may differ;
- * - ``RERANK_APPLIED`` -- a reranker reordered the list;
- * - ``SEGMENT_RESULT_UNIT`` -- results are moments, the cursor walks assets;
- * - ``NO_RESULTS`` -- nothing to page through.
+ * ``UNEXPRESSIBLE_QUERY``: the public filters cannot state the query (a soft
+ * OR over probes). ``SEGMENT_RESULT_UNIT``: the cursor walks assets, not moments.
  */
 export type PaginationRefusal = 'external_backend' | 'multiple_rounds' | 'no_results' | 'rerank_applied' | 'segment_result_unit' | 'unexpressible_query';
 
@@ -760,12 +816,7 @@ export type PingResponse = {
 };
 
 /**
- * A lexical clause as the API states it: without ``tier``.
- *
- * ``tier`` is compilation mechanics; the API exposes its outcome as
- * :class:`FilterRole` instead (the two can disagree, e.g. a gate-lifted round
- * runs ``require`` words that only rank). A replay reconstructs the tier from
- * the role.
+ * A lexical clause as the API states it: its outcome is :class:`FilterRole`, not ``tier``.
  */
 export type PublicLexicalPredicateInput = {
     any_of?: Array<string> | null;
@@ -778,12 +829,7 @@ export type PublicLexicalPredicateInput = {
 };
 
 /**
- * A lexical clause as the API states it: without ``tier``.
- *
- * ``tier`` is compilation mechanics; the API exposes its outcome as
- * :class:`FilterRole` instead (the two can disagree, e.g. a gate-lifted round
- * runs ``require`` words that only rank). A replay reconstructs the tier from
- * the role.
+ * A lexical clause as the API states it: its outcome is :class:`FilterRole`, not ``tier``.
  */
 export type PublicLexicalPredicateOutput = {
     any_of?: Array<string> | null;
@@ -816,23 +862,10 @@ export type PublicSemanticPredicateOutput = {
 };
 
 /**
- * Bounds for a ``range`` keyword predicate (every bound is optional).
+ * Optional, AND-ed bounds of a ``range`` predicate (Elasticsearch names).
  *
- * ``gte`` / ``lte`` are the inclusive pair and the ones producers normally
- * reach for (the Understanding prompt only ever asks for those). ``gt`` / ``lt``
- * are their strict counterparts, here so a producer that *does* mean "strictly
- * after" can say it instead of being silently rounded to the inclusive bound:
- * every backend honours all four, and the naming matches Elasticsearch's so
- * there is nothing to remember.
- *
- * Bounds AND together, so several on one side simply intersect
- * (``gte=1, gt=5`` is ``x > 5``) -- a pointless-but-harmless combination that
- * is deliberately not rejected, since the producer is often an LLM and a
- * well-defined narrowing beats a failed compile.
- *
- * Read them with :meth:`bounds` rather than four ``is not None`` checks: it is
- * the one place the set of bounds is enumerated, so a backend adapter cannot
- * quietly ignore one.
+ * Redundant bounds are accepted (``gte=1, gt=5`` is ``x > 5``): the producer is
+ * often an LLM. Read them with :meth:`bounds`, so no adapter skips one.
  */
 export type RangeBound = {
     gt?: string | number | number | boolean | null;
@@ -842,9 +875,7 @@ export type RangeBound = {
 };
 
 /**
- * The unit every result is ultimately rolled up to and ranked on.
- *
- * Picked by the Understanding phase depending on the query intent.
+ * The unit results are rolled up to and ranked on.
  */
 export type RankingUnit = 'asset' | 'collection' | 'post' | 'segment';
 
@@ -857,13 +888,9 @@ export type ReindexSavedSearchSchema = {
 };
 
 /**
- * One filter as the response states it, re-sendable as-is in
- * ``SearchConstraint.filters``.
+ * One filter or retrieval clause as the answering round ran it, re-sendable as-is.
  *
- * Retrieval clauses (words, meaning) are reported here too, on the field they
- * ran against, in the form the answering round actually ran (e.g. fuzzed).
- * ``disposition`` is not serialized: ``applied`` vs ``relaxed`` already says
- * it, and it is ignored inbound.
+ * ``disposition`` is not serialized: ``applied`` vs ``relaxed`` says it.
  */
 export type ResponseFilterInput = {
     disposition?: FilterDisposition | null;
@@ -888,13 +915,9 @@ export type ResponseFilterInput = {
 };
 
 /**
- * One filter as the response states it, re-sendable as-is in
- * ``SearchConstraint.filters``.
+ * One filter or retrieval clause as the answering round ran it, re-sendable as-is.
  *
- * Retrieval clauses (words, meaning) are reported here too, on the field they
- * ran against, in the form the answering round actually ran (e.g. fuzzed).
- * ``disposition`` is not serialized: ``applied`` vs ``relaxed`` already says
- * it, and it is ignored inbound.
+ * ``disposition`` is not serialized: ``applied`` vs ``relaxed`` says it.
  */
 export type ResponseFilterOutput = {
     facetable?: boolean | null;
@@ -918,66 +941,52 @@ export type ResponseFilterOutput = {
 };
 
 /**
- * The whole query behind these results, in a form a client can edit and
- * send back whole as the request's ``replay`` to chain a follow-up or next page.
+ * The query behind these results, editable and sent back whole as ``replay``.
  *
- * The compiled plan (rounds, tiers, weights) is deliberately not exposed; a
- * multi-round answer reports the last round and refuses pagination.
+ * The lists may overlap (a demoted facet is ``applied`` as ``SCORING`` and
+ * ``relaxed``):
  *
- * Three lists, not a partition (a field may appear in two):
+ * - ``applied`` built the answering query; ``role`` says whether each excluded;
+ * - ``relaxed`` were enforced by an earlier round and found too narrow;
+ * - ``rejected`` could not be honoured.
  *
- * - ``applied`` -- what built the answering query; each entry's ``role`` says
- * whether it excluded or only ranked;
- * - ``relaxed`` -- restrictions an earlier round enforced and found too
- * narrow. Re-sending one narrows the search back down;
- * - ``rejected`` -- could not be honoured (unknown field, off the public
- * surface). Re-sending one changes nothing.
- *
- * E.g. a facet a tier demoted to a boost is in ``applied`` as ``SCORING`` and
- * in ``relaxed``; likewise ``relaxed`` may carry ``ceremonoy`` while
- * ``applied`` carries ``ceremonoy~1``. Entries outside ``applied`` carry a
- * ``reason`` and no ``role``. Invariant: a filter not honoured is never
- * reported as applied.
- *
- * ``ranking_unit`` and ``order`` are part of the replayed query: they fix the
- * ranking grain and the sort the cursor walks. ``exact_text`` / ``meaning_led``
- * are replayed so a later page grades its hits as the first did.
+ * A filter not honoured is never reported as applied. A multi-round answer
+ * reports its last round.
  */
 export type ResponseFilters = {
     applied?: Array<ResponseFilterOutput> | null;
     exact_text?: boolean | null;
+    interpretation?: InterpretationKind | null;
     meaning_led?: boolean | null;
     modalities?: Array<Modality> | null;
     order?: ResultOrder | null;
     query?: string | null;
     ranking_unit?: RankingUnit | null;
+    reinterpret?: boolean | null;
     rejected?: Array<ResponseFilterOutput> | null;
     relaxed?: Array<ResponseFilterOutput> | null;
     result_unit?: RankingUnit | null;
     scoring?: ResponseScoring | null;
+    search_id?: string | null;
+    shortcut_round?: number | null;
     sources?: Array<ResponseSource> | null;
     version?: number | null;
 };
 
 /**
- * One way the query was read.
- *
- * Readings run best first until one finds something (``answered``); the
- * others are "did you mean ...?" suggestions a client runs by replaying their
- * ``filters`` as the request's ``replay``.
+ * One reading; those not ``answered`` are "did you mean" suggestions to replay.
  */
 export type ResponseInterpretation = {
     answered?: boolean | null;
     confidence?: number | null;
+    error?: string | null;
     filters?: ResponseFilters | null;
+    kind?: InterpretationKind | null;
     why?: string | null;
 };
 
 /**
- * Whether this answer can be paginated, and where in it we are.
- *
- * When ``supported`` is ``False``, :attr:`reason` says why and the answer is a
- * single page.
+ * Whether the answer can be paginated (else :attr:`reason`), and where we are.
  */
 export type ResponsePagination = {
     page?: number | null;
@@ -996,8 +1005,7 @@ export type ResponseScoring = {
 };
 
 /**
- * One backend queried for these results, and how it fared (the public
- * half of :class:`SourceRoundState`, without the round).
+ * One backend queried for these results, and how it fared.
  */
 export type ResponseSource = {
     display_name: string;
@@ -1006,17 +1014,9 @@ export type ResponseSource = {
 };
 
 /**
- * Coarse ordering a query asks its backend to sort by.
+ * The order a query asks its backend for: by score, or newest first.
  *
- * ``RELEVANCE`` = rank by the retrieval score (the default for any query that
- * carries a scored clause). ``RECENT`` = rank by recency (newest first) — the
- * sensible order for *browse* / pure-filter queries that have no relevance
- * signal, and for explicit "latest / most recent ..." intents.
- *
- * NOTE (future): this is honoured today only *within* a single backend query
- * (the internal engine maps it to its sort). Cross-backend recency ordering
- * belongs in fusion once it ranks by more than score — see
- * :func:`~iconik_search_v2.orchestrator.phases.fusion.fuse_rerank_aggregate`.
+ * Applied within one backend query only, not across backends.
  */
 export type ResultOrder = 'recent' | 'relevance';
 
@@ -1164,14 +1164,7 @@ export type SavedSearchesSchema = {
 };
 
 /**
- * One scoring/ranking method applied at one stage of the pipeline.
- *
- * Strengthens what used to be a pair of free-text fields into an ordered,
- * typed record so the response can attest *exactly* how it ranked: the stage,
- * the method (an enum value), the concrete model when the method is
- * model-backed, and any tuning knobs (e.g. the RRF ``k``). Several may apply
- * (e.g. an RRF fusion followed by a cross-encoder rerank), hence a list on
- * :class:`ScoringDiagnostics`.
+ * One scoring method applied at one stage.
  */
 export type ScoringMethod = {
     method: string;
@@ -1592,14 +1585,9 @@ export type StorageContentInfoSchema = {
 };
 
 /**
- * How hard a clause binds -- named after what the compiler does with it.
+ * How hard a clause binds; relaxation demotes down this scale.
  *
- * The one vocabulary shared by the prompt, the wire keys, the compiler and the
- * recovery tiers, whose every relaxation is a demotion down this scale.
- *
- * **Declared strongest first**, and read that way: a tier demotes downwards,
- * and a backend that answers one query per request picks the hardest-binding
- * clause it was handed (``backends.external._find_selection``).
+ * Declared strongest first (``_find_selection`` relies on the order).
  */
 export type Tier = 'prefer' | 'require' | 'try';
 
@@ -1858,6 +1846,10 @@ export type PostDiscoveryDefaultEntitiesErrors = {
      */
     401: unknown;
     /**
+     * Access denied to the object of the discovery entity
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1869,7 +1861,7 @@ export type PostDiscoveryDefaultEntitiesError = PostDiscoveryDefaultEntitiesErro
 
 export type PostDiscoveryDefaultEntitiesResponses = {
     /**
-     * Returns the configured discovery entities
+     * Returns the created discovery entity
      */
     201: DiscoveryEntitySchema;
 };
@@ -1930,7 +1922,11 @@ export type DeleteDiscoveryDefaultEntitiesByEntityIdErrors = {
      */
     401: unknown;
     /**
-     * Search History does not exist
+     * Access denied to the object of the discovery entity
+     */
+    403: unknown;
+    /**
+     * Discovery entity does not exist
      */
     404: unknown;
     /**
@@ -1971,7 +1967,11 @@ export type GetDiscoveryDefaultEntitiesByEntityIdErrors = {
      */
     401: unknown;
     /**
-     * Requested page does not exist
+     * Access denied to the object of the discovery entity
+     */
+    403: unknown;
+    /**
+     * Discovery entity does not exist
      */
     404: unknown;
     /**
@@ -2015,7 +2015,11 @@ export type PatchDiscoveryDefaultEntitiesByEntityIdErrors = {
      */
     401: unknown;
     /**
-     * Search History does not exist
+     * Access denied to the object of the discovery entity
+     */
+    403: unknown;
+    /**
+     * Discovery entity does not exist
      */
     404: unknown;
     /**
@@ -2030,10 +2034,12 @@ export type PatchDiscoveryDefaultEntitiesByEntityIdError = PatchDiscoveryDefault
 
 export type PatchDiscoveryDefaultEntitiesByEntityIdResponses = {
     /**
-     * Returns new entity
+     * Returns updated entity
      */
-    200: unknown;
+    200: DiscoveryEntitySchema;
 };
+
+export type PatchDiscoveryDefaultEntitiesByEntityIdResponse = PatchDiscoveryDefaultEntitiesByEntityIdResponses[keyof PatchDiscoveryDefaultEntitiesByEntityIdResponses];
 
 export type PutDiscoveryDefaultEntitiesByEntityIdData = {
     /**
@@ -2057,7 +2063,11 @@ export type PutDiscoveryDefaultEntitiesByEntityIdErrors = {
      */
     401: unknown;
     /**
-     * Search History does not exist
+     * Access denied to the object of the discovery entity
+     */
+    403: unknown;
+    /**
+     * Discovery entity does not exist
      */
     404: unknown;
     /**
@@ -2072,10 +2082,12 @@ export type PutDiscoveryDefaultEntitiesByEntityIdError = PutDiscoveryDefaultEnti
 
 export type PutDiscoveryDefaultEntitiesByEntityIdResponses = {
     /**
-     * Returns new entity
+     * Returns updated entity
      */
-    200: unknown;
+    200: DiscoveryEntitySchema;
 };
+
+export type PutDiscoveryDefaultEntitiesByEntityIdResponse = PutDiscoveryDefaultEntitiesByEntityIdResponses[keyof PutDiscoveryDefaultEntitiesByEntityIdResponses];
 
 export type PatchDiscoveryEntitiesByObjectTypeByObjectIdData = {
     /**
@@ -2099,6 +2111,10 @@ export type PatchDiscoveryEntitiesByObjectTypeByObjectIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied to the object of the discovery entity
+     */
+    403: unknown;
     /**
      * Discovery entity does not exist
      */
@@ -2143,6 +2159,10 @@ export type PutDiscoveryEntitiesByObjectTypeByObjectIdErrors = {
      */
     401: unknown;
     /**
+     * Access denied to the object of the discovery entity
+     */
+    403: unknown;
+    /**
      * Discovery entity does not exist
      */
     404: unknown;
@@ -2169,7 +2189,13 @@ export type DeleteFavoritesData = {
      */
     body: BulkDeleteFromFavoritesSchema;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Set to true to reindex the saved searches immediately instead of in the background
+         *
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/favorites/';
 };
 
@@ -2182,6 +2208,10 @@ export type DeleteFavoritesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission check failed
+     */
+    403: unknown;
     /**
      * Saved search does not exist
      */
@@ -2215,7 +2245,13 @@ export type PostFavoritesData = {
      */
     body: BulkAddToFavoritesSchema;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Set to true to reindex the saved searches immediately instead of in the background
+         *
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/favorites/';
 };
 
@@ -2228,6 +2264,10 @@ export type PostFavoritesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission check failed
+     */
+    403: unknown;
     /**
      * Saved search does not exist
      */
@@ -2322,7 +2362,8 @@ export type PostSearchData = {
          */
         page?: number;
         /**
-         * If true passed then uses scroll pagination instead of default one (Deprecated, user search_after body parameter instead)
+         * If true, use scroll pagination instead of the default pagination. Deprecated, use the search_after body parameter instead.
+         *
          *
          * @deprecated
          */
@@ -2342,7 +2383,7 @@ export type PostSearchData = {
          */
         generate_signed_download_url?: boolean;
         /**
-         * Set to true if you want to generate signed download urls
+         * Set to true if you want to generate signed proxy urls
          */
         generate_signed_proxy_url?: boolean;
         /**
@@ -2353,6 +2394,10 @@ export type PostSearchData = {
          * Comma-separated list of asset types to include in results. Defaults to all except POST.
          */
         types?: string;
+        /**
+         * Set to true to include the users who created the objects in the results
+         */
+        include_users?: boolean;
     };
     url: '/v1/search/';
 };
@@ -2370,6 +2415,14 @@ export type PostSearchErrors = {
      * Requested page does not exist
      */
     404: unknown;
+    /**
+     * The search query was rejected by Elasticsearch
+     */
+    422: unknown;
+    /**
+     * Connection timed out
+     */
+    504: unknown;
     /**
      * Error response
      */
@@ -2417,6 +2470,10 @@ export type PostSearchContentInfoErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * The search query was rejected by Elasticsearch
+     */
+    422: unknown;
     /**
      * Error response
      */
@@ -2560,11 +2617,23 @@ export type GetSearchHistoryBySearchHistoryIdData = {
     };
     query?: {
         /**
+         * The number of documents for each page
+         */
+        per_page?: number;
+        /**
+         * Which page number to fetch
+         */
+        page?: number;
+        /**
+         * Set to false if you don't need a URL, will speed things up
+         */
+        generate_signed_url?: boolean;
+        /**
          * Set to true if you want to generate signed download urls
          */
         generate_signed_download_url?: boolean;
         /**
-         * Set to true if you want to generate signed download urls
+         * Set to true if you want to generate signed proxy urls
          */
         generate_signed_proxy_url?: boolean;
     };
@@ -2584,6 +2653,10 @@ export type GetSearchHistoryBySearchHistoryIdErrors = {
      * Requested page does not exist
      */
     404: unknown;
+    /**
+     * The search query was rejected by Elasticsearch
+     */
+    422: unknown;
     /**
      * Error response
      */
@@ -2685,7 +2758,13 @@ export type PostSearchSavedData = {
      */
     body: SavedSearchSchemaWritable;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Set to true to index the saved search immediately instead of in the background
+         *
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/search/saved/';
 };
 
@@ -2710,7 +2789,7 @@ export type PostSearchSavedError = PostSearchSavedErrors[keyof PostSearchSavedEr
 
 export type PostSearchSavedResponses = {
     /**
-     * Returns the result of search
+     * Returns the created saved search
      */
     201: SavedSearchSchema;
 };
@@ -2723,7 +2802,13 @@ export type PostSearchSavedGroupData = {
      */
     body: SavedSearchGroupSchemaWritable;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Set to true to index the saved search group immediately instead of in the background
+         *
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/search/saved/group/';
 };
 
@@ -2770,7 +2855,11 @@ export type DeleteSearchSavedGroupByGroupIdErrors = {
      */
     401: unknown;
     /**
-     * Saved search does not exist
+     * Permission to some searches is denied
+     */
+    403: unknown;
+    /**
+     * Saved search group does not exist
      */
     404: unknown;
     /**
@@ -2807,7 +2896,7 @@ export type GetSearchSavedGroupByGroupIdErrors = {
      */
     401: unknown;
     /**
-     * Saved search does not exist
+     * Saved search group does not exist
      */
     404: unknown;
     /**
@@ -2969,7 +3058,13 @@ export type PostSearchSavedGroupByGroupIdSearchBySearchIdData = {
         group_id: string;
         search_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Set to true to index the saved search immediately instead of in the background
+         *
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/search/saved/group/{group_id}/search/{search_id}/';
 };
 
@@ -3023,6 +3118,10 @@ export type GetSearchSavedGroupsData = {
          * A comma separated list of fieldnames with order. For example - first_name,asc;last_name,desc
          */
         sort?: string;
+        /**
+         * Search using query
+         */
+        query?: string;
     };
     url: '/v1/search/saved/groups/';
 };
@@ -3061,11 +3160,9 @@ export type GetSearchSavedGroupsResponse = GetSearchSavedGroupsResponses[keyof G
 
 export type PostSearchSavedGroupsByGroupIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexSavedSearchGroupSchema;
     path: {
         group_id: string;
     };
@@ -3172,7 +3269,7 @@ export type GetSearchSavedBySearchIdData = {
          */
         generate_signed_download_url?: boolean;
         /**
-         * Set to true if you want to generate signed download urls
+         * Set to true if you want to generate signed proxy urls
          */
         generate_signed_proxy_url?: boolean;
         /**
@@ -3189,6 +3286,11 @@ export type GetSearchSavedBySearchIdData = {
         search_after?: {
             [key: string]: unknown;
         } | null;
+        /**
+         * Comma-separated list of asset types to include in results. Defaults to all except POST.
+         *
+         */
+        types?: string;
     };
     url: '/v1/search/saved/{search_id}/';
 };
@@ -3206,6 +3308,10 @@ export type GetSearchSavedBySearchIdErrors = {
      * Saved search does not exist
      */
     404: unknown;
+    /**
+     * The search query was rejected by Elasticsearch
+     */
+    422: unknown;
     /**
      * Error response
      */
@@ -3262,9 +3368,9 @@ export type PatchSearchSavedBySearchIdError = PatchSearchSavedBySearchIdErrors[k
 
 export type PatchSearchSavedBySearchIdResponses = {
     /**
-     * Returns the result of search
+     * Returns the updated saved search
      */
-    200: SearchDocumentsSchema;
+    200: SavedSearchSchema;
 };
 
 export type PatchSearchSavedBySearchIdResponse = PatchSearchSavedBySearchIdResponses[keyof PatchSearchSavedBySearchIdResponses];
@@ -3306,9 +3412,9 @@ export type PutSearchSavedBySearchIdError = PutSearchSavedBySearchIdErrors[keyof
 
 export type PutSearchSavedBySearchIdResponses = {
     /**
-     * Returns the result of search
+     * Returns the updated saved search
      */
-    200: SearchDocumentsSchema;
+    200: SavedSearchSchema;
 };
 
 export type PutSearchSavedBySearchIdResponse = PutSearchSavedBySearchIdResponses[keyof PutSearchSavedBySearchIdResponses];
@@ -3345,6 +3451,10 @@ export type GetSearchSavedBySearchIdContentInfoErrors = {
      */
     404: unknown;
     /**
+     * The search query was rejected by Elasticsearch
+     */
+    422: unknown;
+    /**
      * Error response
      */
     default: {
@@ -3356,7 +3466,7 @@ export type GetSearchSavedBySearchIdContentInfoError = GetSearchSavedBySearchIdC
 
 export type GetSearchSavedBySearchIdContentInfoResponses = {
     /**
-     * Returns results of saved search
+     * Returns aggregated information about the saved search results
      */
     200: SearchContentInfoSchema;
 };
@@ -3431,7 +3541,7 @@ export type PostSearchSavedBySearchIdReindexErrors = {
      */
     401: unknown;
     /**
-     * User does not exist
+     * Saved search does not exist
      */
     404: unknown;
     /**
@@ -3901,6 +4011,10 @@ export type PostSearchNaturalErrors = {
      */
     401: ErrorResponse;
     /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
      * Validation Error
      */
     422: HttpValidationError;
@@ -4048,6 +4162,10 @@ export type GetSearchBackendsKindsErrors = {
      * Forbidden
      */
     403: ErrorResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
 };
 
 export type GetSearchBackendsKindsError = GetSearchBackendsKindsErrors[keyof GetSearchBackendsKindsErrors];

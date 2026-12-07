@@ -53,7 +53,7 @@ export type AiConsentEventSchema = {
     readonly user_id?: string | null;
 };
 
-export type AiConsentEventSchemaAction = 'ACCEPTED' | 'DECLINED' | 'LEGACY_IMPORTED' | 'NOTICE_ELAPSED' | 'REVOKED' | 'REVOKED_BY_MASTER_SWITCH';
+export type AiConsentEventSchemaAction = 'ACCEPTED' | 'ACCEPTED_AT_SIGNUP' | 'DECLINED' | 'LEGACY_IMPORTED' | 'NOTICE_ELAPSED' | 'REVOKED' | 'REVOKED_BY_MASTER_SWITCH';
 
 export type AiConsentEventsSchema = {
     readonly objects?: Array<AiConsentEventSchema> | null;
@@ -77,9 +77,17 @@ export type AiConsentSchema = {
     readonly version?: string | null;
 };
 
-export type AiConsentSchemaOrigin = 'ADMIN_ACCEPTED' | 'LEGACY_BETA_AGREEMENT' | 'LEGACY_UI_CONSENT' | 'NOTICE_ELAPSED';
+export type AiConsentSchemaOrigin = 'ADMIN_ACCEPTED' | 'LEGACY_BETA_AGREEMENT' | 'LEGACY_UI_CONSENT' | 'NOTICE_ELAPSED' | 'SIGNUP';
 
 export type AiConsentSchemaStatus = 'DECLINED' | 'GRANTED' | 'REVOKED';
+
+export type AiConsentSignupSchema = {
+    accepted_by_email?: string | null;
+    /**
+     * The user who signed the terms, when there is one.
+     */
+    accepted_by_user_id?: string | null;
+};
 
 export type AiConsentsSchema = {
     readonly objects?: Array<AiConsentSchema> | null;
@@ -87,7 +95,7 @@ export type AiConsentsSchema = {
 
 export type AiFeatureStateSchema = {
     /**
-     * Billing tiers that grant this feature, as an alternative to its feature flag. Empty when no tier does: the feature is then gated on the flag alone.
+     * Billing tiers that grant this feature, as an alternative to enabling it for the domain. Empty when no tier does: the feature is then gated on its availability for the domain and on consent.
      */
     readonly billing_tiers?: Array<string> | null;
     /**
@@ -185,6 +193,7 @@ export type DefaultShareOptionsTypeSchema = {
     allow_custom_actions?: boolean | null;
     allow_download?: boolean | null;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status?: boolean | null;
     allow_upload?: boolean | null;
     allow_view_transcriptions?: boolean | null;
@@ -194,6 +203,7 @@ export type DefaultShareOptionsTypeSchema = {
     can_change_allow_custom_actions?: boolean | null;
     can_change_allow_download?: boolean | null;
     can_change_allow_download_proxy?: boolean | null;
+    can_change_allow_extended_attachment_types?: boolean | null;
     can_change_allow_setting_approve_status?: boolean | null;
     can_change_allow_upload?: boolean | null;
     can_change_allow_view_transcriptions?: boolean | null;
@@ -379,6 +389,10 @@ export type MergedSettingsSchema = {
     readonly enable_ai?: boolean | null;
     enable_ai_metadata_filling?: boolean | null;
     enable_face_recognition?: boolean | null;
+    /**
+     * Add Iconik Media Understanding to the asset's transcodes. Null means never set, which is off.
+     */
+    enable_media_understanding?: boolean | null;
     enable_nltf?: boolean | null;
     enable_portals?: boolean | null;
     enable_shield?: boolean | null;
@@ -550,6 +564,10 @@ export type SystemSettingPublicSchema = {
     readonly enable_ai?: boolean | null;
     enable_ai_metadata_filling?: boolean | null;
     enable_face_recognition?: boolean | null;
+    /**
+     * Add Iconik Media Understanding to the asset's transcodes. Null means never set, which is off.
+     */
+    enable_media_understanding?: boolean | null;
     enable_nltf?: boolean | null;
     enable_portals?: boolean | null;
     enable_shield?: boolean | null;
@@ -673,6 +691,10 @@ export type SystemSettingSchema = {
     readonly enable_ai?: boolean | null;
     enable_ai_metadata_filling?: boolean | null;
     enable_face_recognition?: boolean | null;
+    /**
+     * Add Iconik Media Understanding to the asset's transcodes. Null means never set, which is off.
+     */
+    enable_media_understanding?: boolean | null;
     enable_nltf?: boolean | null;
     enable_portals?: boolean | null;
     enable_shield?: boolean | null;
@@ -1058,6 +1080,10 @@ export type MergedSettingsSchemaWritable = {
     drm_enforce?: boolean | null;
     enable_ai_metadata_filling?: boolean | null;
     enable_face_recognition?: boolean | null;
+    /**
+     * Add Iconik Media Understanding to the asset's transcodes. Null means never set, which is off.
+     */
+    enable_media_understanding?: boolean | null;
     enable_nltf?: boolean | null;
     enable_portals?: boolean | null;
     enable_shield?: boolean | null;
@@ -1164,6 +1190,10 @@ export type SystemSettingPublicSchemaWritable = {
     drm_enforce?: boolean | null;
     enable_ai_metadata_filling?: boolean | null;
     enable_face_recognition?: boolean | null;
+    /**
+     * Add Iconik Media Understanding to the asset's transcodes. Null means never set, which is off.
+     */
+    enable_media_understanding?: boolean | null;
     enable_nltf?: boolean | null;
     enable_portals?: boolean | null;
     enable_shield?: boolean | null;
@@ -1267,6 +1297,10 @@ export type SystemSettingSchemaWritable = {
     drm_enforce?: boolean | null;
     enable_ai_metadata_filling?: boolean | null;
     enable_face_recognition?: boolean | null;
+    /**
+     * Add Iconik Media Understanding to the asset's transcodes. Null means never set, which is off.
+     */
+    enable_media_understanding?: boolean | null;
     enable_nltf?: boolean | null;
     enable_portals?: boolean | null;
     enable_shield?: boolean | null;
@@ -1648,7 +1682,7 @@ export type GetCorsHostsError = GetCorsHostsErrors[keyof GetCorsHostsErrors];
 
 export type GetCorsHostsResponses = {
     /**
-     * Returns a system settings
+     * Returns a list of CORS hosts
      */
     200: CorsHostsSchema;
 };
@@ -1711,6 +1745,10 @@ export type DeleteCorsHostsByCorsHostIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * CORS host does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1790,6 +1828,14 @@ export type DeleteGroupByGroupIdErrors = {
      */
     401: unknown;
     /**
+     * Restricted access
+     */
+    403: unknown;
+    /**
+     * Group settings do not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1827,7 +1873,11 @@ export type GetGroupByGroupIdErrors = {
      */
     401: unknown;
     /**
-     * Realm does not exist
+     * Restricted access
+     */
+    403: unknown;
+    /**
+     * Group settings do not exist
      */
     404: unknown;
     /**
@@ -2197,7 +2247,7 @@ export type GetSystemCurrentErrors = {
      */
     401: unknown;
     /**
-     * Realm does not exist
+     * System settings do not exist
      */
     404: unknown;
     /**
@@ -2239,6 +2289,10 @@ export type PatchSystemCurrentErrors = {
      */
     401: unknown;
     /**
+     * Restricted access, or the setting is not available for the system domain
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2276,6 +2330,10 @@ export type PutSystemCurrentErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Restricted access, or the setting is not available for the system domain
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -2316,7 +2374,11 @@ export type GetSystemBySystemDomainIdErrors = {
      */
     401: unknown;
     /**
-     * Realm does not exist
+     * Restricted access
+     */
+    403: unknown;
+    /**
+     * System settings do not exist
      */
     404: unknown;
     /**
@@ -2360,6 +2422,10 @@ export type PatchSystemBySystemDomainIdErrors = {
      */
     401: unknown;
     /**
+     * Restricted access, or the setting is not available for the system domain
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2400,6 +2466,10 @@ export type PutSystemBySystemDomainIdErrors = {
      */
     401: unknown;
     /**
+     * Restricted access, or the setting is not available for the system domain
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2436,6 +2506,14 @@ export type DeleteTeamByTeamIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Restricted access
+     */
+    403: unknown;
+    /**
+     * Team settings do not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -2474,7 +2552,11 @@ export type GetTeamByTeamIdErrors = {
      */
     401: unknown;
     /**
-     * Realm does not exist
+     * Restricted access
+     */
+    403: unknown;
+    /**
+     * Team settings do not exist
      */
     404: unknown;
     /**
@@ -2846,6 +2928,14 @@ export type DeleteUserByUserIdErrors = {
      */
     401: unknown;
     /**
+     * Restricted access
+     */
+    403: unknown;
+    /**
+     * User settings do not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2883,7 +2973,11 @@ export type GetUserByUserIdErrors = {
      */
     401: unknown;
     /**
-     * Realm does not exist
+     * Restricted access
+     */
+    403: unknown;
+    /**
+     * User settings do not exist
      */
     404: unknown;
     /**

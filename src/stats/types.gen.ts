@@ -76,6 +76,13 @@ export type BillingCreditsVerifySchema = {
     readonly system_domain_id?: string | null;
 };
 
+export type BillingCustomerCardResponseSchema = {
+    readonly card_id?: string | null;
+    readonly intent_client_secret?: string | null;
+    readonly stripe_customer_id?: string | null;
+    readonly system_domain_id?: string | null;
+};
+
 export type BillingCustomerCardSchema = {
     source: string;
 };
@@ -242,6 +249,10 @@ export type DateFilterSchema = {
     to_date?: string | null;
 };
 
+export type HttpValidationError = {
+    detail?: Array<ValidationError> | null;
+};
+
 export type ListObjectsSchema = {
     readonly first_url?: string | null;
     readonly last_url?: string | null;
@@ -293,6 +304,12 @@ export type PaygoCostsSchema = {
     } | null;
 };
 
+export type PingResponse = {
+    service?: string | null;
+    status?: string | null;
+    version?: string | null;
+};
+
 export type PriceSchema = {
     currency: 'EUR' | 'USD';
     name: string;
@@ -303,6 +320,88 @@ export type PriceSchema = {
 
 export type PricesSchema = {
     readonly objects?: Array<PriceSchema> | null;
+};
+
+export type PrometheusFormatQueryResponse = {
+    data: string;
+    infos?: Array<string> | null;
+    status: string;
+    warnings?: Array<string> | null;
+};
+
+export type PrometheusInstantQueryResponse = {
+    data: PrometheusVectorData | PrometheusMatrixData | PrometheusScalarData | PrometheusStringData;
+    infos?: Array<string> | null;
+    status: string;
+    warnings?: Array<string> | null;
+};
+
+export type PrometheusLabelValuesResponse = {
+    data: Array<string>;
+    infos?: Array<string> | null;
+    status: string;
+    warnings?: Array<string> | null;
+};
+
+export type PrometheusLabelsResponse = {
+    data: Array<string>;
+    infos?: Array<string> | null;
+    status: string;
+    warnings?: Array<string> | null;
+};
+
+export type PrometheusMatrixData = {
+    result: Array<PrometheusMatrixSeries>;
+    resultType: string;
+};
+
+export type PrometheusMatrixSeries = {
+    metric: {
+        [key: string]: string;
+    };
+    values: Array<[
+    ]>;
+};
+
+export type PrometheusQueryRangeResponse = {
+    data: PrometheusMatrixData;
+    infos?: Array<string> | null;
+    status: string;
+    warnings?: Array<string> | null;
+};
+
+export type PrometheusScalarData = {
+    result: [
+    ];
+    resultType: string;
+};
+
+export type PrometheusSeriesResponse = {
+    data: Array<{
+        [key: string]: string;
+    }>;
+    infos?: Array<string> | null;
+    status: string;
+    warnings?: Array<string> | null;
+};
+
+export type PrometheusStringData = {
+    result: [
+    ];
+    resultType: string;
+};
+
+export type PrometheusVectorData = {
+    result: Array<PrometheusVectorSample>;
+    resultType: string;
+};
+
+export type PrometheusVectorSample = {
+    metric: {
+        [key: string]: string;
+    };
+    value: [
+    ];
 };
 
 export type StorageAccessElasticSchema = {
@@ -502,6 +601,12 @@ export type UserUsagesSchema = {
     readonly per_page?: number | null;
     readonly prev_url?: string | null;
     readonly total?: number | null;
+};
+
+export type ValidationError = {
+    loc: Array<string | number>;
+    msg: string;
+    type: string;
 };
 
 export type AssetUsageSchemaWritable = {
@@ -800,6 +905,10 @@ export type GetAssetsByByPeriodData = {
          * Filter by to_date
          */
         to_date?: string;
+        /**
+         * Filter by system_domain_id (Only for super admins)
+         */
+        system_domain_id?: string;
     };
     url: '/v1/assets/by/{period}/';
 };
@@ -893,7 +1002,7 @@ export type GetBillingData = {
          */
         from_date?: string;
         /**
-         * Filter by from_date
+         * Filter by to_date
          */
         to_date?: string;
         /**
@@ -901,9 +1010,13 @@ export type GetBillingData = {
          */
         per_page?: number;
         /**
-         * ID of a last file on previous page
+         * ID of the last billing record on the previous page
          */
         last_id?: string;
+        /**
+         * Filter by system_domain_id (Only for super admins)
+         */
+        system_domain_id?: string;
     };
     url: '/v1/billing/';
 };
@@ -960,6 +1073,10 @@ export type PostBillingErrors = {
      */
     401: unknown;
     /**
+     * Access denied, Super Admin required
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -975,7 +1092,7 @@ export type PostBillingError = PostBillingErrors[keyof PostBillingErrors];
 
 export type PostBillingResponses = {
     /**
-     * Usage entered
+     * Billing record created
      */
     201: BillingSchema;
 };
@@ -1000,6 +1117,10 @@ export type GetBillingChargesByChargeIdReceiptUrlErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Request to Stripe timed out
+     */
+    408: unknown;
     /**
      * Error response
      */
@@ -1043,6 +1164,10 @@ export type PostBillingCreditsErrors = {
      */
     404: unknown;
     /**
+     * Request to the billing system timed out
+     */
+    408: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1056,7 +1181,7 @@ export type PostBillingCreditsResponses = {
     /**
      * Credits entered
      */
-    201: BillingCreditsSchema;
+    200: BillingCreditsSchema;
 };
 
 export type PostBillingCreditsResponse = PostBillingCreditsResponses[keyof PostBillingCreditsResponses];
@@ -1095,7 +1220,7 @@ export type GetBillingCreditsPriceError = GetBillingCreditsPriceErrors[keyof Get
 
 export type GetBillingCreditsPriceResponses = {
     /**
-     * Credits entered
+     * Returns the credits price
      */
     200: CreditsSchema;
 };
@@ -1126,6 +1251,10 @@ export type PostBillingCreditsVerifyErrors = {
      */
     404: unknown;
     /**
+     * Request to the billing system timed out
+     */
+    408: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1139,7 +1268,7 @@ export type PostBillingCreditsVerifyResponses = {
     /**
      * Credits entered
      */
-    201: BillingCreditsVerifySchema;
+    200: BillingCreditsVerifySchema;
 };
 
 export type PostBillingCreditsVerifyResponse = PostBillingCreditsVerifyResponses[keyof PostBillingCreditsVerifyResponses];
@@ -1176,12 +1305,10 @@ export type GetBillingCustomerError = GetBillingCustomerErrors[keyof GetBillingC
 
 export type GetBillingCustomerResponses = {
     /**
-     * Usage entered
+     * Returns billing customer
      */
-    200: BillingSchema;
+    200: unknown;
 };
-
-export type GetBillingCustomerResponse = GetBillingCustomerResponses[keyof GetBillingCustomerResponses];
 
 export type PostBillingCustomerData = {
     /**
@@ -1207,6 +1334,10 @@ export type PostBillingCustomerErrors = {
      */
     404: unknown;
     /**
+     * Request to the billing system timed out
+     */
+    408: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1218,9 +1349,9 @@ export type PostBillingCustomerError = PostBillingCustomerErrors[keyof PostBilli
 
 export type PostBillingCustomerResponses = {
     /**
-     * Usage entered
+     * Returns updated billing customer
      */
-    201: BillingCustomerSchema;
+    200: BillingCustomerSchema;
 };
 
 export type PostBillingCustomerResponse = PostBillingCustomerResponses[keyof PostBillingCustomerResponses];
@@ -1303,9 +1434,9 @@ export type PostBillingCustomerCardError = PostBillingCustomerCardErrors[keyof P
 
 export type PostBillingCustomerCardResponses = {
     /**
-     * Usage entered
+     * Customer card updated
      */
-    201: BillingCustomerCardSchema;
+    200: BillingCustomerCardResponseSchema;
 };
 
 export type PostBillingCustomerCardResponse = PostBillingCustomerCardResponses[keyof PostBillingCustomerCardResponses];
@@ -1329,6 +1460,10 @@ export type GetBillingInvoicesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Request to Stripe timed out
+     */
+    408: unknown;
     /**
      * Error response
      */
@@ -1362,6 +1497,10 @@ export type GetBillingPriceListsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied, Super Admin required
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -1405,6 +1544,10 @@ export type PutBillingPriceListsErrors = {
      */
     401: unknown;
     /**
+     * Access denied, Super Admin required
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -1447,6 +1590,10 @@ export type DeleteBillingPriceListsByNameByCurrencyErrors = {
      */
     401: unknown;
     /**
+     * Access denied, Super Admin required
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -1488,6 +1635,10 @@ export type GetBillingPriceListsByNameByCurrencyErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied, Super Admin required
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -1587,7 +1738,7 @@ export type PutBillingRecipientsResponses = {
     /**
      * Email recipients
      */
-    201: BillingRecipientsSchema;
+    200: BillingRecipientsSchema;
 };
 
 export type PutBillingRecipientsResponse = PutBillingRecipientsResponses[keyof PutBillingRecipientsResponses];
@@ -1624,7 +1775,7 @@ export type GetBillingSettingsError = GetBillingSettingsErrors[keyof GetBillingS
 
 export type GetBillingSettingsResponses = {
     /**
-     * Email recipients
+     * Billing settings
      */
     200: BillingSettingsSchema;
 };
@@ -1666,9 +1817,9 @@ export type PutBillingSettingsError = PutBillingSettingsErrors[keyof PutBillingS
 
 export type PutBillingSettingsResponses = {
     /**
-     * Email recipients
+     * Billing settings
      */
-    201: BillingSettingsSchema;
+    200: BillingSettingsSchema;
 };
 
 export type PutBillingSettingsResponse = PutBillingSettingsResponses[keyof PutBillingSettingsResponses];
@@ -1728,7 +1879,11 @@ export type DeleteBillingBySystemDomainIdByBillingIdErrors = {
      */
     401: unknown;
     /**
-     * Requested page does not exist
+     * Access denied, Super Admin required
+     */
+    403: unknown;
+    /**
+     * Billing record does not exist
      */
     404: unknown;
     /**
@@ -1743,7 +1898,7 @@ export type DeleteBillingBySystemDomainIdByBillingIdError = DeleteBillingBySyste
 
 export type DeleteBillingBySystemDomainIdByBillingIdResponses = {
     /**
-     * Usage deleted
+     * Billing record deleted
      */
     204: void;
 };
@@ -1758,6 +1913,10 @@ export type GetBillingExpirationData = {
          * The number of items for each page
          */
         per_page?: number;
+        /**
+         * Filter by system_domain_id (Only for super admins)
+         */
+        system_domain_id?: string;
     };
     url: '/v1/billing_expiration/';
 };
@@ -1814,6 +1973,10 @@ export type DeleteBillingExpirationBySystemDomainIdByBillingIdErrors = {
      */
     401: unknown;
     /**
+     * Access denied, Super Admin required
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -1859,6 +2022,10 @@ export type PutBillingExpirationBySystemDomainIdByBillingIdErrors = {
      */
     401: unknown;
     /**
+     * Access denied, Super Admin required
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -1876,7 +2043,7 @@ export type PutBillingExpirationBySystemDomainIdByBillingIdResponses = {
     /**
      * Billing expiration updated
      */
-    200: BillingSchema;
+    201: BillingSchema;
 };
 
 export type PutBillingExpirationBySystemDomainIdByBillingIdResponse = PutBillingExpirationBySystemDomainIdByBillingIdResponses[keyof PutBillingExpirationBySystemDomainIdByBillingIdResponses];
@@ -2000,6 +2167,10 @@ export type GetIdByObjectIdInfoErrors = {
      */
     401: unknown;
     /**
+     * Internal use only, Super Admin or Super Admin Light required
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -2015,7 +2186,7 @@ export type GetIdByObjectIdInfoError = GetIdByObjectIdInfoErrors[keyof GetIdByOb
 
 export type GetIdByObjectIdInfoResponses = {
     /**
-     * Returns asset usage
+     * Returns documents matching the object ID
      */
     200: unknown;
 };
@@ -2029,7 +2200,7 @@ export type GetOrdwayBillingData = {
          */
         from_date?: string;
         /**
-         * Filter by from_date
+         * Filter by to_date
          */
         to_date?: string;
         /**
@@ -2108,12 +2279,10 @@ export type GetOrdwayBillingCustomerError = GetOrdwayBillingCustomerErrors[keyof
 
 export type GetOrdwayBillingCustomerResponses = {
     /**
-     * Usage entered
+     * Returns billing customer
      */
-    200: BillingSchema;
+    200: unknown;
 };
-
-export type GetOrdwayBillingCustomerResponse = GetOrdwayBillingCustomerResponses[keyof GetOrdwayBillingCustomerResponses];
 
 export type GetOrdwayBillingInvoicesData = {
     body?: never;
@@ -2140,6 +2309,14 @@ export type GetOrdwayBillingInvoicesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Requested page does not exist
+     */
+    404: unknown;
+    /**
+     * Request to Ordway failed
+     */
+    408: unknown;
     /**
      * Error response
      */
@@ -2181,7 +2358,7 @@ export type GetPaygoCostsError = GetPaygoCostsErrors[keyof GetPaygoCostsErrors];
 
 export type GetPaygoCostsResponses = {
     /**
-     * Returns billing data
+     * Returns monthly costs
      */
     200: PaygoCostsSchema;
 };
@@ -2234,7 +2411,7 @@ export type GetStorageAccessByByPeriodError = GetStorageAccessByByPeriodErrors[k
 
 export type GetStorageAccessByByPeriodResponses = {
     /**
-     * Returns a object for storage access
+     * Returns storage access objects
      */
     200: StorageAccessesSchema;
 };
@@ -2303,7 +2480,7 @@ export type GetSystemLogsRecipientsData = {
          */
         per_page?: number;
         /**
-         * ID of a last service account set on previous page
+         * ID of the last logs recipient on the previous page
          */
         last_id?: string;
     };
@@ -2311,6 +2488,10 @@ export type GetSystemLogsRecipientsData = {
 };
 
 export type GetSystemLogsRecipientsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -2428,11 +2609,15 @@ export type GetSystemLogsRecipientsByLogsRecipientIdData = {
 
 export type GetSystemLogsRecipientsByLogsRecipientIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
     /**
-     * Logs recipients settings don't exist
+     * Logs recipient doesn't exist
      */
     404: unknown;
     /**
@@ -2447,7 +2632,7 @@ export type GetSystemLogsRecipientsByLogsRecipientIdError = GetSystemLogsRecipie
 
 export type GetSystemLogsRecipientsByLogsRecipientIdResponses = {
     /**
-     * Returns settings for a logs recipients
+     * Returns settings for a logs recipient
      */
     200: LogsRecipientReadSchema;
 };
@@ -2491,7 +2676,7 @@ export type PatchSystemLogsRecipientsByLogsRecipientIdError = PatchSystemLogsRec
 
 export type PatchSystemLogsRecipientsByLogsRecipientIdResponses = {
     /**
-     * Returns changed system settings
+     * Returns changed logs recipient settings
      */
     200: LogsRecipientReadSchema;
 };
@@ -2532,7 +2717,7 @@ export type PostSystemLogsRecipientsByLogsRecipientIdError = PostSystemLogsRecip
 
 export type PostSystemLogsRecipientsByLogsRecipientIdResponses = {
     /**
-     * Returns a document describing storage access
+     * Returns the result of the logs recipient connection test
      */
     200: {
         access_check?: boolean | null;
@@ -2579,7 +2764,7 @@ export type PutSystemLogsRecipientsByLogsRecipientIdError = PutSystemLogsRecipie
 
 export type PutSystemLogsRecipientsByLogsRecipientIdResponses = {
     /**
-     * Returns changed system settings
+     * Returns changed logs recipient settings
      */
     200: LogsRecipientReadSchema;
 };
@@ -2629,7 +2814,7 @@ export type GetTranscoderUsageByByPeriodError = GetTranscoderUsageByByPeriodErro
 
 export type GetTranscoderUsageByByPeriodResponses = {
     /**
-     * Returns a transcoder usage objects
+     * Returns transcoder usage objects
      */
     200: TranscoderUsagesSchema;
 };
@@ -2744,3 +2929,463 @@ export type GetUserLicensedByResponses = {
 };
 
 export type GetUserLicensedByResponse = GetUserLicensedByResponses[keyof GetUserLicensedByResponses];
+
+export type GetPingData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v2/ping/';
+};
+
+export type GetPingResponses = {
+    /**
+     * Successful Response
+     */
+    200: PingResponse;
+};
+
+export type GetPingResponse = GetPingResponses[keyof GetPingResponses];
+
+export type GetPrometheusApiFormatQueryData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * PromQL expression. Must not mention the domain label; the server scopes every selector to the caller's domain.
+         */
+        query: string;
+    };
+    url: '/v2/prometheus/api/v1/format_query';
+};
+
+export type GetPrometheusApiFormatQueryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetPrometheusApiFormatQueryError = GetPrometheusApiFormatQueryErrors[keyof GetPrometheusApiFormatQueryErrors];
+
+export type GetPrometheusApiFormatQueryResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusFormatQueryResponse;
+};
+
+export type GetPrometheusApiFormatQueryResponse = GetPrometheusApiFormatQueryResponses[keyof GetPrometheusApiFormatQueryResponses];
+
+export type PostPrometheusApiFormatQueryData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * PromQL expression. Must not mention the domain label; the server scopes every selector to the caller's domain.
+         */
+        query: string;
+    };
+    url: '/v2/prometheus/api/v1/format_query';
+};
+
+export type PostPrometheusApiFormatQueryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type PostPrometheusApiFormatQueryError = PostPrometheusApiFormatQueryErrors[keyof PostPrometheusApiFormatQueryErrors];
+
+export type PostPrometheusApiFormatQueryResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusFormatQueryResponse;
+};
+
+export type PostPrometheusApiFormatQueryResponse = PostPrometheusApiFormatQueryResponses[keyof PostPrometheusApiFormatQueryResponses];
+
+export type GetPrometheusApiLabelByNameValuesData = {
+    body?: never;
+    path: {
+        name: string;
+    };
+    query?: {
+        /**
+         * Repeated series selector.
+         */
+        'match[]'?: string;
+        /**
+         * Start timestamp (RFC 3339 or unix seconds).
+         */
+        start?: string;
+        /**
+         * End timestamp (RFC 3339 or unix seconds).
+         */
+        end?: string;
+    };
+    url: '/v2/prometheus/api/v1/label/{name}/values';
+};
+
+export type GetPrometheusApiLabelByNameValuesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetPrometheusApiLabelByNameValuesError = GetPrometheusApiLabelByNameValuesErrors[keyof GetPrometheusApiLabelByNameValuesErrors];
+
+export type GetPrometheusApiLabelByNameValuesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusLabelValuesResponse;
+};
+
+export type GetPrometheusApiLabelByNameValuesResponse = GetPrometheusApiLabelByNameValuesResponses[keyof GetPrometheusApiLabelByNameValuesResponses];
+
+export type PostPrometheusApiLabelByNameValuesData = {
+    body?: never;
+    path: {
+        name: string;
+    };
+    query?: {
+        /**
+         * Repeated series selector.
+         */
+        'match[]'?: string;
+        /**
+         * Start timestamp (RFC 3339 or unix seconds).
+         */
+        start?: string;
+        /**
+         * End timestamp (RFC 3339 or unix seconds).
+         */
+        end?: string;
+    };
+    url: '/v2/prometheus/api/v1/label/{name}/values';
+};
+
+export type PostPrometheusApiLabelByNameValuesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type PostPrometheusApiLabelByNameValuesError = PostPrometheusApiLabelByNameValuesErrors[keyof PostPrometheusApiLabelByNameValuesErrors];
+
+export type PostPrometheusApiLabelByNameValuesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusLabelValuesResponse;
+};
+
+export type PostPrometheusApiLabelByNameValuesResponse = PostPrometheusApiLabelByNameValuesResponses[keyof PostPrometheusApiLabelByNameValuesResponses];
+
+export type GetPrometheusApiLabelsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Repeated series selector.
+         */
+        'match[]'?: string;
+        /**
+         * Start timestamp (RFC 3339 or unix seconds).
+         */
+        start?: string;
+        /**
+         * End timestamp (RFC 3339 or unix seconds).
+         */
+        end?: string;
+    };
+    url: '/v2/prometheus/api/v1/labels';
+};
+
+export type GetPrometheusApiLabelsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetPrometheusApiLabelsError = GetPrometheusApiLabelsErrors[keyof GetPrometheusApiLabelsErrors];
+
+export type GetPrometheusApiLabelsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusLabelsResponse;
+};
+
+export type GetPrometheusApiLabelsResponse = GetPrometheusApiLabelsResponses[keyof GetPrometheusApiLabelsResponses];
+
+export type PostPrometheusApiLabelsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Repeated series selector.
+         */
+        'match[]'?: string;
+        /**
+         * Start timestamp (RFC 3339 or unix seconds).
+         */
+        start?: string;
+        /**
+         * End timestamp (RFC 3339 or unix seconds).
+         */
+        end?: string;
+    };
+    url: '/v2/prometheus/api/v1/labels';
+};
+
+export type PostPrometheusApiLabelsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type PostPrometheusApiLabelsError = PostPrometheusApiLabelsErrors[keyof PostPrometheusApiLabelsErrors];
+
+export type PostPrometheusApiLabelsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusLabelsResponse;
+};
+
+export type PostPrometheusApiLabelsResponse = PostPrometheusApiLabelsResponses[keyof PostPrometheusApiLabelsResponses];
+
+export type GetPrometheusApiQueryData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * PromQL expression. Must not mention the domain label; the server scopes every selector to the caller's domain.
+         */
+        query: string;
+        /**
+         * Evaluation timestamp (RFC 3339 or unix seconds). Defaults to now.
+         */
+        time?: string;
+    };
+    url: '/v2/prometheus/api/v1/query';
+};
+
+export type GetPrometheusApiQueryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetPrometheusApiQueryError = GetPrometheusApiQueryErrors[keyof GetPrometheusApiQueryErrors];
+
+export type GetPrometheusApiQueryResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusInstantQueryResponse;
+};
+
+export type GetPrometheusApiQueryResponse = GetPrometheusApiQueryResponses[keyof GetPrometheusApiQueryResponses];
+
+export type PostPrometheusApiQueryData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * PromQL expression. Must not mention the domain label; the server scopes every selector to the caller's domain.
+         */
+        query: string;
+        /**
+         * Evaluation timestamp (RFC 3339 or unix seconds). Defaults to now.
+         */
+        time?: string;
+    };
+    url: '/v2/prometheus/api/v1/query';
+};
+
+export type PostPrometheusApiQueryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type PostPrometheusApiQueryError = PostPrometheusApiQueryErrors[keyof PostPrometheusApiQueryErrors];
+
+export type PostPrometheusApiQueryResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusInstantQueryResponse;
+};
+
+export type PostPrometheusApiQueryResponse = PostPrometheusApiQueryResponses[keyof PostPrometheusApiQueryResponses];
+
+export type GetPrometheusApiQueryRangeData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * PromQL expression. Must not mention the domain label; the server scopes every selector to the caller's domain.
+         */
+        query: string;
+        /**
+         * Start timestamp (RFC 3339 or unix seconds).
+         */
+        start: string;
+        /**
+         * End timestamp (RFC 3339 or unix seconds).
+         */
+        end: string;
+        /**
+         * Query resolution step, e.g. `1h` or seconds.
+         */
+        step: string;
+    };
+    url: '/v2/prometheus/api/v1/query_range';
+};
+
+export type GetPrometheusApiQueryRangeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetPrometheusApiQueryRangeError = GetPrometheusApiQueryRangeErrors[keyof GetPrometheusApiQueryRangeErrors];
+
+export type GetPrometheusApiQueryRangeResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusQueryRangeResponse;
+};
+
+export type GetPrometheusApiQueryRangeResponse = GetPrometheusApiQueryRangeResponses[keyof GetPrometheusApiQueryRangeResponses];
+
+export type PostPrometheusApiQueryRangeData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * PromQL expression. Must not mention the domain label; the server scopes every selector to the caller's domain.
+         */
+        query: string;
+        /**
+         * Start timestamp (RFC 3339 or unix seconds).
+         */
+        start: string;
+        /**
+         * End timestamp (RFC 3339 or unix seconds).
+         */
+        end: string;
+        /**
+         * Query resolution step, e.g. `1h` or seconds.
+         */
+        step: string;
+    };
+    url: '/v2/prometheus/api/v1/query_range';
+};
+
+export type PostPrometheusApiQueryRangeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type PostPrometheusApiQueryRangeError = PostPrometheusApiQueryRangeErrors[keyof PostPrometheusApiQueryRangeErrors];
+
+export type PostPrometheusApiQueryRangeResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusQueryRangeResponse;
+};
+
+export type PostPrometheusApiQueryRangeResponse = PostPrometheusApiQueryRangeResponses[keyof PostPrometheusApiQueryRangeResponses];
+
+export type GetPrometheusApiSeriesData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Repeated series selector.
+         */
+        'match[]': string;
+        /**
+         * Start timestamp (RFC 3339 or unix seconds).
+         */
+        start?: string;
+        /**
+         * End timestamp (RFC 3339 or unix seconds).
+         */
+        end?: string;
+    };
+    url: '/v2/prometheus/api/v1/series';
+};
+
+export type GetPrometheusApiSeriesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetPrometheusApiSeriesError = GetPrometheusApiSeriesErrors[keyof GetPrometheusApiSeriesErrors];
+
+export type GetPrometheusApiSeriesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusSeriesResponse;
+};
+
+export type GetPrometheusApiSeriesResponse = GetPrometheusApiSeriesResponses[keyof GetPrometheusApiSeriesResponses];
+
+export type PostPrometheusApiSeriesData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Repeated series selector.
+         */
+        'match[]': string;
+        /**
+         * Start timestamp (RFC 3339 or unix seconds).
+         */
+        start?: string;
+        /**
+         * End timestamp (RFC 3339 or unix seconds).
+         */
+        end?: string;
+    };
+    url: '/v2/prometheus/api/v1/series';
+};
+
+export type PostPrometheusApiSeriesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type PostPrometheusApiSeriesError = PostPrometheusApiSeriesErrors[keyof PostPrometheusApiSeriesErrors];
+
+export type PostPrometheusApiSeriesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PrometheusSeriesResponse;
+};
+
+export type PostPrometheusApiSeriesResponse = PostPrometheusApiSeriesResponses[keyof PostPrometheusApiSeriesResponses];
