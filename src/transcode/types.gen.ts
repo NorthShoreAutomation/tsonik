@@ -40,15 +40,6 @@ export type BulkAnalyzeSchema = {
 
 export type BulkAnalyzeSchemaForceType = 'APPEND' | 'OVERWRITE';
 
-export type BulkMetadataFillingSchema = {
-    auto_accept?: boolean | null;
-    field_names?: Array<string> | null;
-    object_ids: Array<string>;
-    object_type: 'assets' | 'collections' | 'saved_searches';
-    overwrite?: boolean | null;
-    view_id: string;
-};
-
 export type BulkTranscribeSchema = {
     engine?: string | null;
     force?: boolean | null;
@@ -130,6 +121,48 @@ export type EdgeTranscodeWorkersSchema = {
     objects?: Array<EdgeTranscodeWorkerSchema> | null;
 };
 
+export type EditProxyOutput = {
+    delivery_format?: EditProxyOutputDeliveryFormat | null;
+    directory_path?: string | null;
+    format_name?: string | null;
+    id?: string | null;
+    storage_id?: string | null;
+    suffix?: string | null;
+    type?: EditProxyOutputType | null;
+};
+
+export type EditProxyOutputDeliveryFormat = 'm3u8' | 'mp4';
+
+export type EditProxyOutputType = 'edit_proxy';
+
+export type EditProxyProfile = {
+    outputs: [
+        EditProxyOutput
+    ];
+    settings?: EditProxySettings | null;
+    type: 'edit_proxy';
+};
+
+export type EditProxySettings = {
+    audio_bitrate?: number | null;
+    audio_codec?: string | null;
+    bitrate?: number | null;
+    encode?: EditProxySettingsEncode | null;
+    merge_tracks?: boolean | null;
+    multichannel?: boolean | null;
+    multichannel_allowed?: boolean | null;
+    resolution?: unknown;
+    scaling_method?: string | null;
+    stereo_mapping?: EditProxySettingsStereoMapping | null;
+    type?: EditProxySettingsType | null;
+};
+
+export type EditProxySettingsEncode = 'default' | 'v1_default';
+
+export type EditProxySettingsStereoMapping = 'downmix' | 'first_two';
+
+export type EditProxySettingsType = 'edit_proxy';
+
 export type EndpointSchema = {
     data?: {
         [key: string]: unknown;
@@ -154,11 +187,83 @@ export type FacetSchema = {
     sum_other_doc_count?: number | null;
 };
 
+export type FileInput = {
+    asset_id: string;
+    file_id: string;
+    file_set_id: string;
+    format_id: string;
+    source_asset_id?: string | null;
+    subclip?: Subclip | null;
+    type: 'file';
+    version_id: string;
+};
+
+export type FileOutput = {
+    format_name?: string | null;
+    id?: string | null;
+    storage_id?: string | null;
+    type?: FileOutputType | null;
+};
+
+export type FileOutputType = 'file';
+
+export type FileReceivingOutput = {
+    format_name?: string | null;
+    id?: string | null;
+    storage_id?: string | null;
+    type: string;
+};
+
+export type FileSetInput = {
+    asset_id: string;
+    file_set_id: string;
+    format_id: string;
+    source_asset_id?: string | null;
+    subclip?: Subclip | null;
+    type: 'file_set';
+    version_id: string;
+};
+
 export type GenerateCollectionKeyframeSchema = {
     deleted_asset_id?: string | null;
     force?: boolean | null;
     specified_asset_ids?: Array<string> | null;
     specified_keyframes?: Array<SpecifiedKeyframes> | null;
+};
+
+export type ImageOutput = {
+    delivery_format?: ImageOutputDeliveryFormat | null;
+    format_name?: string | null;
+    id?: string | null;
+    storage_id?: string | null;
+    type: 'image';
+};
+
+export type ImageOutputDeliveryFormat = 'jpeg' | 'jpg' | 'png';
+
+export type InlineSettings = {
+    audio_bitrate?: number | null;
+    bitrate?: number | null;
+    enable_multi_channel_audio?: boolean | null;
+    hdr_brightness?: number | null;
+    hdr_contrast?: number | null;
+    hdr_gamma?: number | null;
+    hdr_saturation?: number | null;
+    hdr_tonemap_desat?: number | null;
+    hdr_tonemap_peak?: number | null;
+    merge_multichannel_audio_tracks?: boolean | null;
+    scaling_method?: string | null;
+    type: 'inline';
+    width?: number | null;
+    wm_video_variants?: string | null;
+};
+
+export type Input = {
+    asset_id: string;
+    source_asset_id?: string | null;
+    subclip?: Subclip | null;
+    type: string;
+    version_id: string;
 };
 
 export type InputSchema = {
@@ -247,41 +352,47 @@ export type JobsStateSchema = {
     job_ids: Array<string>;
 };
 
-export type LlmMetadataJobSchema = {
-    amazon_rekognition?: boolean | null;
-    analysis_data?: {
-        [key: string]: unknown;
-    } | null;
-    analysis_query_default_service_account?: boolean | null;
-    analyzed_before?: boolean | null;
-    asset_id?: string | null;
-    asset_link?: string | null;
-    auto_accept?: boolean | null;
-    automation_id?: string | null;
-    collection_id?: string | null;
-    create_transcription?: boolean | null;
-    delete_old_transcriptions?: boolean | null;
-    field_names: Array<string>;
-    force_transcoder?: string | null;
-    google_cloud_video_intelligence?: boolean | null;
-    group_ids?: Array<string> | null;
-    input?: InputSchema | null;
-    is_admin?: boolean | null;
-    job_id?: string | null;
-    job_steps?: Array<JobStepSchema> | null;
-    language?: string | null;
-    media_info?: string | null;
-    overwrite?: boolean | null;
-    parent_job_id?: string | null;
-    priority?: number | null;
-    requested_at?: number | null;
-    speakers?: number | null;
-    thumbnail?: Array<ThumbnailJob> | null;
-    transcode?: Array<TranscodeJob> | null;
-    valid_transcoders?: Array<Transcoders> | null;
-    version_id?: string | null;
-    view_id: string;
+export type KeyframeImageOutput = {
+    delivery_format?: KeyframeImageOutputDeliveryFormat | null;
+    format_name?: string | null;
+    id?: string | null;
+    record_id?: string | null;
+    settings?: KeyframeImageSettings | null;
+    storage_id?: string | null;
+    type: 'keyframe_image';
 };
+
+export type KeyframeImageOutputDeliveryFormat = 'jpeg' | 'jpg' | 'png';
+
+export type KeyframeImageSettings = {
+    name_suffix?: string | null;
+    set_as_custom_keyframe?: boolean | null;
+    type?: KeyframeImageSettingsType | null;
+};
+
+export type KeyframeImageSettingsType = 'KEYFRAME' | 'KEYFRAME_MAP' | 'POSTER';
+
+export type KeyframeProfile = {
+    outputs: Array<KeyframeProfileOutputs>;
+    settings?: KeyframeSettings | null;
+    type: 'keyframe';
+};
+
+export type KeyframeProfileOutputs = ({
+    type: 'image';
+} & ImageOutput) | ({
+    type: 'keyframe_image';
+} & KeyframeImageOutput);
+
+export type KeyframeSettings = {
+    min_interval_ms?: number | null;
+    num_keyframes?: number | null;
+    resolution?: unknown;
+    timestamp_ms?: number | null;
+    type?: KeyframeSettingsType | null;
+};
+
+export type KeyframeSettingsType = 'keyframe';
 
 export type ListObjectsSchema = {
     readonly first_url?: string | null;
@@ -375,45 +486,80 @@ export type LocalTranscodeJobSchema = {
     version_id?: string | null;
 };
 
-export type MetadataFillingProposalByAssetQueryParamsSchema = {
-    version_id?: string | null;
+export type MediaInfoProfile = {
+    outputs: [
+        SourceFormatOutput
+    ];
+    type: 'media_info';
 };
 
-export type MetadataFillingProposalSchema = {
-    asset_id?: string | null;
-    readonly bulk_review_in_progress?: boolean | null;
-    date_created?: string | null;
-    errors?: Array<string> | null;
-    field_names?: Array<string> | null;
-    field_values?: unknown;
-    job_id?: string | null;
-    parent_job_id?: string | null;
-    review_status?: MetadataFillingProposalSchemaReviewStatus | null;
-    user_id?: string | null;
-    version_id?: string | null;
-    view_id?: string | null;
-    warnings?: Array<string> | null;
+export type MediaOutput = {
+    delivery_format: 'm3u8' | 'mp4';
+    format_name?: string | null;
+    id?: string | null;
+    storage_id?: string | null;
+    type: 'media';
 };
 
-export type MetadataFillingProposalSchemaReviewStatus = 'ACCEPTED' | 'PENDING_USER' | 'REJECTED';
-
-export type MetadataFillingResponseSchema = {
-    errors?: Array<string> | null;
-    /**
-     * Map of field names to generated values. Values can be a string, a list of strings, or an object with 'value' and optional 'label' keys.
-     */
-    metadata_values?: {
-        [key: string]: unknown;
-    } | null;
-    warnings?: Array<string> | null;
+export type MediaProfile = {
+    outputs: Array<MediaProfileOutputs>;
+    settings?: MediaSettings | null;
+    type: 'media';
 };
 
-export type MetadataFillingSchema = {
-    auto_accept?: boolean | null;
-    field_names: Array<string>;
-    overwrite?: boolean | null;
-    view_id: string;
+export type MediaProfileOutputs = ({
+    type: 'media';
+} & MediaOutput) | ({
+    type: 'proxy';
+} & ProxyOutput) | ({
+    type: 'timeline';
+} & TimelineOutput);
+
+export type MediaSettings = {
+    audio_bitrate?: number | null;
+    bitrate?: number | null;
+    encode?: MediaSettingsEncode | null;
+    merge_tracks?: boolean | null;
+    multichannel?: boolean | null;
+    multichannel_allowed?: boolean | null;
+    resolution?: unknown;
+    scaling_method?: string | null;
+    stereo_mapping?: MediaSettingsStereoMapping | null;
+    type?: MediaSettingsType | null;
 };
+
+export type MediaSettingsEncode = 'default' | 'v1_default';
+
+export type MediaSettingsStereoMapping = 'downmix' | 'first_two';
+
+export type MediaSettingsType = 'video';
+
+export type MediaUnderstandingProfile = {
+    analyses?: Array<'entities' | 'focus' | 'sentiment' | 'shots' | 'visual' | 'waveform'> | null;
+    outputs: Array<MediaUnderstandingProfileOutputs>;
+    type: 'media_understanding';
+};
+
+export type MediaUnderstandingProfileOutputs = ({
+    type: 'segments';
+} & SegmentsOutput) | ({
+    type: 'timeline';
+} & TimelineOutput);
+
+export type Output = {
+    id?: string | null;
+    type: string;
+};
+
+export type OutputArtifact = {
+    directory?: string | null;
+    output: Output;
+    path?: string | null;
+    resolution?: unknown;
+    type?: OutputArtifactType | null;
+};
+
+export type OutputArtifactType = 'output_artifact';
 
 export type OutputEndpoint = {
     headers?: {
@@ -429,9 +575,96 @@ export type OutputEndpointSchema = {
     key: string;
 };
 
+export type Profile = {
+    type: string;
+};
+
+export type ProfileAttachment = {
+    artifacts?: Array<OutputArtifact> | null;
+    exit_nodes: Array<string>;
+    type?: ProfileAttachmentType | null;
+};
+
+export type ProfileAttachmentType = 'profile_attachment';
+
+export type ProfileGroup = {
+    input_from?: string | null;
+    profiles: Array<number>;
+    title: string;
+};
+
+export type ProxyInput = {
+    asset_id: string;
+    proxy_id: string;
+    source_asset_id?: string | null;
+    subclip?: Subclip | null;
+    type: 'proxy';
+    version_id: string;
+};
+
+export type ProxyOutput = {
+    delivery_format: 'm3u8' | 'mp4';
+    format_name?: string | null;
+    id?: string | null;
+    record_id?: string | null;
+    storage_id?: string | null;
+    type: 'proxy';
+};
+
+export type ReadFromTranscoder = {
+    transcoder_id: string;
+    type: 'read_from_transcoder';
+};
+
 export type ReindexQueueRecordSchema = {
     sync_to_another_dc?: boolean | null;
 };
+
+export type SearchBulkAnalyzeSchema = {
+    force?: boolean | null;
+    force_type?: SearchBulkAnalyzeSchemaForceType | null;
+    profile_id?: string | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchBulkAnalyzeSchemaForceType = 'APPEND' | 'OVERWRITE';
+
+export type SearchBulkTranscribeSchema = {
+    engine?: string | null;
+    force?: boolean | null;
+    language?: string | null;
+    profile_id?: string | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+    speakers?: number | null;
+    summary?: boolean | null;
+    topics_extraction?: boolean | null;
+    translate_languages?: Array<string> | null;
+};
+
+export type SegmentReceivingOutput = {
+    id?: string | null;
+    type: string;
+};
+
+export type SegmentsOutput = {
+    id?: string | null;
+    type: 'segments';
+};
+
+export type SettingsSource = {
+    type: string;
+};
+
+export type SourceFormatOutput = {
+    id?: string | null;
+    type?: SourceFormatOutputType | null;
+};
+
+export type SourceFormatOutputType = 'source_format';
 
 export type SpecifiedKeyframes = {
     url: string;
@@ -439,6 +672,16 @@ export type SpecifiedKeyframes = {
 
 export type SpecifiedKeyframesSchema = {
     url: string;
+};
+
+export type StoredFileReceivingOutput = {
+    id?: string | null;
+    type: string;
+};
+
+export type Subclip = {
+    time_end_milliseconds: number;
+    time_start_milliseconds: number;
 };
 
 export type ThumbnailJob = {
@@ -465,6 +708,20 @@ export type ThumbnailJobSchema = {
     time_start_milliseconds?: number | null;
     timestamp?: number | null;
     width?: number | null;
+};
+
+export type TimelineDestination = {
+    editing_ui_host?: string | null;
+    expositions?: Array<'wildmoka'> | null;
+    on_existing?: TimelineDestinationOnExisting | null;
+    storage_id?: string | null;
+};
+
+export type TimelineDestinationOnExisting = 'replace';
+
+export type TimelineOutput = {
+    id?: string | null;
+    type: 'timeline';
 };
 
 export type TranscodeEsQueueRecordsSchema = {
@@ -578,6 +835,46 @@ export type TranscodeQueueSchema = {
     readonly total?: number | null;
 };
 
+export type TranscodeRequest = {
+    groups?: Array<ProfileGroup> | null;
+    input: TranscodeRequestInput;
+    job_id?: string | null;
+    profiles: Array<TranscodeRequestProfiles>;
+    settings: TranscodeRequestSettings;
+    timeline?: TimelineDestination | null;
+    type?: TranscodeRequestType | null;
+};
+
+export type TranscodeRequestInput = ({
+    type: 'file_set';
+} & FileSetInput) | ({
+    type: 'file';
+} & FileInput) | ({
+    type: 'proxy';
+} & ProxyInput);
+
+export type TranscodeRequestProfiles = ({
+    type: 'media';
+} & MediaProfile) | ({
+    type: 'edit_proxy';
+} & EditProxyProfile) | ({
+    type: 'keyframe';
+} & KeyframeProfile) | ({
+    type: 'transcription';
+} & TranscriptionProfile) | ({
+    type: 'media_understanding';
+} & MediaUnderstandingProfile) | ({
+    type: 'media_info';
+} & MediaInfoProfile);
+
+export type TranscodeRequestSettings = ({
+    type: 'read_from_transcoder';
+} & ReadFromTranscoder) | ({
+    type: 'inline';
+} & InlineSettings);
+
+export type TranscodeRequestType = 'transcode_request';
+
 export type TranscodeValidateMediaInfoSchema = {
     filename?: string | null;
     media_info: string;
@@ -612,6 +909,97 @@ export type TranscribeSchema = {
     translate_languages?: Array<string> | null;
 };
 
+export type TranscriptionProfile = {
+    diarization?: boolean | null;
+    engine?: string | null;
+    language?: string | null;
+    outputs: Array<TranscriptionProfileOutputs>;
+    translate_to?: Array<string> | null;
+    type: 'transcription';
+};
+
+export type TranscriptionProfileOutputs = ({
+    type: 'segments';
+} & SegmentsOutput) | ({
+    type: 'timeline';
+} & TimelineOutput);
+
+export type V1JobInputSchema = {
+    asset_id?: string | null;
+    closed_captions?: boolean | null;
+    collection_id?: string | null;
+    directory_path?: string | null;
+    endpoint: EndpointSchema;
+    engine?: string | null;
+    file_id?: string | null;
+    file_set_id?: string | null;
+    format_component_types?: Array<string> | null;
+    format_id?: string | null;
+    language?: string | null;
+    original_asset_id?: string | null;
+    original_name?: string | null;
+    proxy_id?: string | null;
+    storage_id?: string | null;
+    update_proxy_mediainfo?: boolean | null;
+    version_id?: string | null;
+};
+
+export type V1JobSchema = {
+    amazon_rekognition?: boolean | null;
+    analysis_data?: {
+        [key: string]: unknown;
+    } | null;
+    analysis_query_default_service_account?: boolean | null;
+    analyzed_before?: boolean | null;
+    asset_id?: string | null;
+    asset_link?: string | null;
+    collection_id?: string | null;
+    create_transcription?: boolean | null;
+    delete_old_transcriptions?: boolean | null;
+    force_transcoder?: string | null;
+    google_cloud_video_intelligence?: boolean | null;
+    input?: V1JobInputSchema | null;
+    job_id?: string | null;
+    job_steps?: Array<JobStepSchema> | null;
+    language?: string | null;
+    media_info?: string | null;
+    overwrite?: boolean | null;
+    priority?: number | null;
+    speakers?: number | null;
+    thumbnail?: Array<V1JobThumbnail> | null;
+    transcode?: Array<TranscodeJobSchema> | null;
+    valid_transcoders?: Array<TranscodersSchema> | null;
+    version_id?: string | null;
+};
+
+export type V1JobThumbnail = {
+    height?: number | null;
+    id?: string | null;
+    max_number?: number | null;
+    min_interval?: number | null;
+    output_endpoint: OutputEndpointSchema;
+    set_as_custom_keyframe?: boolean | null;
+    time_end_milliseconds?: number | null;
+    time_start_milliseconds?: number | null;
+    timestamp?: number | null;
+    type: string;
+    width?: number | null;
+};
+
+export type V1JobThumbnailSchema = {
+    height?: number | null;
+    id?: string | null;
+    max_number?: number | null;
+    min_interval?: number | null;
+    output_endpoint: OutputEndpointSchema;
+    set_as_custom_keyframe?: boolean | null;
+    time_end_milliseconds?: number | null;
+    time_start_milliseconds?: number | null;
+    timestamp?: number | null;
+    type: string;
+    width?: number | null;
+};
+
 export type WildmokaPipelineTranscode = {
     graph: {
         [key: string]: unknown;
@@ -634,6 +1022,7 @@ export type WildmokaProtectTranscode = {
     create_file_callback_url: string;
     drm: string;
     drm_asset_id: string;
+    duration_seconds?: number | null;
     frame_count: number;
     frame_rate: number;
     has_audio: boolean;
@@ -668,21 +1057,6 @@ export type LocalStorageFileTranscodeJobsSchemaWritable = {
     [key: string]: unknown;
 };
 
-export type MetadataFillingProposalSchemaWritable = {
-    asset_id?: string | null;
-    date_created?: string | null;
-    errors?: Array<string> | null;
-    field_names?: Array<string> | null;
-    field_values?: unknown;
-    job_id?: string | null;
-    parent_job_id?: string | null;
-    review_status?: MetadataFillingProposalSchemaReviewStatus | null;
-    user_id?: string | null;
-    version_id?: string | null;
-    view_id?: string | null;
-    warnings?: Array<string> | null;
-};
-
 export type TranscodeQueueSchemaWritable = {
     facets?: {
         [key: string]: FacetSchema;
@@ -711,6 +1085,10 @@ export type PostAnalyzeAssetsByAssetIdErrors = {
      */
     401: unknown;
     /**
+     * System analysis service account doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -724,7 +1102,7 @@ export type PostAnalyzeAssetsByAssetIdResponses = {
     /**
      * Returns a definition of the started job
      */
-    201: unknown;
+    200: unknown;
 };
 
 export type PostAnalyzeAssetsByAssetIdProfilesDefaultData = {
@@ -788,6 +1166,10 @@ export type PostAnalyzeAssetsByAssetIdProfilesDefaultByMediaTypeErrors = {
      */
     401: unknown;
     /**
+     * Analysis account/profile was not found
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -826,6 +1208,10 @@ export type PostAnalyzeAssetsByAssetIdProfilesByProfileIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Analysis account/profile was not found
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -925,7 +1311,16 @@ export type PostEdgeTranscodeJobsByJobIdAcknowledgeResponses = {
 export type GetEdgeTranscodeWorkersData = {
     body?: never;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * The number of items for each page (max 100)
+         */
+        per_page?: number;
+        /**
+         * ID of a last edge transcode worker on previous page
+         */
+        last_id?: string;
+    };
     url: '/v1/edge_transcode/workers/';
 };
 
@@ -990,7 +1385,7 @@ export type PostEdgeTranscodeWorkersResponses = {
     /**
      * Returns an edge transcode worker
      */
-    201: EdgeTranscodeWorkerSchema;
+    200: EdgeTranscodeWorkerSchema;
 };
 
 export type PostEdgeTranscodeWorkersResponse = PostEdgeTranscodeWorkersResponses[keyof PostEdgeTranscodeWorkersResponses];
@@ -1070,7 +1465,7 @@ export type GetEdgeTranscodeWorkersByWorkerIdError = GetEdgeTranscodeWorkersByWo
 
 export type GetEdgeTranscodeWorkersByWorkerIdResponses = {
     /**
-     * Returns a edge transcode worker
+     * Returns an edge transcode worker
      */
     200: EdgeTranscodeWorkerSchema;
 };
@@ -1114,9 +1509,9 @@ export type PatchEdgeTranscodeWorkersByWorkerIdError = PatchEdgeTranscodeWorkers
 
 export type PatchEdgeTranscodeWorkersByWorkerIdResponses = {
     /**
-     * Returns a edge transcode worker that was updated
+     * Returns an edge transcode worker that was updated
      */
-    201: EdgeTranscodeWorkerSchema;
+    200: EdgeTranscodeWorkerSchema;
 };
 
 export type PatchEdgeTranscodeWorkersByWorkerIdResponse = PatchEdgeTranscodeWorkersByWorkerIdResponses[keyof PatchEdgeTranscodeWorkersByWorkerIdResponses];
@@ -1158,9 +1553,9 @@ export type PutEdgeTranscodeWorkersByWorkerIdError = PutEdgeTranscodeWorkersByWo
 
 export type PutEdgeTranscodeWorkersByWorkerIdResponses = {
     /**
-     * Returns a edge transcode worker that was updated
+     * Returns an edge transcode worker that was updated
      */
-    201: EdgeTranscodeWorkerSchema;
+    200: EdgeTranscodeWorkerSchema;
 };
 
 export type PutEdgeTranscodeWorkersByWorkerIdResponse = PutEdgeTranscodeWorkersByWorkerIdResponses[keyof PutEdgeTranscodeWorkersByWorkerIdResponses];
@@ -1198,9 +1593,9 @@ export type PostKeyframesCollectionsByCollectionIdError = PostKeyframesCollectio
 
 export type PostKeyframesCollectionsByCollectionIdResponses = {
     /**
-     * Returns a definiton of the started job
+     * Returns a definition of the started job
      */
-    201: unknown;
+    200: unknown;
 };
 
 export type PostKeyframesPlaylistsByPlaylistIdData = {
@@ -1236,69 +1631,22 @@ export type PostKeyframesPlaylistsByPlaylistIdError = PostKeyframesPlaylistsByPl
 
 export type PostKeyframesPlaylistsByPlaylistIdResponses = {
     /**
-     * Returns a definiton of the started job
+     * Returns a definition of the started job
      */
-    201: unknown;
+    200: unknown;
 };
 
-export type PostMetadataFillingAssetsByAssetIdVersionsByVersionIdData = {
+export type PostSearchCriteriaAnalyzeBulkData = {
     /**
      * body
      */
-    body: MetadataFillingSchema;
-    path: {
-        asset_id: string;
-        version_id: string;
-    };
-    query?: never;
-    url: '/v1/metadata_filling/assets/{asset_id}/versions/{version_id}/';
-};
-
-export type PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors = {
-    /**
-     * Bad request
-     */
-    400: unknown;
-    /**
-     * Token is invalid
-     */
-    401: unknown;
-    /**
-     * AI metadata filling is not enabled for this domain
-     */
-    403: unknown;
-    /**
-     * A pending AI metadata review already exists for this asset version
-     */
-    409: unknown;
-    /**
-     * Error response
-     */
-    default: {
-        [key: string]: unknown;
-    };
-};
-
-export type PostMetadataFillingAssetsByAssetIdVersionsByVersionIdError = PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors[keyof PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors];
-
-export type PostMetadataFillingAssetsByAssetIdVersionsByVersionIdResponses = {
-    /**
-     * Returns the job status and job ID
-     */
-    201: unknown;
-};
-
-export type PostMetadataFillingBulkData = {
-    /**
-     * body
-     */
-    body: BulkMetadataFillingSchema;
+    body: SearchBulkAnalyzeSchema;
     path?: never;
     query?: never;
-    url: '/v1/metadata_filling/bulk/';
+    url: '/v1/search_criteria/analyze/bulk/';
 };
 
-export type PostMetadataFillingBulkErrors = {
+export type PostSearchCriteriaAnalyzeBulkErrors = {
     /**
      * Bad request
      */
@@ -1308,17 +1656,9 @@ export type PostMetadataFillingBulkErrors = {
      */
     401: unknown;
     /**
-     * AI metadata filling is not enabled for this domain
-     */
-    403: unknown;
-    /**
-     * Metadata view doesn't exist
+     * Analysis account/profile was not found
      */
     404: unknown;
-    /**
-     * The metadata view could not be read, the request may be retried
-     */
-    502: unknown;
     /**
      * Error response
      */
@@ -1327,260 +1667,28 @@ export type PostMetadataFillingBulkErrors = {
     };
 };
 
-export type PostMetadataFillingBulkError = PostMetadataFillingBulkErrors[keyof PostMetadataFillingBulkErrors];
+export type PostSearchCriteriaAnalyzeBulkError = PostSearchCriteriaAnalyzeBulkErrors[keyof PostSearchCriteriaAnalyzeBulkErrors];
 
-export type PostMetadataFillingBulkResponses = {
+export type PostSearchCriteriaAnalyzeBulkResponses = {
     /**
-     * Returns the job status and job ID
+     * Returns a definition of the started job
      */
     201: unknown;
 };
 
-export type GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdData = {
-    body?: never;
-    headers: {
-        'User-ID': string;
-    };
-    path: {
-        asset_id: string;
-        version_id: string;
-    };
+export type PostSearchCriteriaTranscribeBulkData = {
+    /**
+     * body
+     */
+    body: SearchBulkTranscribeSchema;
+    path?: never;
     query?: never;
-    url: '/v1/metadata_filling/proposals/assets/{asset_id}/versions/{version_id}/';
+    url: '/v1/search_criteria/transcribe/bulk/';
 };
 
-export type GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors = {
+export type PostSearchCriteriaTranscribeBulkErrors = {
     /**
-     * Token is invalid
-     */
-    401: unknown;
-    /**
-     * No pending proposal owned by the caller for this (asset, version)
-     */
-    404: unknown;
-    /**
-     * Error response
-     */
-    default: {
-        [key: string]: unknown;
-    };
-};
-
-export type GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdError = GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors[keyof GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors];
-
-export type GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdResponses = {
-    /**
-     * The caller's PENDING_USER proposal for the (asset, version)
-     */
-    200: unknown;
-};
-
-export type GetMetadataFillingProposalsByJobIdData = {
-    body?: never;
-    path: {
-        job_id: string;
-    };
-    query?: never;
-    url: '/v1/metadata_filling/proposals/{job_id}/';
-};
-
-export type GetMetadataFillingProposalsByJobIdErrors = {
-    /**
-     * Token is invalid
-     */
-    401: unknown;
-    /**
-     * Caller does not own this proposal and is not an admin
-     */
-    403: unknown;
-    /**
-     * No proposal found for this job_id
-     */
-    404: unknown;
-    /**
-     * Error response
-     */
-    default: {
-        [key: string]: unknown;
-    };
-};
-
-export type GetMetadataFillingProposalsByJobIdError = GetMetadataFillingProposalsByJobIdErrors[keyof GetMetadataFillingProposalsByJobIdErrors];
-
-export type GetMetadataFillingProposalsByJobIdResponses = {
-    /**
-     * The stored proposal
-     */
-    200: unknown;
-};
-
-export type PostMetadataFillingProposalsByJobIdAcceptData = {
-    body?: never;
-    headers: {
-        'User-ID': string;
-    };
-    path: {
-        job_id: string;
-    };
-    query?: never;
-    url: '/v1/metadata_filling/proposals/{job_id}/accept/';
-};
-
-export type PostMetadataFillingProposalsByJobIdAcceptErrors = {
-    /**
-     * Token is invalid
-     */
-    401: unknown;
-    /**
-     * Caller does not own this proposal
-     */
-    403: unknown;
-    /**
-     * Proposal not found
-     */
-    404: unknown;
-    /**
-     * Proposal is no longer pending review, or its job is being bulk reviewed
-     */
-    409: unknown;
-    /**
-     * The job could not be updated, the request may be retried
-     */
-    502: unknown;
-    /**
-     * Error response
-     */
-    default: {
-        [key: string]: unknown;
-    };
-};
-
-export type PostMetadataFillingProposalsByJobIdAcceptError = PostMetadataFillingProposalsByJobIdAcceptErrors[keyof PostMetadataFillingProposalsByJobIdAcceptErrors];
-
-export type PostMetadataFillingProposalsByJobIdAcceptResponses = {
-    /**
-     * Returns the updated proposal
-     */
-    200: unknown;
-};
-
-export type PostMetadataFillingProposalsByJobIdDiscardData = {
-    body?: never;
-    headers: {
-        'User-ID': string;
-    };
-    path: {
-        job_id: string;
-    };
-    query?: never;
-    url: '/v1/metadata_filling/proposals/{job_id}/discard/';
-};
-
-export type PostMetadataFillingProposalsByJobIdDiscardErrors = {
-    /**
-     * Token is invalid
-     */
-    401: unknown;
-    /**
-     * Caller does not own this proposal
-     */
-    403: unknown;
-    /**
-     * Proposal not found
-     */
-    404: unknown;
-    /**
-     * Proposal is no longer pending review, or its job is being bulk reviewed
-     */
-    409: unknown;
-    /**
-     * The job could not be updated, the request may be retried
-     */
-    502: unknown;
-    /**
-     * Error response
-     */
-    default: {
-        [key: string]: unknown;
-    };
-};
-
-export type PostMetadataFillingProposalsByJobIdDiscardError = PostMetadataFillingProposalsByJobIdDiscardErrors[keyof PostMetadataFillingProposalsByJobIdDiscardErrors];
-
-export type PostMetadataFillingProposalsByJobIdDiscardResponses = {
-    /**
-     * Returns the updated proposal
-     */
-    200: unknown;
-};
-
-export type PostMetadataFillingProposalsByJobIdRegenerateData = {
-    body?: never;
-    headers: {
-        'User-ID': string;
-    };
-    path: {
-        job_id: string;
-    };
-    query?: never;
-    url: '/v1/metadata_filling/proposals/{job_id}/regenerate/';
-};
-
-export type PostMetadataFillingProposalsByJobIdRegenerateErrors = {
-    /**
-     * Token is invalid
-     */
-    401: unknown;
-    /**
-     * Caller does not own this proposal or AI metadata filling is not enabled
-     */
-    403: unknown;
-    /**
-     * Proposal not found
-     */
-    404: unknown;
-    /**
-     * Proposal is no longer pending review, its job is being bulk reviewed, or
-     * another job is already in flight for this asset version
-     *
-     */
-    409: unknown;
-    /**
-     * The job could not be read or updated, the request may be retried
-     */
-    502: unknown;
-    /**
-     * Error response
-     */
-    default: {
-        [key: string]: unknown;
-    };
-};
-
-export type PostMetadataFillingProposalsByJobIdRegenerateError = PostMetadataFillingProposalsByJobIdRegenerateErrors[keyof PostMetadataFillingProposalsByJobIdRegenerateErrors];
-
-export type PostMetadataFillingProposalsByJobIdRegenerateResponses = {
-    /**
-     * Returns the fresh job_id (status WAITING)
-     */
-    201: unknown;
-};
-
-export type PostMetadataFillingProposalsByParentJobIdBulkAcceptData = {
-    body?: never;
-    headers: {
-        'User-ID': string;
-    };
-    path: {
-        parent_job_id: string;
-    };
-    query?: never;
-    url: '/v1/metadata_filling/proposals/{parent_job_id}/bulk/accept/';
-};
-
-export type PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors = {
-    /**
-     * Parent job is not a metadata filling job, has no children or nothing pending
+     * Bad request
      */
     400: unknown;
     /**
@@ -1588,22 +1696,6 @@ export type PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors = {
      */
     401: unknown;
     /**
-     * AI metadata filling is not enabled, or the caller did not trigger the job
-     */
-    403: unknown;
-    /**
-     * Parent job not found
-     */
-    404: unknown;
-    /**
-     * The job is still running, or a bulk review of its proposals is in progress
-     */
-    409: unknown;
-    /**
-     * The parent job could not be read, the request may be retried
-     */
-    502: unknown;
-    /**
      * Error response
      */
     default: {
@@ -1611,67 +1703,13 @@ export type PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors = {
     };
 };
 
-export type PostMetadataFillingProposalsByParentJobIdBulkAcceptError = PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors[keyof PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors];
+export type PostSearchCriteriaTranscribeBulkError = PostSearchCriteriaTranscribeBulkErrors[keyof PostSearchCriteriaTranscribeBulkErrors];
 
-export type PostMetadataFillingProposalsByParentJobIdBulkAcceptResponses = {
+export type PostSearchCriteriaTranscribeBulkResponses = {
     /**
-     * The proposals will be accepted in the background
+     * Returns a definition of the started job
      */
-    202: unknown;
-};
-
-export type PostMetadataFillingProposalsByParentJobIdBulkDiscardData = {
-    body?: never;
-    headers: {
-        'User-ID': string;
-    };
-    path: {
-        parent_job_id: string;
-    };
-    query?: never;
-    url: '/v1/metadata_filling/proposals/{parent_job_id}/bulk/discard/';
-};
-
-export type PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors = {
-    /**
-     * Parent job is not a metadata filling job, has no children or nothing pending
-     */
-    400: unknown;
-    /**
-     * Token is invalid
-     */
-    401: unknown;
-    /**
-     * AI metadata filling is not enabled, or the caller did not trigger the job
-     */
-    403: unknown;
-    /**
-     * Parent job not found
-     */
-    404: unknown;
-    /**
-     * The job is still running, or a bulk review of its proposals is in progress
-     */
-    409: unknown;
-    /**
-     * The parent job could not be read, the request may be retried
-     */
-    502: unknown;
-    /**
-     * Error response
-     */
-    default: {
-        [key: string]: unknown;
-    };
-};
-
-export type PostMetadataFillingProposalsByParentJobIdBulkDiscardError = PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors[keyof PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors];
-
-export type PostMetadataFillingProposalsByParentJobIdBulkDiscardResponses = {
-    /**
-     * The proposals will be discarded in the background
-     */
-    202: unknown;
+    201: unknown;
 };
 
 export type DeleteStoragesByStorageIdData = {
@@ -1696,10 +1734,6 @@ export type DeleteStoragesByStorageIdErrors = {
      */
     401: unknown;
     /**
-     * User does not exist
-     */
-    404: unknown;
-    /**
      * Error response
      */
     default: {
@@ -1713,7 +1747,7 @@ export type DeleteStoragesByStorageIdResponses = {
     /**
      * Successfully scheduled operation
      */
-    202: unknown;
+    200: unknown;
     /**
      * No Content
      */
@@ -1757,7 +1791,7 @@ export type GetStoragesByStorageIdEdgeTranscodeJobsError = GetStoragesByStorageI
 
 export type GetStoragesByStorageIdEdgeTranscodeJobsResponses = {
     /**
-     * Returns all analysis service accounts
+     * Returns edge transcode jobs
      */
     200: EdgeTranscodeJobsSchema;
 };
@@ -1775,6 +1809,10 @@ export type DeleteStoragesByStorageIdFilesByFileIdTranscodeData = {
 };
 
 export type DeleteStoragesByStorageIdFilesByFileIdTranscodeErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Transcode job does not exist
      */
@@ -1818,6 +1856,10 @@ export type GetStoragesByStorageIdTranscodeData = {
 
 export type GetStoragesByStorageIdTranscodeErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1847,6 +1889,10 @@ export type DeleteStoragesByStorageIdTranscodeByRecordIdData = {
 };
 
 export type DeleteStoragesByStorageIdTranscodeByRecordIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Transcode job does not exist
      */
@@ -1881,6 +1927,10 @@ export type GetStoragesByStorageIdTranscodeByRecordIdData = {
 };
 
 export type GetStoragesByStorageIdTranscodeByRecordIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Transcode job does not exist
      */
@@ -1935,9 +1985,9 @@ export type PostTranscodeError = PostTranscodeErrors[keyof PostTranscodeErrors];
 
 export type PostTranscodeResponses = {
     /**
-     * Returns a definiton of the started job
+     * Returns a definition of the started job
      */
-    201: JobSchema;
+    200: JobSchema;
 };
 
 export type PostTranscodeResponse = PostTranscodeResponses[keyof PostTranscodeResponses];
@@ -1965,6 +2015,10 @@ export type GetTranscodeQueueErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Page does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -2005,6 +2059,14 @@ export type GetTranscodeQueueSystemErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Endpoint only accessible to system admins
+     */
+    403: unknown;
+    /**
+     * Page does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -2153,6 +2215,10 @@ export type GetTranscodeByTranscodeJobIdErrors = {
      */
     401: unknown;
     /**
+     * Transcode job does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2194,6 +2260,10 @@ export type PostTranscodeByTranscodeJobIdPositionByPositionErrors = {
      */
     401: unknown;
     /**
+     * Transcode job already started
+     */
+    403: unknown;
+    /**
      * Transcode does not exist
      */
     404: unknown;
@@ -2233,6 +2303,10 @@ export type PutTranscodeByTranscodeJobIdPriorityByPriorityErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Transcode job already started
+     */
+    403: unknown;
     /**
      * Transcode does not exist
      */
@@ -2327,3 +2401,41 @@ export type PostTranscribeBulkResponses = {
      */
     201: unknown;
 };
+
+export type PostTranscode1Data = {
+    /**
+     * body
+     */
+    body?: TranscodeRequest;
+    path?: never;
+    query?: never;
+    url: '/v2/transcode/';
+};
+
+export type PostTranscode1Errors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostTranscode1Error = PostTranscode1Errors[keyof PostTranscode1Errors];
+
+export type PostTranscode1Responses = {
+    /**
+     * Returns a definiton of the started job
+     */
+    201: JobSchema;
+};
+
+export type PostTranscode1Response = PostTranscode1Responses[keyof PostTranscode1Responses];

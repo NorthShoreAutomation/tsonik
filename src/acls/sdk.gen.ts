@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from '../_base/client/index.js';
-import type { DeleteAclByObjectTypeContentData, DeleteAclByObjectTypeContentErrors, DeleteAclByObjectTypeContentResponses, DeleteAclByObjectTypeData, DeleteAclByObjectTypeErrors, DeleteAclByObjectTypeResponses, DeleteAclTemplatesByTemplateIdData, DeleteAclTemplatesByTemplateIdErrors, DeleteAclTemplatesByTemplateIdResponses, DeleteGroupsByGroupIdAclByObjectTypeByObjectKeyData, DeleteGroupsByGroupIdAclByObjectTypeByObjectKeyErrors, DeleteGroupsByGroupIdAclByObjectTypeByObjectKeyResponses, DeleteSharesByShareIdAclByObjectTypeByObjectKeyData, DeleteSharesByShareIdAclByObjectTypeByObjectKeyErrors, DeleteSharesByShareIdAclByObjectTypeByObjectKeyResponses, DeleteUsersByUserIdAclByObjectTypeByObjectKeyData, DeleteUsersByUserIdAclByObjectTypeByObjectKeyErrors, DeleteUsersByUserIdAclByObjectTypeByObjectKeyResponses, GetAclByObjectTypeByObjectKeyByPermissionData, GetAclByObjectTypeByObjectKeyByPermissionErrors, GetAclByObjectTypeByObjectKeyByPermissionResponses, GetAclByObjectTypeByObjectKeyData, GetAclByObjectTypeByObjectKeyErrors, GetAclByObjectTypeByObjectKeyPermissionsData, GetAclByObjectTypeByObjectKeyPermissionsErrors, GetAclByObjectTypeByObjectKeyPermissionsResponses, GetAclByObjectTypeByObjectKeyResponses, GetAclTemplatesByTemplateIdData, GetAclTemplatesByTemplateIdErrors, GetAclTemplatesByTemplateIdResponses, GetAclTemplatesData, GetAclTemplatesErrors, GetAclTemplatesResponses, GetGroupsByGroupIdAclByObjectTypeByObjectKeyByPermissionData, GetGroupsByGroupIdAclByObjectTypeByObjectKeyByPermissionErrors, GetGroupsByGroupIdAclByObjectTypeByObjectKeyByPermissionResponses, GetGroupsByGroupIdAclByObjectTypeByObjectKeyData, GetGroupsByGroupIdAclByObjectTypeByObjectKeyErrors, GetGroupsByGroupIdAclByObjectTypeByObjectKeyResponses, GetSharesByObjectTypeByObjectKeyData, GetSharesByObjectTypeByObjectKeyErrors, GetSharesByObjectTypeByObjectKeyResponses, GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionData, GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionErrors, GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionResponses, GetSharesByShareIdAclByObjectTypeByObjectKeyData, GetSharesByShareIdAclByObjectTypeByObjectKeyErrors, GetSharesByShareIdAclByObjectTypeByObjectKeyResponses, GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionData, GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionErrors, GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponses, GetUsersByUserIdAclByObjectTypeByObjectKeyData, GetUsersByUserIdAclByObjectTypeByObjectKeyErrors, GetUsersByUserIdAclByObjectTypeByObjectKeyResponses, PatchAclTemplatesByTemplateIdData, PatchAclTemplatesByTemplateIdErrors, PatchAclTemplatesByTemplateIdResponses, PostAclByObjectTypeByPermissionData, PostAclByObjectTypeByPermissionErrors, PostAclByObjectTypeByPermissionResponses, PostAclData, PostAclErrors, PostAclResponses, PostAclTemplatesByTemplateIdByObjectTypeByObjectKeyData, PostAclTemplatesByTemplateIdByObjectTypeByObjectKeyErrors, PostAclTemplatesByTemplateIdByObjectTypeByObjectKeyResponses, PostAclTemplatesData, PostAclTemplatesErrors, PostAclTemplatesResponses, PostSharesByShareIdAclByObjectTypeByObjectKeyData, PostSharesByShareIdAclByObjectTypeByObjectKeyErrors, PostSharesByShareIdAclByObjectTypeByObjectKeyResponses, PutAclByObjectTypeBulkData, PutAclByObjectTypeBulkErrors, PutAclByObjectTypeBulkResponses, PutAclByObjectTypeContentData, PutAclByObjectTypeContentErrors, PutAclByObjectTypeContentResponses, PutAclByObjectTypeData, PutAclByObjectTypeErrors, PutAclByObjectTypeResponses, PutAclTemplatesByTemplateIdData, PutAclTemplatesByTemplateIdErrors, PutAclTemplatesByTemplateIdResponses, PutGroupsByGroupIdAclByObjectTypeByObjectKeyData, PutGroupsByGroupIdAclByObjectTypeByObjectKeyErrors, PutGroupsByGroupIdAclByObjectTypeByObjectKeyResponses, PutSharesByShareIdAclByObjectTypeByObjectKeyData, PutSharesByShareIdAclByObjectTypeByObjectKeyErrors, PutSharesByShareIdAclByObjectTypeByObjectKeyResponses, PutSharesByShareIdAclByObjectTypeData, PutSharesByShareIdAclByObjectTypeErrors, PutSharesByShareIdAclByObjectTypeResponses, PutUsersByUserIdAclByObjectTypeByObjectKeyData, PutUsersByUserIdAclByObjectTypeByObjectKeyErrors, PutUsersByUserIdAclByObjectTypeByObjectKeyResponses } from './types.gen.js';
+import type { DeleteAclByObjectTypeContentData, DeleteAclByObjectTypeContentErrors, DeleteAclByObjectTypeContentResponses, DeleteAclByObjectTypeData, DeleteAclByObjectTypeErrors, DeleteAclByObjectTypeResponses, DeleteAclTemplatesByTemplateIdData, DeleteAclTemplatesByTemplateIdErrors, DeleteAclTemplatesByTemplateIdResponses, DeleteGroupsByGroupIdAclByObjectTypeByObjectKeyData, DeleteGroupsByGroupIdAclByObjectTypeByObjectKeyErrors, DeleteGroupsByGroupIdAclByObjectTypeByObjectKeyResponses, DeleteSharesByShareIdAclByObjectTypeByObjectKeyData, DeleteSharesByShareIdAclByObjectTypeByObjectKeyErrors, DeleteSharesByShareIdAclByObjectTypeByObjectKeyResponses, DeleteUsersByUserIdAclByObjectTypeByObjectKeyData, DeleteUsersByUserIdAclByObjectTypeByObjectKeyErrors, DeleteUsersByUserIdAclByObjectTypeByObjectKeyResponses, GetAclByObjectTypeByObjectKeyByPermissionData, GetAclByObjectTypeByObjectKeyByPermissionErrors, GetAclByObjectTypeByObjectKeyByPermissionResponses, GetAclByObjectTypeByObjectKeyData, GetAclByObjectTypeByObjectKeyErrors, GetAclByObjectTypeByObjectKeyPermissionsData, GetAclByObjectTypeByObjectKeyPermissionsErrors, GetAclByObjectTypeByObjectKeyPermissionsResponses, GetAclByObjectTypeByObjectKeyResponses, GetAclTemplatesByTemplateIdData, GetAclTemplatesByTemplateIdErrors, GetAclTemplatesByTemplateIdResponses, GetAclTemplatesData, GetAclTemplatesErrors, GetAclTemplatesResponses, GetGroupsByGroupIdAclByObjectTypeByObjectKeyByPermissionData, GetGroupsByGroupIdAclByObjectTypeByObjectKeyByPermissionErrors, GetGroupsByGroupIdAclByObjectTypeByObjectKeyByPermissionResponses, GetGroupsByGroupIdAclByObjectTypeByObjectKeyData, GetGroupsByGroupIdAclByObjectTypeByObjectKeyErrors, GetGroupsByGroupIdAclByObjectTypeByObjectKeyResponses, GetSharesByObjectTypeByObjectKeyData, GetSharesByObjectTypeByObjectKeyErrors, GetSharesByObjectTypeByObjectKeyResponses, GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionData, GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionErrors, GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionResponses, GetSharesByShareIdAclByObjectTypeByObjectKeyData, GetSharesByShareIdAclByObjectTypeByObjectKeyErrors, GetSharesByShareIdAclByObjectTypeByObjectKeyResponses, GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionData, GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionErrors, GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponses, GetUsersByUserIdAclByObjectTypeByObjectKeyData, GetUsersByUserIdAclByObjectTypeByObjectKeyErrors, GetUsersByUserIdAclByObjectTypeByObjectKeyResponses, PatchAclTemplatesByTemplateIdData, PatchAclTemplatesByTemplateIdErrors, PatchAclTemplatesByTemplateIdResponses, PostAclByObjectTypeByPermissionData, PostAclByObjectTypeByPermissionErrors, PostAclByObjectTypeByPermissionResponses, PostAclData, PostAclErrors, PostAclResponses, PostAclTemplatesByTemplateIdByObjectTypeByObjectKeyData, PostAclTemplatesByTemplateIdByObjectTypeByObjectKeyErrors, PostAclTemplatesByTemplateIdByObjectTypeByObjectKeyResponses, PostAclTemplatesData, PostAclTemplatesErrors, PostAclTemplatesResponses, PostSharesByShareIdAclByObjectTypeByObjectKeyData, PostSharesByShareIdAclByObjectTypeByObjectKeyErrors, PostSharesByShareIdAclByObjectTypeByObjectKeyResponses, PutAclByObjectTypeBulkData, PutAclByObjectTypeBulkErrors, PutAclByObjectTypeBulkResponses, PutAclByObjectTypeContentData, PutAclByObjectTypeContentErrors, PutAclByObjectTypeContentResponses, PutAclByObjectTypeData, PutAclByObjectTypeErrors, PutAclByObjectTypeResponses, PutAclSearchCriteriaContentData, PutAclSearchCriteriaContentErrors, PutAclSearchCriteriaContentResponses, PutAclTemplatesByTemplateIdData, PutAclTemplatesByTemplateIdErrors, PutAclTemplatesByTemplateIdResponses, PutGroupsByGroupIdAclByObjectTypeByObjectKeyData, PutGroupsByGroupIdAclByObjectTypeByObjectKeyErrors, PutGroupsByGroupIdAclByObjectTypeByObjectKeyResponses, PutSharesByShareIdAclByObjectTypeByObjectKeyData, PutSharesByShareIdAclByObjectTypeByObjectKeyErrors, PutSharesByShareIdAclByObjectTypeByObjectKeyResponses, PutSharesByShareIdAclByObjectTypeData, PutSharesByShareIdAclByObjectTypeErrors, PutSharesByShareIdAclByObjectTypeResponses, PutUsersByUserIdAclByObjectTypeByObjectKeyData, PutUsersByUserIdAclByObjectTypeByObjectKeyErrors, PutUsersByUserIdAclByObjectTypeByObjectKeyResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -37,7 +37,26 @@ export const postAcl = <ThrowOnError extends boolean = false>(options: Options<P
 });
 
 /**
- * Retreive all acl templates
+ * Create a new acl for the results of a search
+ *
+ *
+ * Required roles:
+ * - can_search
+ * - can_write_acls
+ *
+ */
+export const putAclSearchCriteriaContent = <ThrowOnError extends boolean = false>(options: Options<PutAclSearchCriteriaContentData, ThrowOnError>): RequestResult<PutAclSearchCriteriaContentResponses, PutAclSearchCriteriaContentErrors, ThrowOnError> => (options.client ?? client).put<PutAclSearchCriteriaContentResponses, PutAclSearchCriteriaContentErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/acl/search_criteria/content/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Retrieve all acl templates
  *
  *
  * Required roles:
@@ -83,7 +102,7 @@ export const deleteAclTemplatesByTemplateId = <ThrowOnError extends boolean = fa
 });
 
 /**
- * Retreive an acl template
+ * Retrieve an acl template
  *
  *
  * Required roles:
@@ -287,7 +306,7 @@ export const postAclByObjectTypeByPermission = <ThrowOnError extends boolean = f
 });
 
 /**
- * Delete a particular acl by id for an object
+ * Delete a group acl for an object
  *
  *
  * Required roles:
@@ -443,7 +462,7 @@ export const putSharesByShareIdAclByObjectTypeByObjectKey = <ThrowOnError extend
 });
 
 /**
- * Returns a share acl for an object
+ * Check if a share has a particular permission for an object
  *
  *
  * Required roles:
@@ -503,7 +522,7 @@ export const putUsersByUserIdAclByObjectTypeByObjectKey = <ThrowOnError extends 
 });
 
 /**
- * Returns a user acl for an object
+ * Check if a user has a particular permission for an object
  *
  *
  * Required roles:

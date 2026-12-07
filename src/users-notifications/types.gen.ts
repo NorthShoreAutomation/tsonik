@@ -310,7 +310,7 @@ export type GetNotificationSettingsData = {
          */
         per_page?: number;
         /**
-         * ID of a last file set on previous page
+         * ID of the last notification setting on the previous page
          */
         last_id?: string;
     };
@@ -327,10 +327,6 @@ export type GetNotificationSettingsErrors = {
      */
     401: unknown;
     /**
-     * Subscription does not exist
-     */
-    404: unknown;
-    /**
      * Error response
      */
     default: {
@@ -342,7 +338,7 @@ export type GetNotificationSettingsError = GetNotificationSettingsErrors[keyof G
 
 export type GetNotificationSettingsResponses = {
     /**
-     * Returns a notification_setting
+     * Returns a list of notification settings
      */
     200: NotificationSettingsSchema;
 };
@@ -429,7 +425,7 @@ export type PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProto
 
 export type PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponses = {
     /**
-     * Returns a created notification_setting
+     * Returns a created or updated notification_setting
      */
     201: NotificationSettingSchema;
 };
@@ -445,7 +441,7 @@ export type GetNotificationsData = {
          */
         per_page?: number;
         /**
-         * ID of a last file set on previous page
+         * ID of the last notification on the previous page
          */
         last_id?: string;
     };
@@ -477,7 +473,7 @@ export type GetNotificationsError = GetNotificationsErrors[keyof GetNotification
 
 export type GetNotificationsResponses = {
     /**
-     * Returns a notification
+     * Returns a list of notifications
      */
     200: NotificationsSchema;
 };
@@ -503,6 +499,10 @@ export type PostNotificationsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Only admin users can create system notifications
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -574,6 +574,10 @@ export type PostNotificationsSystemErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Only admin and super admin users can create system notifications
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -748,7 +752,7 @@ export type GetSubscriptionsError = GetSubscriptionsErrors[keyof GetSubscription
 
 export type GetSubscriptionsResponses = {
     /**
-     * Returns a subscription
+     * Returns a list of subscriptions
      */
     200: SubscriptionsSchema;
 };
@@ -1238,11 +1242,7 @@ export type DeleteByObjectTypeByObjectIdSubscriptionsAllError = DeleteByObjectTy
 
 export type DeleteByObjectTypeByObjectIdSubscriptionsAllResponses = {
     /**
-     * Returns a subscription
-     */
-    200: SubscriptionSchema;
-    /**
-     * No Content
+     * Without body
      */
     204: void;
 };

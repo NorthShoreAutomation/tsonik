@@ -406,7 +406,7 @@ export const postSearchSavedGroup = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
- * Delete a saved search group by it's id
+ * Delete a saved search group by its id
  *
  *
  * Required roles:
@@ -808,6 +808,7 @@ export const postSearch1 = <ThrowOnError extends boolean = false>(options: Optio
  *
  * Required roles:
  * - can_search
+ * - can_search_with_ai
  */
 export const postSearchNatural = <ThrowOnError extends boolean = false>(options: Options<PostSearchNaturalData, ThrowOnError>): RequestResult<PostSearchNaturalResponses, PostSearchNaturalErrors, ThrowOnError> => (options.client ?? client).post<PostSearchNaturalResponses, PostSearchNaturalErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],

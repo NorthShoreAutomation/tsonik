@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from '../_base/client/index.js';
-import type { DeleteEdgeTranscodeWorkersByWorkerIdData, DeleteEdgeTranscodeWorkersByWorkerIdErrors, DeleteEdgeTranscodeWorkersByWorkerIdResponses, DeleteStoragesByStorageIdData, DeleteStoragesByStorageIdErrors, DeleteStoragesByStorageIdFilesByFileIdTranscodeData, DeleteStoragesByStorageIdFilesByFileIdTranscodeErrors, DeleteStoragesByStorageIdFilesByFileIdTranscodeResponses, DeleteStoragesByStorageIdResponses, DeleteStoragesByStorageIdTranscodeByRecordIdData, DeleteStoragesByStorageIdTranscodeByRecordIdErrors, DeleteStoragesByStorageIdTranscodeByRecordIdResponses, DeleteTranscodeByTranscodeJobIdData, DeleteTranscodeByTranscodeJobIdErrors, DeleteTranscodeByTranscodeJobIdResponses, GetEdgeTranscodeWorkersByWorkerIdData, GetEdgeTranscodeWorkersByWorkerIdErrors, GetEdgeTranscodeWorkersByWorkerIdResponses, GetEdgeTranscodeWorkersData, GetEdgeTranscodeWorkersErrors, GetEdgeTranscodeWorkersResponses, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdData, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdResponses, GetMetadataFillingProposalsByJobIdData, GetMetadataFillingProposalsByJobIdErrors, GetMetadataFillingProposalsByJobIdResponses, GetStoragesByStorageIdEdgeTranscodeJobsData, GetStoragesByStorageIdEdgeTranscodeJobsErrors, GetStoragesByStorageIdEdgeTranscodeJobsResponses, GetStoragesByStorageIdTranscodeByRecordIdData, GetStoragesByStorageIdTranscodeByRecordIdErrors, GetStoragesByStorageIdTranscodeByRecordIdResponses, GetStoragesByStorageIdTranscodeData, GetStoragesByStorageIdTranscodeErrors, GetStoragesByStorageIdTranscodeResponses, GetTranscodeByObjectTypeByObjectIdData, GetTranscodeByObjectTypeByObjectIdErrors, GetTranscodeByObjectTypeByObjectIdResponses, GetTranscodeByObjectTypeByObjectIdVersionsByVersionIdData, GetTranscodeByObjectTypeByObjectIdVersionsByVersionIdErrors, GetTranscodeByObjectTypeByObjectIdVersionsByVersionIdResponses, GetTranscodeByTranscodeJobIdData, GetTranscodeByTranscodeJobIdErrors, GetTranscodeByTranscodeJobIdResponses, GetTranscodeQueueData, GetTranscodeQueueErrors, GetTranscodeQueueResponses, GetTranscodeQueueSystemData, GetTranscodeQueueSystemErrors, GetTranscodeQueueSystemResponses, PatchEdgeTranscodeWorkersByWorkerIdData, PatchEdgeTranscodeWorkersByWorkerIdErrors, PatchEdgeTranscodeWorkersByWorkerIdResponses, PostAnalyzeAssetsByAssetIdData, PostAnalyzeAssetsByAssetIdErrors, PostAnalyzeAssetsByAssetIdProfilesByProfileIdData, PostAnalyzeAssetsByAssetIdProfilesByProfileIdErrors, PostAnalyzeAssetsByAssetIdProfilesByProfileIdResponses, PostAnalyzeAssetsByAssetIdProfilesDefaultByMediaTypeData, PostAnalyzeAssetsByAssetIdProfilesDefaultByMediaTypeErrors, PostAnalyzeAssetsByAssetIdProfilesDefaultByMediaTypeResponses, PostAnalyzeAssetsByAssetIdProfilesDefaultData, PostAnalyzeAssetsByAssetIdProfilesDefaultErrors, PostAnalyzeAssetsByAssetIdProfilesDefaultResponses, PostAnalyzeAssetsByAssetIdResponses, PostAnalyzeBulkData, PostAnalyzeBulkErrors, PostAnalyzeBulkResponses, PostEdgeTranscodeJobsByJobIdAcknowledgeData, PostEdgeTranscodeJobsByJobIdAcknowledgeErrors, PostEdgeTranscodeJobsByJobIdAcknowledgeResponses, PostEdgeTranscodeWorkersData, PostEdgeTranscodeWorkersErrors, PostEdgeTranscodeWorkersResponses, PostKeyframesCollectionsByCollectionIdData, PostKeyframesCollectionsByCollectionIdErrors, PostKeyframesCollectionsByCollectionIdResponses, PostKeyframesPlaylistsByPlaylistIdData, PostKeyframesPlaylistsByPlaylistIdErrors, PostKeyframesPlaylistsByPlaylistIdResponses, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdData, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdResponses, PostMetadataFillingBulkData, PostMetadataFillingBulkErrors, PostMetadataFillingBulkResponses, PostMetadataFillingProposalsByJobIdAcceptData, PostMetadataFillingProposalsByJobIdAcceptErrors, PostMetadataFillingProposalsByJobIdAcceptResponses, PostMetadataFillingProposalsByJobIdDiscardData, PostMetadataFillingProposalsByJobIdDiscardErrors, PostMetadataFillingProposalsByJobIdDiscardResponses, PostMetadataFillingProposalsByJobIdRegenerateData, PostMetadataFillingProposalsByJobIdRegenerateErrors, PostMetadataFillingProposalsByJobIdRegenerateResponses, PostMetadataFillingProposalsByParentJobIdBulkAcceptData, PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors, PostMetadataFillingProposalsByParentJobIdBulkAcceptResponses, PostMetadataFillingProposalsByParentJobIdBulkDiscardData, PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors, PostMetadataFillingProposalsByParentJobIdBulkDiscardResponses, PostTranscodeByTranscodeJobIdPositionByPositionData, PostTranscodeByTranscodeJobIdPositionByPositionErrors, PostTranscodeByTranscodeJobIdPositionByPositionResponses, PostTranscodeData, PostTranscodeErrors, PostTranscodeResponses, PostTranscribeAssetsByAssetIdProfilesDefaultData, PostTranscribeAssetsByAssetIdProfilesDefaultErrors, PostTranscribeAssetsByAssetIdProfilesDefaultResponses, PostTranscribeBulkData, PostTranscribeBulkErrors, PostTranscribeBulkResponses, PutEdgeTranscodeWorkersByWorkerIdData, PutEdgeTranscodeWorkersByWorkerIdErrors, PutEdgeTranscodeWorkersByWorkerIdResponses, PutTranscodeByTranscodeJobIdPriorityByPriorityData, PutTranscodeByTranscodeJobIdPriorityByPriorityErrors, PutTranscodeByTranscodeJobIdPriorityByPriorityResponses } from './types.gen.js';
+import type { DeleteEdgeTranscodeWorkersByWorkerIdData, DeleteEdgeTranscodeWorkersByWorkerIdErrors, DeleteEdgeTranscodeWorkersByWorkerIdResponses, DeleteStoragesByStorageIdData, DeleteStoragesByStorageIdErrors, DeleteStoragesByStorageIdFilesByFileIdTranscodeData, DeleteStoragesByStorageIdFilesByFileIdTranscodeErrors, DeleteStoragesByStorageIdFilesByFileIdTranscodeResponses, DeleteStoragesByStorageIdResponses, DeleteStoragesByStorageIdTranscodeByRecordIdData, DeleteStoragesByStorageIdTranscodeByRecordIdErrors, DeleteStoragesByStorageIdTranscodeByRecordIdResponses, DeleteTranscodeByTranscodeJobIdData, DeleteTranscodeByTranscodeJobIdErrors, DeleteTranscodeByTranscodeJobIdResponses, GetEdgeTranscodeWorkersByWorkerIdData, GetEdgeTranscodeWorkersByWorkerIdErrors, GetEdgeTranscodeWorkersByWorkerIdResponses, GetEdgeTranscodeWorkersData, GetEdgeTranscodeWorkersErrors, GetEdgeTranscodeWorkersResponses, GetStoragesByStorageIdEdgeTranscodeJobsData, GetStoragesByStorageIdEdgeTranscodeJobsErrors, GetStoragesByStorageIdEdgeTranscodeJobsResponses, GetStoragesByStorageIdTranscodeByRecordIdData, GetStoragesByStorageIdTranscodeByRecordIdErrors, GetStoragesByStorageIdTranscodeByRecordIdResponses, GetStoragesByStorageIdTranscodeData, GetStoragesByStorageIdTranscodeErrors, GetStoragesByStorageIdTranscodeResponses, GetTranscodeByObjectTypeByObjectIdData, GetTranscodeByObjectTypeByObjectIdErrors, GetTranscodeByObjectTypeByObjectIdResponses, GetTranscodeByObjectTypeByObjectIdVersionsByVersionIdData, GetTranscodeByObjectTypeByObjectIdVersionsByVersionIdErrors, GetTranscodeByObjectTypeByObjectIdVersionsByVersionIdResponses, GetTranscodeByTranscodeJobIdData, GetTranscodeByTranscodeJobIdErrors, GetTranscodeByTranscodeJobIdResponses, GetTranscodeQueueData, GetTranscodeQueueErrors, GetTranscodeQueueResponses, GetTranscodeQueueSystemData, GetTranscodeQueueSystemErrors, GetTranscodeQueueSystemResponses, PatchEdgeTranscodeWorkersByWorkerIdData, PatchEdgeTranscodeWorkersByWorkerIdErrors, PatchEdgeTranscodeWorkersByWorkerIdResponses, PostAnalyzeAssetsByAssetIdData, PostAnalyzeAssetsByAssetIdErrors, PostAnalyzeAssetsByAssetIdProfilesByProfileIdData, PostAnalyzeAssetsByAssetIdProfilesByProfileIdErrors, PostAnalyzeAssetsByAssetIdProfilesByProfileIdResponses, PostAnalyzeAssetsByAssetIdProfilesDefaultByMediaTypeData, PostAnalyzeAssetsByAssetIdProfilesDefaultByMediaTypeErrors, PostAnalyzeAssetsByAssetIdProfilesDefaultByMediaTypeResponses, PostAnalyzeAssetsByAssetIdProfilesDefaultData, PostAnalyzeAssetsByAssetIdProfilesDefaultErrors, PostAnalyzeAssetsByAssetIdProfilesDefaultResponses, PostAnalyzeAssetsByAssetIdResponses, PostAnalyzeBulkData, PostAnalyzeBulkErrors, PostAnalyzeBulkResponses, PostEdgeTranscodeJobsByJobIdAcknowledgeData, PostEdgeTranscodeJobsByJobIdAcknowledgeErrors, PostEdgeTranscodeJobsByJobIdAcknowledgeResponses, PostEdgeTranscodeWorkersData, PostEdgeTranscodeWorkersErrors, PostEdgeTranscodeWorkersResponses, PostKeyframesCollectionsByCollectionIdData, PostKeyframesCollectionsByCollectionIdErrors, PostKeyframesCollectionsByCollectionIdResponses, PostKeyframesPlaylistsByPlaylistIdData, PostKeyframesPlaylistsByPlaylistIdErrors, PostKeyframesPlaylistsByPlaylistIdResponses, PostSearchCriteriaAnalyzeBulkData, PostSearchCriteriaAnalyzeBulkErrors, PostSearchCriteriaAnalyzeBulkResponses, PostSearchCriteriaTranscribeBulkData, PostSearchCriteriaTranscribeBulkErrors, PostSearchCriteriaTranscribeBulkResponses, PostTranscode1Data, PostTranscode1Errors, PostTranscode1Responses, PostTranscodeByTranscodeJobIdPositionByPositionData, PostTranscodeByTranscodeJobIdPositionByPositionErrors, PostTranscodeByTranscodeJobIdPositionByPositionResponses, PostTranscodeData, PostTranscodeErrors, PostTranscodeResponses, PostTranscribeAssetsByAssetIdProfilesDefaultData, PostTranscribeAssetsByAssetIdProfilesDefaultErrors, PostTranscribeAssetsByAssetIdProfilesDefaultResponses, PostTranscribeBulkData, PostTranscribeBulkErrors, PostTranscribeBulkResponses, PutEdgeTranscodeWorkersByWorkerIdData, PutEdgeTranscodeWorkersByWorkerIdErrors, PutEdgeTranscodeWorkersByWorkerIdResponses, PutTranscodeByTranscodeJobIdPriorityByPriorityData, PutTranscodeByTranscodeJobIdPriorityByPriorityErrors, PutTranscodeByTranscodeJobIdPriorityByPriorityResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -159,7 +159,7 @@ export const postEdgeTranscodeWorkers = <ThrowOnError extends boolean = false>(o
 });
 
 /**
- * Delete a edge transcode worker
+ * Delete an edge transcode worker
  *
  *
  * Required roles:
@@ -174,7 +174,7 @@ export const deleteEdgeTranscodeWorkersByWorkerId = <ThrowOnError extends boolea
 });
 
 /**
- * Get a edge transcode worker
+ * Get an edge transcode worker
  *
  *
  * Required roles:
@@ -189,7 +189,7 @@ export const getEdgeTranscodeWorkersByWorkerId = <ThrowOnError extends boolean =
 });
 
 /**
- * Update a edge transcode worker
+ * Update an edge transcode worker
  *
  *
  * Required roles:
@@ -208,7 +208,7 @@ export const patchEdgeTranscodeWorkersByWorkerId = <ThrowOnError extends boolean
 });
 
 /**
- * Update a edge transcode worker
+ * Update an edge transcode worker
  *
  *
  * Required roles:
@@ -263,17 +263,17 @@ export const postKeyframesPlaylistsByPlaylistId = <ThrowOnError extends boolean 
 });
 
 /**
- * Enqueue enriched metadata filling for a single asset version
+ * Start a job that sends the assets matching a search for analysis
  *
  *
  * Required roles:
- * - can_trigger_metadata_ai_filling
- * - can_write_metadata_values
+ * - can_analyze_content
+ * - can_search
  *
  */
-export const postMetadataFillingAssetsByAssetIdVersionsByVersionId = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingAssetsByAssetIdVersionsByVersionIdData, ThrowOnError>): RequestResult<PostMetadataFillingAssetsByAssetIdVersionsByVersionIdResponses, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingAssetsByAssetIdVersionsByVersionIdResponses, PostMetadataFillingAssetsByAssetIdVersionsByVersionIdErrors, ThrowOnError>({
+export const postSearchCriteriaAnalyzeBulk = <ThrowOnError extends boolean = false>(options: Options<PostSearchCriteriaAnalyzeBulkData, ThrowOnError>): RequestResult<PostSearchCriteriaAnalyzeBulkResponses, PostSearchCriteriaAnalyzeBulkErrors, ThrowOnError> => (options.client ?? client).post<PostSearchCriteriaAnalyzeBulkResponses, PostSearchCriteriaAnalyzeBulkErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/assets/{asset_id}/versions/{version_id}/',
+    url: '/v1/search_criteria/analyze/bulk/',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -282,120 +282,22 @@ export const postMetadataFillingAssetsByAssetIdVersionsByVersionId = <ThrowOnErr
 });
 
 /**
- * Run bulk AI metadata filling
+ * Start a job that sends the assets matching a search to transcription service
  *
  *
  * Required roles:
- * - can_trigger_metadata_ai_filling
- * - can_write_metadata_values
+ * - can_transcribe_content
+ * - can_search
  *
  */
-export const postMetadataFillingBulk = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingBulkData, ThrowOnError>): RequestResult<PostMetadataFillingBulkResponses, PostMetadataFillingBulkErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingBulkResponses, PostMetadataFillingBulkErrors, ThrowOnError>({
+export const postSearchCriteriaTranscribeBulk = <ThrowOnError extends boolean = false>(options: Options<PostSearchCriteriaTranscribeBulkData, ThrowOnError>): RequestResult<PostSearchCriteriaTranscribeBulkResponses, PostSearchCriteriaTranscribeBulkErrors, ThrowOnError> => (options.client ?? client).post<PostSearchCriteriaTranscribeBulkResponses, PostSearchCriteriaTranscribeBulkErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/bulk/',
+    url: '/v1/search_criteria/transcribe/bulk/',
     ...options,
     headers: {
         'Content-Type': 'application/json',
         ...options.headers
     }
-});
-
-/**
- * Fetch the caller's PENDING_USER LLM proposal for an asset version
- *
- *
- * Required roles:
- * - can_read_metadata_values
- *
- */
-export const getMetadataFillingProposalsAssetsByAssetIdVersionsByVersionId = <ThrowOnError extends boolean = false>(options: Options<GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdData, ThrowOnError>): RequestResult<GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdResponses, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors, ThrowOnError> => (options.client ?? client).get<GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdResponses, GetMetadataFillingProposalsAssetsByAssetIdVersionsByVersionIdErrors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/proposals/assets/{asset_id}/versions/{version_id}/',
-    ...options
-});
-
-/**
- * Fetch the LLM-generated metadata proposal for a completed sub-job
- *
- *
- * Required roles:
- * - can_read_metadata_values
- *
- */
-export const getMetadataFillingProposalsByJobId = <ThrowOnError extends boolean = false>(options: Options<GetMetadataFillingProposalsByJobIdData, ThrowOnError>): RequestResult<GetMetadataFillingProposalsByJobIdResponses, GetMetadataFillingProposalsByJobIdErrors, ThrowOnError> => (options.client ?? client).get<GetMetadataFillingProposalsByJobIdResponses, GetMetadataFillingProposalsByJobIdErrors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/proposals/{job_id}/',
-    ...options
-});
-
-/**
- * Accept an AI metadata-filling proposal
- *
- *
- * Required roles:
- * - can_write_metadata_values
- *
- */
-export const postMetadataFillingProposalsByJobIdAccept = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByJobIdAcceptData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByJobIdAcceptResponses, PostMetadataFillingProposalsByJobIdAcceptErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByJobIdAcceptResponses, PostMetadataFillingProposalsByJobIdAcceptErrors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/proposals/{job_id}/accept/',
-    ...options
-});
-
-/**
- * Discard an AI metadata-filling proposal
- *
- *
- * Required roles:
- * - can_write_metadata_values
- *
- */
-export const postMetadataFillingProposalsByJobIdDiscard = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByJobIdDiscardData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByJobIdDiscardResponses, PostMetadataFillingProposalsByJobIdDiscardErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByJobIdDiscardResponses, PostMetadataFillingProposalsByJobIdDiscardErrors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/proposals/{job_id}/discard/',
-    ...options
-});
-
-/**
- * Regenerate an AI metadata-filling proposal
- *
- *
- * Required roles:
- * - can_write_metadata_values
- *
- */
-export const postMetadataFillingProposalsByJobIdRegenerate = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByJobIdRegenerateData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByJobIdRegenerateResponses, PostMetadataFillingProposalsByJobIdRegenerateErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByJobIdRegenerateResponses, PostMetadataFillingProposalsByJobIdRegenerateErrors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/proposals/{job_id}/regenerate/',
-    ...options
-});
-
-/**
- * Accept every pending AI metadata-filling proposal under a bulk job
- *
- * <br/>Each proposal's values are written to the asset through the job's metadata view before<br/>the proposal is accepted. Only the user who triggered the job may run this. A regenerated<br/>proposal belongs to a new standalone job and is not part of this review.<br/>Each proposal's values are written to the asset through the job's metadata view before<br/>the proposal is accepted. Only the user who triggered the job may run this. A regenerated<br/>proposal belongs to a new standalone job and is not part of this review.
- * Required roles:
- * - can_write_metadata_values
- *
- */
-export const postMetadataFillingProposalsByParentJobIdBulkAccept = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByParentJobIdBulkAcceptData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByParentJobIdBulkAcceptResponses, PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByParentJobIdBulkAcceptResponses, PostMetadataFillingProposalsByParentJobIdBulkAcceptErrors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/proposals/{parent_job_id}/bulk/accept/',
-    ...options
-});
-
-/**
- * Discard every pending AI metadata-filling proposal under a bulk job
- *
- * <br/>Only the user who triggered the job may run this. A regenerated proposal belongs to a<br/>new standalone job and is not part of this review.<br/>Only the user who triggered the job may run this. A regenerated proposal belongs to a<br/>new standalone job and is not part of this review.
- * Required roles:
- * - can_write_metadata_values
- *
- */
-export const postMetadataFillingProposalsByParentJobIdBulkDiscard = <ThrowOnError extends boolean = false>(options: Options<PostMetadataFillingProposalsByParentJobIdBulkDiscardData, ThrowOnError>): RequestResult<PostMetadataFillingProposalsByParentJobIdBulkDiscardResponses, PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors, ThrowOnError> => (options.client ?? client).post<PostMetadataFillingProposalsByParentJobIdBulkDiscardResponses, PostMetadataFillingProposalsByParentJobIdBulkDiscardErrors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/metadata_filling/proposals/{parent_job_id}/bulk/discard/',
-    ...options
 });
 
 /**
@@ -417,7 +319,7 @@ export const deleteStoragesByStorageId = <ThrowOnError extends boolean = false>(
 });
 
 /**
- * Get a edge transcode jobs from the job queue
+ * Get edge transcode jobs from the job queue
  *
  *
  * Required roles:
@@ -654,5 +556,23 @@ export const postTranscribeBulk = <ThrowOnError extends boolean = false>(options
     headers: {
         'Content-Type': 'application/json',
         ...options.headers
+    }
+});
+
+/**
+ * Starts a new transcode.
+ *
+ *
+ * Required roles:
+ * - can_write_transcode_jobs
+ *
+ */
+export const postTranscode1 = <ThrowOnError extends boolean = false>(options?: Options<PostTranscode1Data, ThrowOnError>): RequestResult<PostTranscode1Responses, PostTranscode1Errors, ThrowOnError> => (options?.client ?? client).post<PostTranscode1Responses, PostTranscode1Errors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/transcode/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
     }
 });

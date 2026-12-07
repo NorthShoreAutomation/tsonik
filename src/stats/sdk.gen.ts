@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from '../_base/client/index.js';
-import type { DeleteBillingBySystemDomainIdByBillingIdData, DeleteBillingBySystemDomainIdByBillingIdErrors, DeleteBillingBySystemDomainIdByBillingIdResponses, DeleteBillingCustomerCardData, DeleteBillingCustomerCardErrors, DeleteBillingCustomerCardResponses, DeleteBillingExpirationBySystemDomainIdByBillingIdData, DeleteBillingExpirationBySystemDomainIdByBillingIdErrors, DeleteBillingExpirationBySystemDomainIdByBillingIdResponses, DeleteBillingPriceListsByNameByCurrencyData, DeleteBillingPriceListsByNameByCurrencyErrors, DeleteBillingPriceListsByNameByCurrencyResponses, DeleteSystemLogsRecipientsByLogsRecipientIdData, DeleteSystemLogsRecipientsByLogsRecipientIdErrors, DeleteSystemLogsRecipientsByLogsRecipientIdResponses, GetAssetsByByPeriodData, GetAssetsByByPeriodErrors, GetAssetsByByPeriodResponses, GetAutomationsUsageByDayData, GetAutomationsUsageByDayErrors, GetAutomationsUsageByDayResponses, GetBillingChargesByChargeIdReceiptUrlData, GetBillingChargesByChargeIdReceiptUrlErrors, GetBillingChargesByChargeIdReceiptUrlResponses, GetBillingCreditsPriceData, GetBillingCreditsPriceErrors, GetBillingCreditsPriceResponses, GetBillingCustomerData, GetBillingCustomerErrors, GetBillingCustomerResponses, GetBillingData, GetBillingErrors, GetBillingExpirationData, GetBillingExpirationErrors, GetBillingExpirationResponses, GetBillingInvoicesData, GetBillingInvoicesErrors, GetBillingInvoicesResponses, GetBillingPriceListsByNameByCurrencyData, GetBillingPriceListsByNameByCurrencyErrors, GetBillingPriceListsByNameByCurrencyResponses, GetBillingPriceListsData, GetBillingPriceListsErrors, GetBillingPriceListsResponses, GetBillingRecipientsData, GetBillingRecipientsErrors, GetBillingRecipientsResponses, GetBillingResponses, GetBillingSettingsData, GetBillingSettingsErrors, GetBillingSettingsResponses, GetBillingStatusData, GetBillingStatusErrors, GetBillingStatusResponses, GetCollectionsByByPeriodData, GetCollectionsByByPeriodErrors, GetCollectionsByByPeriodResponses, GetCurrentUsageData, GetCurrentUsageErrors, GetCurrentUsageResponses, GetIdByObjectIdInfoData, GetIdByObjectIdInfoErrors, GetIdByObjectIdInfoResponses, GetOrdwayBillingCustomerData, GetOrdwayBillingCustomerErrors, GetOrdwayBillingCustomerResponses, GetOrdwayBillingData, GetOrdwayBillingErrors, GetOrdwayBillingInvoicesData, GetOrdwayBillingInvoicesErrors, GetOrdwayBillingInvoicesResponses, GetOrdwayBillingResponses, GetPaygoCostsData, GetPaygoCostsErrors, GetPaygoCostsResponses, GetStorageAccessByByPeriodData, GetStorageAccessByByPeriodErrors, GetStorageAccessByByPeriodResponses, GetStorageUsageByByPeriodData, GetStorageUsageByByPeriodErrors, GetStorageUsageByByPeriodResponses, GetSystemLogsRecipientsByLogsRecipientIdData, GetSystemLogsRecipientsByLogsRecipientIdErrors, GetSystemLogsRecipientsByLogsRecipientIdResponses, GetSystemLogsRecipientsData, GetSystemLogsRecipientsErrors, GetSystemLogsRecipientsResponses, GetTranscoderUsageByByPeriodData, GetTranscoderUsageByByPeriodErrors, GetTranscoderUsageByByPeriodResponses, GetUserAuditByByPeriodData, GetUserAuditByByPeriodErrors, GetUserAuditByByPeriodResponses, GetUserLicensedByData, GetUserLicensedByErrors, GetUserLicensedByResponses, PatchSystemLogsRecipientsByLogsRecipientIdData, PatchSystemLogsRecipientsByLogsRecipientIdErrors, PatchSystemLogsRecipientsByLogsRecipientIdResponses, PostAssetsData, PostAssetsErrors, PostAssetsResponses, PostBillingCreditsData, PostBillingCreditsErrors, PostBillingCreditsResponses, PostBillingCreditsVerifyData, PostBillingCreditsVerifyErrors, PostBillingCreditsVerifyResponses, PostBillingCustomerCardData, PostBillingCustomerCardErrors, PostBillingCustomerCardResponses, PostBillingCustomerData, PostBillingCustomerErrors, PostBillingCustomerResponses, PostBillingData, PostBillingErrors, PostBillingResponses, PostSystemLogsRecipientsByLogsRecipientIdData, PostSystemLogsRecipientsByLogsRecipientIdErrors, PostSystemLogsRecipientsByLogsRecipientIdResponses, PostSystemLogsRecipientsData, PostSystemLogsRecipientsErrors, PostSystemLogsRecipientsResponses, PutBillingExpirationBySystemDomainIdByBillingIdData, PutBillingExpirationBySystemDomainIdByBillingIdErrors, PutBillingExpirationBySystemDomainIdByBillingIdResponses, PutBillingPriceListsData, PutBillingPriceListsErrors, PutBillingPriceListsResponses, PutBillingRecipientsData, PutBillingRecipientsErrors, PutBillingRecipientsResponses, PutBillingSettingsData, PutBillingSettingsErrors, PutBillingSettingsResponses, PutSystemLogsRecipientsByLogsRecipientIdData, PutSystemLogsRecipientsByLogsRecipientIdErrors, PutSystemLogsRecipientsByLogsRecipientIdResponses } from './types.gen.js';
+import type { DeleteBillingBySystemDomainIdByBillingIdData, DeleteBillingBySystemDomainIdByBillingIdErrors, DeleteBillingBySystemDomainIdByBillingIdResponses, DeleteBillingCustomerCardData, DeleteBillingCustomerCardErrors, DeleteBillingCustomerCardResponses, DeleteBillingExpirationBySystemDomainIdByBillingIdData, DeleteBillingExpirationBySystemDomainIdByBillingIdErrors, DeleteBillingExpirationBySystemDomainIdByBillingIdResponses, DeleteBillingPriceListsByNameByCurrencyData, DeleteBillingPriceListsByNameByCurrencyErrors, DeleteBillingPriceListsByNameByCurrencyResponses, DeleteSystemLogsRecipientsByLogsRecipientIdData, DeleteSystemLogsRecipientsByLogsRecipientIdErrors, DeleteSystemLogsRecipientsByLogsRecipientIdResponses, GetAssetsByByPeriodData, GetAssetsByByPeriodErrors, GetAssetsByByPeriodResponses, GetAutomationsUsageByDayData, GetAutomationsUsageByDayErrors, GetAutomationsUsageByDayResponses, GetBillingChargesByChargeIdReceiptUrlData, GetBillingChargesByChargeIdReceiptUrlErrors, GetBillingChargesByChargeIdReceiptUrlResponses, GetBillingCreditsPriceData, GetBillingCreditsPriceErrors, GetBillingCreditsPriceResponses, GetBillingCustomerData, GetBillingCustomerErrors, GetBillingCustomerResponses, GetBillingData, GetBillingErrors, GetBillingExpirationData, GetBillingExpirationErrors, GetBillingExpirationResponses, GetBillingInvoicesData, GetBillingInvoicesErrors, GetBillingInvoicesResponses, GetBillingPriceListsByNameByCurrencyData, GetBillingPriceListsByNameByCurrencyErrors, GetBillingPriceListsByNameByCurrencyResponses, GetBillingPriceListsData, GetBillingPriceListsErrors, GetBillingPriceListsResponses, GetBillingRecipientsData, GetBillingRecipientsErrors, GetBillingRecipientsResponses, GetBillingResponses, GetBillingSettingsData, GetBillingSettingsErrors, GetBillingSettingsResponses, GetBillingStatusData, GetBillingStatusErrors, GetBillingStatusResponses, GetCollectionsByByPeriodData, GetCollectionsByByPeriodErrors, GetCollectionsByByPeriodResponses, GetCurrentUsageData, GetCurrentUsageErrors, GetCurrentUsageResponses, GetIdByObjectIdInfoData, GetIdByObjectIdInfoErrors, GetIdByObjectIdInfoResponses, GetOrdwayBillingCustomerData, GetOrdwayBillingCustomerErrors, GetOrdwayBillingCustomerResponses, GetOrdwayBillingData, GetOrdwayBillingErrors, GetOrdwayBillingInvoicesData, GetOrdwayBillingInvoicesErrors, GetOrdwayBillingInvoicesResponses, GetOrdwayBillingResponses, GetPaygoCostsData, GetPaygoCostsErrors, GetPaygoCostsResponses, GetPingData, GetPingResponses, GetPrometheusApiFormatQueryData, GetPrometheusApiFormatQueryErrors, GetPrometheusApiFormatQueryResponses, GetPrometheusApiLabelByNameValuesData, GetPrometheusApiLabelByNameValuesErrors, GetPrometheusApiLabelByNameValuesResponses, GetPrometheusApiLabelsData, GetPrometheusApiLabelsErrors, GetPrometheusApiLabelsResponses, GetPrometheusApiQueryData, GetPrometheusApiQueryErrors, GetPrometheusApiQueryRangeData, GetPrometheusApiQueryRangeErrors, GetPrometheusApiQueryRangeResponses, GetPrometheusApiQueryResponses, GetPrometheusApiSeriesData, GetPrometheusApiSeriesErrors, GetPrometheusApiSeriesResponses, GetStorageAccessByByPeriodData, GetStorageAccessByByPeriodErrors, GetStorageAccessByByPeriodResponses, GetStorageUsageByByPeriodData, GetStorageUsageByByPeriodErrors, GetStorageUsageByByPeriodResponses, GetSystemLogsRecipientsByLogsRecipientIdData, GetSystemLogsRecipientsByLogsRecipientIdErrors, GetSystemLogsRecipientsByLogsRecipientIdResponses, GetSystemLogsRecipientsData, GetSystemLogsRecipientsErrors, GetSystemLogsRecipientsResponses, GetTranscoderUsageByByPeriodData, GetTranscoderUsageByByPeriodErrors, GetTranscoderUsageByByPeriodResponses, GetUserAuditByByPeriodData, GetUserAuditByByPeriodErrors, GetUserAuditByByPeriodResponses, GetUserLicensedByData, GetUserLicensedByErrors, GetUserLicensedByResponses, PatchSystemLogsRecipientsByLogsRecipientIdData, PatchSystemLogsRecipientsByLogsRecipientIdErrors, PatchSystemLogsRecipientsByLogsRecipientIdResponses, PostAssetsData, PostAssetsErrors, PostAssetsResponses, PostBillingCreditsData, PostBillingCreditsErrors, PostBillingCreditsResponses, PostBillingCreditsVerifyData, PostBillingCreditsVerifyErrors, PostBillingCreditsVerifyResponses, PostBillingCustomerCardData, PostBillingCustomerCardErrors, PostBillingCustomerCardResponses, PostBillingCustomerData, PostBillingCustomerErrors, PostBillingCustomerResponses, PostBillingData, PostBillingErrors, PostBillingResponses, PostPrometheusApiFormatQueryData, PostPrometheusApiFormatQueryErrors, PostPrometheusApiFormatQueryResponses, PostPrometheusApiLabelByNameValuesData, PostPrometheusApiLabelByNameValuesErrors, PostPrometheusApiLabelByNameValuesResponses, PostPrometheusApiLabelsData, PostPrometheusApiLabelsErrors, PostPrometheusApiLabelsResponses, PostPrometheusApiQueryData, PostPrometheusApiQueryErrors, PostPrometheusApiQueryRangeData, PostPrometheusApiQueryRangeErrors, PostPrometheusApiQueryRangeResponses, PostPrometheusApiQueryResponses, PostPrometheusApiSeriesData, PostPrometheusApiSeriesErrors, PostPrometheusApiSeriesResponses, PostSystemLogsRecipientsByLogsRecipientIdData, PostSystemLogsRecipientsByLogsRecipientIdErrors, PostSystemLogsRecipientsByLogsRecipientIdResponses, PostSystemLogsRecipientsData, PostSystemLogsRecipientsErrors, PostSystemLogsRecipientsResponses, PutBillingExpirationBySystemDomainIdByBillingIdData, PutBillingExpirationBySystemDomainIdByBillingIdErrors, PutBillingExpirationBySystemDomainIdByBillingIdResponses, PutBillingPriceListsData, PutBillingPriceListsErrors, PutBillingPriceListsResponses, PutBillingRecipientsData, PutBillingRecipientsErrors, PutBillingRecipientsResponses, PutBillingSettingsData, PutBillingSettingsErrors, PutBillingSettingsResponses, PutSystemLogsRecipientsByLogsRecipientIdData, PutSystemLogsRecipientsByLogsRecipientIdErrors, PutSystemLogsRecipientsByLogsRecipientIdResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -76,7 +76,7 @@ export const getBilling = <ThrowOnError extends boolean = false>(options?: Optio
 });
 
 /**
- * Updates Billing (Requires super admin access).
+ * Creates a billing record (Requires super admin access).
  */
 export const postBilling = <ThrowOnError extends boolean = false>(options: Options<PostBillingData, ThrowOnError>): RequestResult<PostBillingResponses, PostBillingErrors, ThrowOnError> => (options.client ?? client).post<PostBillingResponses, PostBillingErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
@@ -185,7 +185,7 @@ export const postBillingCustomer = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * Creates billing customer card
+ * Deletes billing customer card
  *
  *
  * Required roles:
@@ -271,7 +271,7 @@ export const getBillingPriceListsByNameByCurrency = <ThrowOnError extends boolea
 });
 
 /**
- * Updates Billing Recipients
+ * Returns Billing Recipients
  *
  *
  * Required roles:
@@ -303,7 +303,7 @@ export const putBillingRecipients = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
- * Updates Billing Settings
+ * Returns Billing Settings
  *
  *
  * Required roles:
@@ -658,5 +658,208 @@ export const getUserAuditByByPeriod = <ThrowOnError extends boolean = false>(opt
 export const getUserLicensedBy = <ThrowOnError extends boolean = false>(options?: Options<GetUserLicensedByData, ThrowOnError>): RequestResult<GetUserLicensedByResponses, GetUserLicensedByErrors, ThrowOnError> => (options?.client ?? client).get<GetUserLicensedByResponses, GetUserLicensedByErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
     url: '/v1/user/licensed/by/',
+    ...options
+});
+
+/**
+ * Routing health check
+ *
+ * Lightweight endpoint to verify gateway routing to stats-v2.
+ */
+export const getPing = <ThrowOnError extends boolean = false>(options?: Options<GetPingData, ThrowOnError>): RequestResult<GetPingResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetPingResponses, unknown, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/ping/',
+    ...options
+});
+
+/**
+ * Pretty-print a PromQL expression
+ *
+ * Prometheus `/api/v1/format_query`. Validates and formats the expression; it reads no series data.
+ *
+ * Example: `query=sum by (asset_type) (iconik_assets_total)`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const getPrometheusApiFormatQuery = <ThrowOnError extends boolean = false>(options: Options<GetPrometheusApiFormatQueryData, ThrowOnError>): RequestResult<GetPrometheusApiFormatQueryResponses, GetPrometheusApiFormatQueryErrors, ThrowOnError> => (options.client ?? client).get<GetPrometheusApiFormatQueryResponses, GetPrometheusApiFormatQueryErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/format_query',
+    ...options
+});
+
+/**
+ * Pretty-print a PromQL expression
+ *
+ * Prometheus `/api/v1/format_query`. Validates and formats the expression; it reads no series data.
+ *
+ * Example: `query=sum by (asset_type) (iconik_assets_total)`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const postPrometheusApiFormatQuery = <ThrowOnError extends boolean = false>(options: Options<PostPrometheusApiFormatQueryData, ThrowOnError>): RequestResult<PostPrometheusApiFormatQueryResponses, PostPrometheusApiFormatQueryErrors, ThrowOnError> => (options.client ?? client).post<PostPrometheusApiFormatQueryResponses, PostPrometheusApiFormatQueryErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/format_query',
+    ...options
+});
+
+/**
+ * Values of one label
+ *
+ * Prometheus `/api/v1/label/<name>/values`, scoped to the caller's domain.
+ *
+ * Example: `/api/v1/label/asset_type/values?match[]=iconik_assets_total`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const getPrometheusApiLabelByNameValues = <ThrowOnError extends boolean = false>(options: Options<GetPrometheusApiLabelByNameValuesData, ThrowOnError>): RequestResult<GetPrometheusApiLabelByNameValuesResponses, GetPrometheusApiLabelByNameValuesErrors, ThrowOnError> => (options.client ?? client).get<GetPrometheusApiLabelByNameValuesResponses, GetPrometheusApiLabelByNameValuesErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/label/{name}/values',
+    ...options
+});
+
+/**
+ * Values of one label
+ *
+ * Prometheus `/api/v1/label/<name>/values`, scoped to the caller's domain.
+ *
+ * Example: `/api/v1/label/asset_type/values?match[]=iconik_assets_total`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const postPrometheusApiLabelByNameValues = <ThrowOnError extends boolean = false>(options: Options<PostPrometheusApiLabelByNameValuesData, ThrowOnError>): RequestResult<PostPrometheusApiLabelByNameValuesResponses, PostPrometheusApiLabelByNameValuesErrors, ThrowOnError> => (options.client ?? client).post<PostPrometheusApiLabelByNameValuesResponses, PostPrometheusApiLabelByNameValuesErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/label/{name}/values',
+    ...options
+});
+
+/**
+ * Label names
+ *
+ * Prometheus `/api/v1/labels`, scoped to the caller's domain. With no `match[]` a bare domain selector is used, so only the caller's own labels are returned.
+ *
+ * Example: `match[]=iconik_assets_total`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const getPrometheusApiLabels = <ThrowOnError extends boolean = false>(options?: Options<GetPrometheusApiLabelsData, ThrowOnError>): RequestResult<GetPrometheusApiLabelsResponses, GetPrometheusApiLabelsErrors, ThrowOnError> => (options?.client ?? client).get<GetPrometheusApiLabelsResponses, GetPrometheusApiLabelsErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/labels',
+    ...options
+});
+
+/**
+ * Label names
+ *
+ * Prometheus `/api/v1/labels`, scoped to the caller's domain. With no `match[]` a bare domain selector is used, so only the caller's own labels are returned.
+ *
+ * Example: `match[]=iconik_assets_total`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const postPrometheusApiLabels = <ThrowOnError extends boolean = false>(options?: Options<PostPrometheusApiLabelsData, ThrowOnError>): RequestResult<PostPrometheusApiLabelsResponses, PostPrometheusApiLabelsErrors, ThrowOnError> => (options?.client ?? client).post<PostPrometheusApiLabelsResponses, PostPrometheusApiLabelsErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/labels',
+    ...options
+});
+
+/**
+ * Instant query
+ *
+ * Prometheus `/api/v1/query`, scoped to the caller's domain.
+ *
+ * Example: `query=sum by (asset_type) (iconik_assets_total)`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const getPrometheusApiQuery = <ThrowOnError extends boolean = false>(options: Options<GetPrometheusApiQueryData, ThrowOnError>): RequestResult<GetPrometheusApiQueryResponses, GetPrometheusApiQueryErrors, ThrowOnError> => (options.client ?? client).get<GetPrometheusApiQueryResponses, GetPrometheusApiQueryErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/query',
+    ...options
+});
+
+/**
+ * Instant query
+ *
+ * Prometheus `/api/v1/query`, scoped to the caller's domain.
+ *
+ * Example: `query=sum by (asset_type) (iconik_assets_total)`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const postPrometheusApiQuery = <ThrowOnError extends boolean = false>(options: Options<PostPrometheusApiQueryData, ThrowOnError>): RequestResult<PostPrometheusApiQueryResponses, PostPrometheusApiQueryErrors, ThrowOnError> => (options.client ?? client).post<PostPrometheusApiQueryResponses, PostPrometheusApiQueryErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/query',
+    ...options
+});
+
+/**
+ * Range query
+ *
+ * Prometheus `/api/v1/query_range`, scoped to the caller's domain. The number of points (`(end-start)/step`) and the lookback window are capped.
+ *
+ * Example: `query=sum(rate(iconik_assets_created_total[1d]))&step=1d`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const getPrometheusApiQueryRange = <ThrowOnError extends boolean = false>(options: Options<GetPrometheusApiQueryRangeData, ThrowOnError>): RequestResult<GetPrometheusApiQueryRangeResponses, GetPrometheusApiQueryRangeErrors, ThrowOnError> => (options.client ?? client).get<GetPrometheusApiQueryRangeResponses, GetPrometheusApiQueryRangeErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/query_range',
+    ...options
+});
+
+/**
+ * Range query
+ *
+ * Prometheus `/api/v1/query_range`, scoped to the caller's domain. The number of points (`(end-start)/step`) and the lookback window are capped.
+ *
+ * Example: `query=sum(rate(iconik_assets_created_total[1d]))&step=1d`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const postPrometheusApiQueryRange = <ThrowOnError extends boolean = false>(options: Options<PostPrometheusApiQueryRangeData, ThrowOnError>): RequestResult<PostPrometheusApiQueryRangeResponses, PostPrometheusApiQueryRangeErrors, ThrowOnError> => (options.client ?? client).post<PostPrometheusApiQueryRangeResponses, PostPrometheusApiQueryRangeErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/query_range',
+    ...options
+});
+
+/**
+ * Series matching a selector
+ *
+ * Prometheus `/api/v1/series`, scoped to the caller's domain.
+ *
+ * Example: `match[]={__name__=~"iconik_.+"}`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const getPrometheusApiSeries = <ThrowOnError extends boolean = false>(options: Options<GetPrometheusApiSeriesData, ThrowOnError>): RequestResult<GetPrometheusApiSeriesResponses, GetPrometheusApiSeriesErrors, ThrowOnError> => (options.client ?? client).get<GetPrometheusApiSeriesResponses, GetPrometheusApiSeriesErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/series',
+    ...options
+});
+
+/**
+ * Series matching a selector
+ *
+ * Prometheus `/api/v1/series`, scoped to the caller's domain.
+ *
+ * Example: `match[]={__name__=~"iconik_.+"}`
+ *
+ * Required roles:
+ * - can_read_insights
+ */
+export const postPrometheusApiSeries = <ThrowOnError extends boolean = false>(options: Options<PostPrometheusApiSeriesData, ThrowOnError>): RequestResult<PostPrometheusApiSeriesResponses, PostPrometheusApiSeriesErrors, ThrowOnError> => (options.client ?? client).post<PostPrometheusApiSeriesResponses, PostPrometheusApiSeriesErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/prometheus/api/v1/series',
     ...options
 });

@@ -709,7 +709,7 @@ export const getUsersCurrentRoles = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
- * Delete totp confguration
+ * Delete totp configuration
  */
 export const deleteUsersCurrentTotpConfigure = <ThrowOnError extends boolean = false>(options: Options<DeleteUsersCurrentTotpConfigureData, ThrowOnError>): RequestResult<DeleteUsersCurrentTotpConfigureResponses, DeleteUsersCurrentTotpConfigureErrors, ThrowOnError> => (options.client ?? client).delete<DeleteUsersCurrentTotpConfigureResponses, DeleteUsersCurrentTotpConfigureErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
@@ -951,7 +951,7 @@ export const getUsersByUserIdRoles = <ThrowOnError extends boolean = false>(opti
 });
 
 /**
- * Returns user roles by user_id
+ * Check if a user has a particular role
  *
  *
  * Required roles:

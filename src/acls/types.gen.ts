@@ -233,6 +233,20 @@ export type ReindexPropagatingAclSchema = {
     sync_to_another_dc?: boolean | null;
 };
 
+export type SearchCreateBulkAclsSchema = {
+    group_ids?: Array<string> | null;
+    include_assets: boolean;
+    include_collections: boolean;
+    mode?: unknown;
+    permissions: Array<string>;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+    user_ids?: Array<string> | null;
+};
+
+export type SearchCreateBulkAclsSchemaMode = 'APPEND' | 'OVERWRITE';
+
 export type ShareAclSchema = {
     readonly date_created?: string | null;
     readonly date_modified?: string | null;
@@ -412,6 +426,18 @@ export type PropagatingGroupAclSchemaWritable = {
     permissions: Array<string>;
 };
 
+export type SearchCreateBulkAclsSchemaWritable = {
+    group_ids?: Array<string> | null;
+    include_assets: boolean;
+    include_collections: boolean;
+    mode?: SearchCreateBulkAclsSchemaMode | null;
+    permissions: Array<string>;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+    user_ids?: Array<string> | null;
+};
+
 export type ShareAclSchemaWritable = {
     permissions: Array<string>;
 };
@@ -471,12 +497,53 @@ export type PostAclError = PostAclErrors[keyof PostAclErrors];
 
 export type PostAclResponses = {
     /**
-     * Returns empty dict if object has permission
+     * Returns a dict with two lists `access_granted` and `access_denied` object keys
      */
     200: BulkAclSchema;
 };
 
 export type PostAclResponse = PostAclResponses[keyof PostAclResponses];
+
+export type PutAclSearchCriteriaContentData = {
+    /**
+     * body
+     */
+    body: SearchCreateBulkAclsSchemaWritable;
+    path?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
+    url: '/v1/acl/search_criteria/content/';
+};
+
+export type PutAclSearchCriteriaContentErrors = {
+    /**
+     * Bad request, or the search has no results or too many results
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutAclSearchCriteriaContentError = PutAclSearchCriteriaContentErrors[keyof PutAclSearchCriteriaContentErrors];
+
+export type PutAclSearchCriteriaContentResponses = {
+    /**
+     * ACL update job was started
+     */
+    202: unknown;
+};
 
 export type GetAclTemplatesData = {
     body?: never;
@@ -780,7 +847,12 @@ export type DeleteAclByObjectTypeData = {
     path: {
         object_type: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/acl/{object_type}/';
 };
 
@@ -824,7 +896,12 @@ export type PutAclByObjectTypeData = {
     path: {
         object_type: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/acl/{object_type}/';
 };
 
@@ -837,6 +914,10 @@ export type PutAclByObjectTypeErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * User does not have permission to write ACL templates
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -864,7 +945,12 @@ export type PutAclByObjectTypeBulkData = {
     path: {
         object_type: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/acl/{object_type}/bulk/';
 };
 
@@ -904,7 +990,12 @@ export type DeleteAclByObjectTypeContentData = {
     path: {
         object_type: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/acl/{object_type}/content/';
 };
 
@@ -918,6 +1009,10 @@ export type DeleteAclByObjectTypeContentErrors = {
      */
     401: unknown;
     /**
+     * Invalid object type
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -929,9 +1024,9 @@ export type DeleteAclByObjectTypeContentError = DeleteAclByObjectTypeContentErro
 
 export type DeleteAclByObjectTypeContentResponses = {
     /**
-     * Returns the deleted objects
+     * ACL delete job was started
      */
-    200: unknown;
+    202: unknown;
     /**
      * No Content
      */
@@ -948,7 +1043,12 @@ export type PutAclByObjectTypeContentData = {
     path: {
         object_type: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/acl/{object_type}/content/';
 };
 
@@ -977,7 +1077,7 @@ export type PutAclByObjectTypeContentError = PutAclByObjectTypeContentErrors[key
 
 export type PutAclByObjectTypeContentResponses = {
     /**
-     * Returns the updated objects
+     * ACL update job was started
      */
     202: unknown;
 };
@@ -1156,7 +1256,12 @@ export type DeleteGroupsByGroupIdAclByObjectTypeByObjectKeyData = {
         object_type: string;
         object_key: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/groups/{group_id}/acl/{object_type}/{object_key}/';
 };
 
@@ -1205,6 +1310,10 @@ export type GetGroupsByGroupIdAclByObjectTypeByObjectKeyData = {
 
 export type GetGroupsByGroupIdAclByObjectTypeByObjectKeyErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -1241,7 +1350,12 @@ export type PutGroupsByGroupIdAclByObjectTypeByObjectKeyData = {
         object_type: string;
         object_key: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/groups/{group_id}/acl/{object_type}/{object_key}/';
 };
 
@@ -1318,7 +1432,7 @@ export type GetGroupsByGroupIdAclByObjectTypeByObjectKeyByPermissionError = GetG
 
 export type GetGroupsByGroupIdAclByObjectTypeByObjectKeyByPermissionResponses = {
     /**
-     * Returns an empty body
+     * Returns an empty JSON object
      */
     200: unknown;
 };
@@ -1370,7 +1484,12 @@ export type PutSharesByShareIdAclByObjectTypeData = {
         share_id: string;
         object_type: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/shares/{share_id}/acl/{object_type}/';
 };
 
@@ -1409,7 +1528,12 @@ export type DeleteSharesByShareIdAclByObjectTypeByObjectKeyData = {
         object_type: string;
         object_key: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/shares/{share_id}/acl/{object_type}/{object_key}/';
 };
 
@@ -1466,6 +1590,10 @@ export type GetSharesByShareIdAclByObjectTypeByObjectKeyErrors = {
      */
     401: unknown;
     /**
+     * Share doesn't have permissions
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1494,7 +1622,12 @@ export type PostSharesByShareIdAclByObjectTypeByObjectKeyData = {
         object_type: string;
         object_key: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/shares/{share_id}/acl/{object_type}/{object_key}/';
 };
 
@@ -1536,7 +1669,12 @@ export type PutSharesByShareIdAclByObjectTypeByObjectKeyData = {
         object_type: string;
         object_key: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/shares/{share_id}/acl/{object_type}/{object_key}/';
 };
 
@@ -1609,7 +1747,7 @@ export type GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionError = GetS
 
 export type GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionResponses = {
     /**
-     * Returns an empty body
+     * Returns an empty JSON object
      */
     200: unknown;
 };
@@ -1621,7 +1759,12 @@ export type DeleteUsersByUserIdAclByObjectTypeByObjectKeyData = {
         object_type: string;
         object_key: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/users/{user_id}/acl/{object_type}/{object_key}/';
 };
 
@@ -1678,6 +1821,10 @@ export type GetUsersByUserIdAclByObjectTypeByObjectKeyErrors = {
      */
     401: unknown;
     /**
+     * User doesn't have permissions
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1706,7 +1853,12 @@ export type PutUsersByUserIdAclByObjectTypeByObjectKeyData = {
         object_type: string;
         object_key: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Do not trigger search reindexing of the affected objects
+         */
+        ignore_reindexing?: boolean;
+    };
     url: '/v1/users/{user_id}/acl/{object_type}/{object_key}/';
 };
 
@@ -1783,9 +1935,7 @@ export type GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionError = GetUse
 
 export type GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponses = {
     /**
-     * Returns a acl
+     * Returns an empty JSON object
      */
-    200: UserAclSchema;
+    200: unknown;
 };
-
-export type GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponse = GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponses[keyof GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponses];

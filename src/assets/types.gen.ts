@@ -411,6 +411,17 @@ export type AssetPersonChangeSchema = {
     version_id: string;
 };
 
+export type AssetPortalsQueryParamsSchema = {
+    /**
+     * Which page number to fetch
+     */
+    page?: number | null;
+    /**
+     * The number of items for each page
+     */
+    per_page?: number | null;
+};
+
 export type AssetPostCreate = {
     analyze_status?: AssetPostCreateAnalyzeStatus | null;
     archive_status?: AssetPostCreateArchiveStatus | null;
@@ -452,6 +463,9 @@ export type AssetPostCreate = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostCreatePublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostCreateStatus | null;
@@ -514,6 +528,9 @@ export type AssetPostCreateSchema = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostCreateSchemaPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostCreateSchemaStatus | null;
@@ -583,6 +600,9 @@ export type AssetPostEdit = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostEditPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostEditStatus | null;
@@ -644,6 +664,9 @@ export type AssetPostEditSchema = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostEditSchemaPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostEditSchemaStatus | null;
@@ -739,6 +762,9 @@ export type AssetPostElastic = {
         [key: string]: unknown;
     }> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostElasticPublicationStatus | null;
     readonly relations?: Array<RelationElastic> | null;
     site_name?: string | null;
@@ -829,6 +855,9 @@ export type AssetPostElasticSchema = {
         [key: string]: unknown;
     }> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostElasticSchemaPublicationStatus | null;
     readonly relations?: Array<RelationElastic> | null;
     site_name?: string | null;
@@ -902,6 +931,9 @@ export type AssetPostSchema = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostSchemaPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostSchemaStatus | null;
@@ -1359,6 +1391,7 @@ export type BulkShareCreateSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -1378,9 +1411,14 @@ export type BulkShareCreateSchema = {
     readonly owner_id?: string | null;
     password?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: BulkShareCreateSchemaScheduleStatus | null;
     share_by_url?: boolean | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     system_domain_id?: string | null;
     title: string;
     upload_storage_id?: string | null;
@@ -1393,6 +1431,11 @@ export type BulkShareCreateSchema = {
 export type BulkShareCreateSchemaDrm = 'none' | 'standard';
 
 export type BulkShareCreateSchemaObjectType = 'assets';
+
+/**
+ * Derived from starts and expires
+ */
+export type BulkShareCreateSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
 
 /**
  * Watermark settings for the share
@@ -1678,7 +1721,7 @@ export type CollectionsSchema = {
 export type CreateAssetVersionFromAssetSchema = {
     copy_previous_version_persons?: boolean | null;
     copy_previous_version_segments?: boolean | null;
-    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
+    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
     source_metadata_asset_id?: string | null;
     readonly system_domain_id?: string | null;
 };
@@ -1687,7 +1730,7 @@ export type CreateAssetVersionFromVersionSchema = {
     copy_previous_version_persons?: boolean | null;
     copy_previous_version_segments?: boolean | null;
     exclude_format_ids?: Array<string> | null;
-    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
+    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
     source_metadata_asset_id?: string | null;
     readonly system_domain_id?: string | null;
 };
@@ -1696,7 +1739,7 @@ export type CreateAssetVersionSchema = {
     copy_metadata?: boolean | null;
     copy_persons?: boolean | null;
     copy_segments?: boolean | null;
-    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
+    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
     source_version_id?: string | null;
     readonly system_domain_id?: string | null;
 };
@@ -1737,6 +1780,7 @@ export type CreatePublicationJobSchema = {
      * Schedule publishing at this date/time instead of immediately. Naive values are interpreted as UTC.
      */
     publish_at_time?: string | null;
+    request_analytics?: RequestAnalytics | null;
     /**
      * Whether to immediately create a draft clip for this asset without waiting for ingestion. The clip is created right away and appears in clip management like any other clip, while the media is ingested in the background. This lets the asset be opened/edited before the media is available. This is mutually exclusive with publishing the clip when done.
      */
@@ -1902,7 +1946,18 @@ export type DeleteSegmentsSchema = {
     version_id?: string | null;
 };
 
-export type DeleteSegmentsSchemaSegmentType = 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+export type DeleteSegmentsSchemaSegmentType = 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+
+export type DestinationAccountItemSchema = {
+    label?: string | null;
+    picture?: string | null;
+    type?: string | null;
+    value?: string | null;
+};
+
+export type DestinationAccountItemsSchema = {
+    readonly objects?: Array<DestinationAccountItemSchema> | null;
+};
 
 export type DestinationItemSchema = {
     label?: string | null;
@@ -1979,8 +2034,9 @@ export type EditAssetSegment = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -2031,8 +2087,9 @@ export type EditAssetSegmentSchema = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -2161,8 +2218,9 @@ export type EditSegmentForBulk = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -2213,8 +2271,9 @@ export type EditSegmentForBulkSchema = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -2270,8 +2329,9 @@ export type EditSegmentSchema = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -2356,6 +2416,7 @@ export type GetShareSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -2379,8 +2440,13 @@ export type GetShareSchema = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: GetShareSchemaScheduleStatus | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     readonly system_domain_id?: string | null;
     title?: string | null;
     upload_storage?: UploadStorage | null;
@@ -2397,6 +2463,11 @@ export type GetShareSchema = {
 export type GetShareSchemaDrm = 'none' | 'standard';
 
 export type GetShareSchemaPopulationStatus = 'FINISHED' | 'POPULATING';
+
+/**
+ * Derived from starts and expires
+ */
+export type GetShareSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
 
 /**
  * Watermark settings for the share
@@ -2824,6 +2895,7 @@ export type PortalsQueryParamsSchema = {
 };
 
 export type PortalsSchema = {
+    readonly domain_total?: number | null;
     readonly first_url?: string | null;
     readonly last_url?: string | null;
     readonly next_url?: string | null;
@@ -2975,6 +3047,48 @@ export type ProjectsSchema = {
     readonly total?: number | null;
 };
 
+export type PublicationDraftDestinationSchema = {
+    id: string;
+    name?: string | null;
+    picture?: string | null;
+    type?: string | null;
+};
+
+export type PublicationDraftObjectSchema = {
+    asset_id: string;
+    clip_id?: number | null;
+    readonly created_by_user?: string | null;
+    readonly date_created?: string | null;
+    readonly date_modified?: string | null;
+    destinations?: Array<PublicationDraftDestinationSchema> | null;
+    readonly id?: string | null;
+    metadata?: {
+        [key: string]: unknown;
+    } | null;
+    status?: PublicationDraftObjectSchemaStatus | null;
+    template?: PublicationTemplate | null;
+    thumbnail?: CreatePublicationJobThumbnailKeyframeSchema | null;
+    readonly thumbnail_url?: string | null;
+    title?: string | null;
+    readonly updated_by_user?: string | null;
+};
+
+export type PublicationDraftObjectSchemaStatus = 'DELETED' | 'DRAFT' | 'PUBLISHED';
+
+export type PublicationDraftObjectsSchema = {
+    readonly first_url?: string | null;
+    readonly last_url?: string | null;
+    readonly next_url?: string | null;
+    readonly objects?: Array<PublicationDraftObjectSchema> | null;
+    readonly page?: number | null;
+    readonly pages?: number | null;
+    readonly per_page?: number | null;
+    readonly prev_url?: string | null;
+    readonly scroll_id?: string | null;
+    readonly search_after?: Array<unknown> | null;
+    readonly total?: number | null;
+};
+
 export type PublicationDraftSchema = {
     readonly asset_id?: string | null;
     readonly metadata_overrides?: {
@@ -2987,13 +3101,84 @@ export type PublicationDraftSchema = {
     readonly title?: string | null;
 };
 
+export type PublicationDraftSyncUpdateSchema = {
+    clip_id?: number | null;
+    readonly date_created?: string | null;
+    readonly date_modified?: string | null;
+    destinations?: Array<PublicationDraftDestinationSchema> | null;
+    metadata?: {
+        [key: string]: unknown;
+    } | null;
+    status?: PublicationDraftSyncUpdateSchemaStatus | null;
+    template?: PublicationTemplate | null;
+    thumbnail?: CreatePublicationJobThumbnailKeyframeSchema | null;
+    title?: string | null;
+};
+
+export type PublicationDraftSyncUpdateSchemaStatus = 'DELETED' | 'DRAFT' | 'PUBLISHED';
+
+export type PublicationDraftsQueryParamsSchema = {
+    /**
+     * Filter by asset_id
+     */
+    asset_id?: Array<string> | null;
+    /**
+     * Filter by clip_id
+     */
+    clip_id?: Array<number> | null;
+    /**
+     * Filter by created_by_user
+     */
+    created_by_user?: Array<string> | null;
+    /**
+     * Filter by date_created as `<start>;<end>` (ISO8601, epoch millis or date math such as `now-7d/d`; `*` for an open end). Times are UTC.
+     */
+    date_created?: string | null;
+    /**
+     * Filter by date_modified as `<start>;<end>` (ISO8601, epoch millis or date math such as `now-7d/d`; `*` for an open end). Times are UTC.
+     */
+    date_modified?: string | null;
+    /**
+     * Filter by the id of a destination
+     */
+    destination_id?: Array<string> | null;
+    /**
+     * Which page number to fetch
+     */
+    page?: number | null;
+    /**
+     * The number of items for each page
+     */
+    per_page?: number | null;
+    /**
+     * Free text search over the draft title, with wildcard (`*`) support
+     */
+    query?: string | null;
+    /**
+     * A comma separated list of fieldnames with order (asc/desc)
+     */
+    sort?: string | null;
+    /**
+     * Filter by status (DRAFT, PUBLISHED)
+     */
+    status?: Array<'DRAFT' | 'PUBLISHED'> | null;
+    /**
+     * Filter by template_id
+     */
+    template_id?: Array<string> | null;
+    /**
+     * Filter by updated_by_user
+     */
+    updated_by_user?: Array<string> | null;
+};
+
 export type PublicationTemplate = {
-    id?: string | null;
+    id: string;
     name?: string | null;
 };
 
 export type PublicationTemplateSchema = {
-    id?: string | null;
+    id: string;
     name?: string | null;
 };
 
@@ -3152,6 +3337,10 @@ export type ReindexProjectSchema = {
     sync_to_another_dc?: boolean | null;
 };
 
+export type ReindexPublicationDraftSchema = {
+    sync_to_another_dc?: boolean | null;
+};
+
 export type ReindexSegmentSchema = {
     ignore_comments?: boolean | null;
     realms?: Array<string> | null;
@@ -3263,6 +3452,24 @@ export type RelationsSchema = {
     readonly total?: number | null;
 };
 
+export type RequestAnalytics = {
+    source?: RequestAnalyticsSource | null;
+};
+
+export type RequestAnalyticsSchema = {
+    source?: RequestAnalyticsSchemaSource | null;
+};
+
+/**
+ * What triggered the request, forwarded to Wildmoka for analytics. The UI sends 'ICONIK_UI_PUBLISH', 'ICONIK_UI_SCHEDULED_PUBLISH' or 'ICONIK_UI_SAVE_DRAFT'; automation publishes use 'ICONIK_AUTOMATION'. When omitted, the API defaults to 'ICONIK_API_PUBLISH', 'ICONIK_API_SCHEDULED_PUBLISH' or 'ICONIK_API_SAVE_DRAFT'.
+ */
+export type RequestAnalyticsSchemaSource = 'ICONIK_API_PUBLISH' | 'ICONIK_API_SAVE_DRAFT' | 'ICONIK_API_SCHEDULED_PUBLISH' | 'ICONIK_AUTOMATION' | 'ICONIK_UI_PUBLISH' | 'ICONIK_UI_SAVE_DRAFT' | 'ICONIK_UI_SCHEDULED_PUBLISH';
+
+/**
+ * What triggered the request, forwarded to Wildmoka for analytics. The UI sends 'ICONIK_UI_PUBLISH', 'ICONIK_UI_SCHEDULED_PUBLISH' or 'ICONIK_UI_SAVE_DRAFT'; automation publishes use 'ICONIK_AUTOMATION'. When omitted, the API defaults to 'ICONIK_API_PUBLISH', 'ICONIK_API_SCHEDULED_PUBLISH' or 'ICONIK_API_SAVE_DRAFT'.
+ */
+export type RequestAnalyticsSource = 'ICONIK_API_PUBLISH' | 'ICONIK_API_SAVE_DRAFT' | 'ICONIK_API_SCHEDULED_PUBLISH' | 'ICONIK_AUTOMATION' | 'ICONIK_UI_PUBLISH' | 'ICONIK_UI_SAVE_DRAFT' | 'ICONIK_UI_SCHEDULED_PUBLISH';
+
 export type SchedulePersonActionSchema = {
     job_id: string;
     new_person_id?: string | null;
@@ -3276,6 +3483,35 @@ export type ScheduleSyncPersonToVersionsSchema = {
     objects: Array<AssetVersionLookupSchema>;
     person_id?: string | null;
     sync_id: string;
+};
+
+export type SearchBulkDeleteSchema = {
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchBulkRemoveApprovalSchema = {
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
+export type SearchBulkSetApprovalSchema = {
+    search_criteria: {
+        [key: string]: unknown;
+    };
+    status: 'APPROVED' | 'NOT_APPROVED';
+};
+
+export type SearchReindexBulkActionSchema = {
+    include_assets?: boolean | null;
+    include_collections?: boolean | null;
+    realms?: Array<string> | null;
+    search_criteria: {
+        [key: string]: unknown;
+    };
+    sync_to_another_dc?: boolean | null;
 };
 
 export type Segment = {
@@ -3311,8 +3547,9 @@ export type Segment = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -3385,8 +3622,9 @@ export type SegmentBaseSchema = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -3444,8 +3682,9 @@ export type SegmentElasticSchema = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -3520,8 +3759,9 @@ export type SegmentSchema = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -3608,6 +3848,118 @@ export type SemanticTranscriptionSchema = {
     topics?: Array<UnderstandingTag> | null;
     track_id?: string | null;
     valence?: string | null;
+    [key: string]: unknown;
+};
+
+export type SemanticVisual = {
+    actions?: Array<string> | null;
+    camera_angle?: Array<string> | null;
+    camera_coverage?: string | null;
+    camera_label?: string | null;
+    camera_movement?: Array<string> | null;
+    camera_pan_direction?: string | null;
+    camera_roll?: Array<string> | null;
+    camera_speed?: string | null;
+    camera_stability?: string | null;
+    camera_tilt_direction?: string | null;
+    camera_viewpoint?: Array<string> | null;
+    camera_zoom_direction?: string | null;
+    chroma?: string | null;
+    color_temperature?: string | null;
+    contrast?: string | null;
+    cut_reasons?: Array<string> | null;
+    dog_breed?: Array<string> | null;
+    dominant_hue?: string | null;
+    embedding?: string | null;
+    embedding_dim?: number | null;
+    embedding_encoding?: string | null;
+    embedding_model?: string | null;
+    embedding_model_version?: string | null;
+    facial_expression?: Array<string> | null;
+    keyframe_milliseconds?: number | null;
+    labels_version?: string | null;
+    light_angle?: string | null;
+    lighting_key?: string | null;
+    lighting_level?: string | null;
+    locations?: Array<string> | null;
+    logos?: Array<string> | null;
+    motion_level?: string | null;
+    objects?: Array<string> | null;
+    pace?: string | null;
+    palette_colors?: Array<string> | null;
+    palette_proportions?: Array<number> | null;
+    people_age_range?: Array<string> | null;
+    people_bucket?: Array<string> | null;
+    quality?: string | null;
+    saturation?: string | null;
+    scene_count?: number | null;
+    season?: Array<string> | null;
+    sensitive_content?: Array<string> | null;
+    setting?: Array<string> | null;
+    setting_root?: string | null;
+    shot_scale?: Array<string> | null;
+    skipped_steps?: Array<string> | null;
+    sport_type?: Array<string> | null;
+    time_of_day?: Array<string> | null;
+    time_of_day_confidence?: number | null;
+    track_id?: string | null;
+    weather?: Array<string> | null;
+    [key: string]: unknown;
+};
+
+export type SemanticVisualSchema = {
+    actions?: Array<string> | null;
+    camera_angle?: Array<string> | null;
+    camera_coverage?: string | null;
+    camera_label?: string | null;
+    camera_movement?: Array<string> | null;
+    camera_pan_direction?: string | null;
+    camera_roll?: Array<string> | null;
+    camera_speed?: string | null;
+    camera_stability?: string | null;
+    camera_tilt_direction?: string | null;
+    camera_viewpoint?: Array<string> | null;
+    camera_zoom_direction?: string | null;
+    chroma?: string | null;
+    color_temperature?: string | null;
+    contrast?: string | null;
+    cut_reasons?: Array<string> | null;
+    dog_breed?: Array<string> | null;
+    dominant_hue?: string | null;
+    embedding?: string | null;
+    embedding_dim?: number | null;
+    embedding_encoding?: string | null;
+    embedding_model?: string | null;
+    embedding_model_version?: string | null;
+    facial_expression?: Array<string> | null;
+    keyframe_milliseconds?: number | null;
+    labels_version?: string | null;
+    light_angle?: string | null;
+    lighting_key?: string | null;
+    lighting_level?: string | null;
+    locations?: Array<string> | null;
+    logos?: Array<string> | null;
+    motion_level?: string | null;
+    objects?: Array<string> | null;
+    pace?: string | null;
+    palette_colors?: Array<string> | null;
+    palette_proportions?: Array<number> | null;
+    people_age_range?: Array<string> | null;
+    people_bucket?: Array<string> | null;
+    quality?: string | null;
+    saturation?: string | null;
+    scene_count?: number | null;
+    season?: Array<string> | null;
+    sensitive_content?: Array<string> | null;
+    setting?: Array<string> | null;
+    setting_root?: string | null;
+    shot_scale?: Array<string> | null;
+    skipped_steps?: Array<string> | null;
+    sport_type?: Array<string> | null;
+    time_of_day?: Array<string> | null;
+    time_of_day_confidence?: number | null;
+    track_id?: string | null;
+    weather?: Array<string> | null;
     [key: string]: unknown;
 };
 
@@ -3710,6 +4062,7 @@ export type ShareBaseSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -3733,8 +4086,13 @@ export type ShareBaseSchema = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: ShareBaseSchemaScheduleStatus | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     readonly system_domain_id?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
@@ -3750,6 +4108,11 @@ export type ShareBaseSchemaDrm = 'none' | 'standard';
 export type ShareBaseSchemaPopulationStatus = 'FINISHED' | 'POPULATING';
 
 /**
+ * Derived from starts and expires
+ */
+export type ShareBaseSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
+
+/**
  * Watermark settings for the share
  */
 export type ShareBaseSchemaWatermark = 'none' | 'standard';
@@ -3760,6 +4123,7 @@ export type ShareCreateSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -3783,8 +4147,13 @@ export type ShareCreateSchema = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: ShareCreateSchemaScheduleStatus | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     system_domain_id?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
@@ -3797,6 +4166,11 @@ export type ShareCreateSchema = {
 export type ShareCreateSchemaDrm = 'none' | 'standard';
 
 /**
+ * Derived from starts and expires
+ */
+export type ShareCreateSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
+
+/**
  * Watermark settings for the share
  */
 export type ShareCreateSchemaWatermark = 'none' | 'standard';
@@ -3807,6 +4181,7 @@ export type ShareElasticSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -3835,8 +4210,13 @@ export type ShareElasticSchema = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: ShareElasticSchemaScheduleStatus | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     readonly system_domain_id?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
@@ -3853,9 +4233,23 @@ export type ShareElasticSchemaDrm = 'none' | 'standard';
 export type ShareElasticSchemaPopulationStatus = 'FINISHED' | 'POPULATING';
 
 /**
+ * Derived from starts and expires
+ */
+export type ShareElasticSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
+
+/**
  * Watermark settings for the share
  */
 export type ShareElasticSchemaWatermark = 'none' | 'standard';
+
+export type ShareLockedResponse = {
+    errors?: ShareLockedResponseErrors | null;
+    readonly starts?: string | null;
+};
+
+export type ShareLockedResponseErrors = [
+    'The share has not started yet'
+];
 
 export type ShareLoginSchema = {
     app_id?: string | null;
@@ -3872,6 +4266,7 @@ export type ShareOptionsBaseSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -3880,11 +4275,17 @@ export type ShareOptionsBaseSchema = {
     allow_view_versions?: boolean | null;
     readonly automatic_approval_share?: boolean | null;
     drm?: ShareOptionsBaseSchemaDrm | null;
+    expires?: string | null;
     is_approval?: boolean | null;
     metadata_views?: Array<string> | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: ShareOptionsBaseSchemaScheduleStatus | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     upload_storage_id?: string | null;
     watermark?: ShareOptionsBaseSchemaWatermark | null;
 };
@@ -3893,6 +4294,11 @@ export type ShareOptionsBaseSchema = {
  * DRM settings for the share
  */
 export type ShareOptionsBaseSchemaDrm = 'none' | 'standard';
+
+/**
+ * Derived from starts and expires
+ */
+export type ShareOptionsBaseSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
 
 /**
  * Watermark settings for the share
@@ -3909,6 +4315,7 @@ export type ShareSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -3932,8 +4339,13 @@ export type ShareSchema = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: ShareSchemaScheduleStatus | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     readonly system_domain_id?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
@@ -3947,6 +4359,11 @@ export type ShareSchema = {
 export type ShareSchemaDrm = 'none' | 'standard';
 
 export type ShareSchemaPopulationStatus = 'FINISHED' | 'POPULATING';
+
+/**
+ * Derived from starts and expires
+ */
+export type ShareSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
 
 /**
  * Watermark settings for the share
@@ -3983,6 +4400,7 @@ export type ShareUrlCreateSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -3999,8 +4417,13 @@ export type ShareUrlCreateSchema = {
     owner_id?: string | null;
     password?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: ShareUrlCreateSchemaScheduleStatus | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     system_domain_id?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
@@ -4013,6 +4436,11 @@ export type ShareUrlCreateSchema = {
 export type ShareUrlCreateSchemaDrm = 'none' | 'standard';
 
 /**
+ * Derived from starts and expires
+ */
+export type ShareUrlCreateSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
+
+/**
  * Watermark settings for the share
  */
 export type ShareUrlCreateSchemaWatermark = 'none' | 'standard';
@@ -4023,6 +4451,7 @@ export type ShareUrlSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -4046,8 +4475,13 @@ export type ShareUrlSchema = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: ShareUrlSchemaScheduleStatus | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     readonly system_domain_id?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
@@ -4061,6 +4495,11 @@ export type ShareUrlSchema = {
 export type ShareUrlSchemaDrm = 'none' | 'standard';
 
 export type ShareUrlSchemaPopulationStatus = 'FINISHED' | 'POPULATING';
+
+/**
+ * Derived from starts and expires
+ */
+export type ShareUrlSchemaScheduleStatus = 'ACTIVE' | 'EXPIRED' | 'SCHEDULED';
 
 /**
  * Watermark settings for the share
@@ -4143,96 +4582,12 @@ export type SharesSchema = {
 };
 
 export type Shot = {
-    actions?: Array<UnderstandingTag> | null;
-    animal_species?: Array<UnderstandingTag> | null;
-    brand_logo?: Array<UnderstandingTag> | null;
-    camera_angle?: UnderstandingTag | null;
-    caption?: string | null;
-    color_palette?: Array<UnderstandingTag> | null;
-    composition?: string | null;
-    dog_breeds?: Array<UnderstandingTag> | null;
-    dominant_hue?: string | null;
-    embedding?: string | null;
-    embedding_dim?: number | null;
-    embedding_encoding?: string | null;
-    embedding_model?: string | null;
-    embedding_model_version?: string | null;
-    facial_expression?: Array<UnderstandingTag> | null;
     keyframe_ts?: number | null;
-    light_key?: string | null;
-    light_side?: string | null;
-    light_style?: Array<string> | null;
-    light_time?: string | null;
-    mood?: Array<UnderstandingTag> | null;
-    mood_valence?: string | null;
-    movement?: Array<string> | null;
-    objects?: Array<UnderstandingTag> | null;
-    ocr_text?: string | null;
-    orientation?: string | null;
-    people_age_range?: Array<string> | null;
-    people_bucket?: string | null;
-    people_count?: number | null;
-    people_features?: Array<UnderstandingTag> | null;
-    people_gender?: Array<string> | null;
-    place?: UnderstandingTag | null;
-    resolution?: string | null;
-    scale_rank?: number | null;
-    season?: UnderstandingTag | null;
-    sensitive_content?: Array<UnderstandingTag> | null;
-    setting?: UnderstandingTag | null;
-    shot_scale?: UnderstandingTag | null;
-    sport_type?: UnderstandingTag | null;
-    subject_type?: Array<UnderstandingTag> | null;
-    time_of_day?: string | null;
-    track_id?: string | null;
-    weather?: UnderstandingTag | null;
     [key: string]: unknown;
 };
 
 export type ShotSchema = {
-    actions?: Array<UnderstandingTag> | null;
-    animal_species?: Array<UnderstandingTag> | null;
-    brand_logo?: Array<UnderstandingTag> | null;
-    camera_angle?: UnderstandingTag | null;
-    caption?: string | null;
-    color_palette?: Array<UnderstandingTag> | null;
-    composition?: string | null;
-    dog_breeds?: Array<UnderstandingTag> | null;
-    dominant_hue?: string | null;
-    embedding?: string | null;
-    embedding_dim?: number | null;
-    embedding_encoding?: string | null;
-    embedding_model?: string | null;
-    embedding_model_version?: string | null;
-    facial_expression?: Array<UnderstandingTag> | null;
     keyframe_ts?: number | null;
-    light_key?: string | null;
-    light_side?: string | null;
-    light_style?: Array<string> | null;
-    light_time?: string | null;
-    mood?: Array<UnderstandingTag> | null;
-    mood_valence?: string | null;
-    movement?: Array<string> | null;
-    objects?: Array<UnderstandingTag> | null;
-    ocr_text?: string | null;
-    orientation?: string | null;
-    people_age_range?: Array<string> | null;
-    people_bucket?: string | null;
-    people_count?: number | null;
-    people_features?: Array<UnderstandingTag> | null;
-    people_gender?: Array<string> | null;
-    place?: UnderstandingTag | null;
-    resolution?: string | null;
-    scale_rank?: number | null;
-    season?: UnderstandingTag | null;
-    sensitive_content?: Array<UnderstandingTag> | null;
-    setting?: UnderstandingTag | null;
-    shot_scale?: UnderstandingTag | null;
-    sport_type?: UnderstandingTag | null;
-    subject_type?: Array<UnderstandingTag> | null;
-    time_of_day?: string | null;
-    track_id?: string | null;
-    weather?: UnderstandingTag | null;
     [key: string]: unknown;
 };
 
@@ -4661,6 +5016,9 @@ export type AssetPostCreateWritable = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostCreatePublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostCreateStatus | null;
@@ -4705,6 +5063,9 @@ export type AssetPostCreateSchemaWritable = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostCreateSchemaPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostCreateSchemaStatus | null;
@@ -4749,6 +5110,9 @@ export type AssetPostEditWritable = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostEditPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostEditStatus | null;
@@ -4793,6 +5157,9 @@ export type AssetPostEditSchemaWritable = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostEditSchemaPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostEditSchemaStatus | null;
@@ -4831,6 +5198,9 @@ export type AssetPostElasticWritable = {
     original_segment_id?: string | null;
     original_version_id?: string | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostElasticPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostElasticStatus | null;
@@ -4869,6 +5239,9 @@ export type AssetPostElasticSchemaWritable = {
     original_segment_id?: string | null;
     original_version_id?: string | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostElasticSchemaPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostElasticSchemaStatus | null;
@@ -4912,6 +5285,9 @@ export type AssetPostSchemaWritable = {
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
     publication_id?: number | null;
+    publication_metadata?: {
+        [key: string]: unknown;
+    } | null;
     publication_status?: AssetPostSchemaPublicationStatus | null;
     site_name?: string | null;
     status?: AssetPostSchemaStatus | null;
@@ -5047,6 +5423,7 @@ export type BulkShareCreateSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -5063,9 +5440,14 @@ export type BulkShareCreateSchemaWritable = {
     object_type?: unknown;
     password?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     share_by_url?: boolean | null;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     system_domain_id?: string | null;
     title: string;
     upload_storage_id?: string | null;
@@ -5170,7 +5552,7 @@ export type CollectionsSchemaWritable = {
 export type CreateAssetVersionFromAssetSchemaWritable = {
     copy_previous_version_persons?: boolean | null;
     copy_previous_version_segments?: boolean | null;
-    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
+    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
     source_metadata_asset_id?: string | null;
 };
 
@@ -5178,7 +5560,7 @@ export type CreateAssetVersionFromVersionSchemaWritable = {
     copy_previous_version_persons?: boolean | null;
     copy_previous_version_segments?: boolean | null;
     exclude_format_ids?: Array<string> | null;
-    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
+    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
     source_metadata_asset_id?: string | null;
 };
 
@@ -5186,7 +5568,7 @@ export type CreateAssetVersionSchemaWritable = {
     copy_metadata?: boolean | null;
     copy_persons?: boolean | null;
     copy_segments?: boolean | null;
-    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
+    include_segment_types?: Array<'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION'> | null;
     source_version_id?: string | null;
 };
 
@@ -5229,6 +5611,10 @@ export type CustomActionsSchemaWritable = {
     [key: string]: unknown;
 };
 
+export type DestinationAccountItemsSchemaWritable = {
+    [key: string]: unknown;
+};
+
 export type DestinationItemsSchemaWritable = {
     [key: string]: unknown;
 };
@@ -5256,8 +5642,9 @@ export type EditAssetSegmentWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5296,8 +5683,9 @@ export type EditAssetSegmentSchemaWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5378,8 +5766,9 @@ export type EditSegmentForBulkWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5423,8 +5812,9 @@ export type EditSegmentForBulkSchemaWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5465,8 +5855,9 @@ export type EditSegmentSchemaWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5492,6 +5883,7 @@ export type GetShareSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -5509,8 +5901,13 @@ export type GetShareSchemaWritable = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
     watermark?: GetShareSchemaWatermark | null;
@@ -5681,8 +6078,37 @@ export type ProjectsSchemaWritable = {
     [key: string]: unknown;
 };
 
+export type PublicationDraftObjectSchemaWritable = {
+    asset_id: string;
+    clip_id?: number | null;
+    destinations?: Array<PublicationDraftDestinationSchema> | null;
+    metadata?: {
+        [key: string]: unknown;
+    } | null;
+    status?: unknown;
+    template?: PublicationTemplate | null;
+    thumbnail?: CreatePublicationJobThumbnailKeyframeSchema | null;
+    title?: string | null;
+};
+
+export type PublicationDraftObjectsSchemaWritable = {
+    [key: string]: unknown;
+};
+
 export type PublicationDraftSchemaWritable = {
     [key: string]: unknown;
+};
+
+export type PublicationDraftSyncUpdateSchemaWritable = {
+    clip_id?: number | null;
+    destinations?: Array<PublicationDraftDestinationSchema> | null;
+    metadata?: {
+        [key: string]: unknown;
+    } | null;
+    status?: PublicationDraftSyncUpdateSchemaStatus | null;
+    template?: PublicationTemplate | null;
+    thumbnail?: CreatePublicationJobThumbnailKeyframeSchema | null;
+    title?: string | null;
 };
 
 export type PublicationTemplatesSchemaWritable = {
@@ -5750,8 +6176,9 @@ export type SegmentWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5793,8 +6220,9 @@ export type SegmentBaseSchemaWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5836,8 +6264,9 @@ export type SegmentElasticSchemaWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5879,8 +6308,9 @@ export type SegmentSchemaWritable = {
     segment_color?: string | null;
     segment_text?: string | null;
     segment_track?: string | null;
-    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
+    segment_type: 'COMMENT' | 'GENERIC' | 'MARKER' | 'PERSON' | 'QC' | 'SCENE' | 'SEMANTIC_TRANSCRIPTION' | 'SEMANTIC_VISUAL' | 'SHOT' | 'TAG' | 'TRANSCRIPTION';
     semantic_transcription?: SemanticTranscription | null;
+    semantic_visual?: SemanticVisual | null;
     /**
      * ID of a share if the segment is created from a share
      */
@@ -5940,6 +6370,7 @@ export type ShareBaseSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -5957,8 +6388,13 @@ export type ShareBaseSchemaWritable = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
     watermark?: ShareBaseSchemaWatermark | null;
@@ -5970,6 +6406,7 @@ export type ShareCreateSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -5991,8 +6428,13 @@ export type ShareCreateSchemaWritable = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     system_domain_id?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
@@ -6005,6 +6447,7 @@ export type ShareElasticSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -6023,11 +6466,20 @@ export type ShareElasticSchemaWritable = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
     watermark?: ShareElasticSchemaWatermark | null;
+};
+
+export type ShareLockedResponseWritable = {
+    errors?: unknown;
 };
 
 export type ShareOptionsBaseSchemaWritable = {
@@ -6036,6 +6488,7 @@ export type ShareOptionsBaseSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -6043,11 +6496,17 @@ export type ShareOptionsBaseSchemaWritable = {
     allow_view_transcriptions?: boolean | null;
     allow_view_versions?: boolean | null;
     drm?: ShareOptionsBaseSchemaDrm | null;
+    expires?: string | null;
     is_approval?: boolean | null;
     metadata_views?: Array<string> | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     upload_storage_id?: string | null;
     watermark?: ShareOptionsBaseSchemaWatermark | null;
 };
@@ -6058,6 +6517,7 @@ export type ShareSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -6075,8 +6535,13 @@ export type ShareSchemaWritable = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
     watermark?: ShareSchemaWatermark | null;
@@ -6101,6 +6566,7 @@ export type ShareUrlCreateSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -6116,8 +6582,13 @@ export type ShareUrlCreateSchemaWritable = {
     owner_id?: string | null;
     password?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     system_domain_id?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
@@ -6130,6 +6601,7 @@ export type ShareUrlSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
     allow_sync?: boolean | null;
     allow_upload?: boolean | null;
@@ -6147,8 +6619,13 @@ export type ShareUrlSchemaWritable = {
      */
     project_id?: string | null;
     review_experience_public_beta?: boolean | null;
+    schedule_status?: unknown;
     show_existing_comments?: boolean | null;
     show_watermark?: boolean | null;
+    /**
+     * Date and time the share is scheduled to start (the embargo date)
+     */
+    starts?: string | null;
     title?: string | null;
     upload_storage_id?: string | null;
     url?: string | null;
@@ -6303,6 +6780,10 @@ export type GetAssetsData = {
          * A comma separated list of asset types to filter
          */
         types?: string;
+        /**
+         * A comma separated list of asset IDs to filter
+         */
+        ids?: string;
     };
     url: '/v1/assets/';
 };
@@ -6316,6 +6797,10 @@ export type GetAssetsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -6332,7 +6817,7 @@ export type GetAssetsError = GetAssetsErrors[keyof GetAssetsErrors];
 
 export type GetAssetsResponses = {
     /**
-     * Returns a list of asset
+     * Returns a list of assets
      */
     200: AssetsSchema;
 };
@@ -6358,6 +6843,10 @@ export type PatchAssetsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -6402,6 +6891,10 @@ export type PostAssetsData = {
          * Adds template ACLs to the created asset
          */
         apply_acl_template_id?: string;
+        /**
+         * If true, the asset is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
     };
     url: '/v1/assets/';
 };
@@ -6416,9 +6909,17 @@ export type PostAssetsErrors = {
      */
     401: unknown;
     /**
+     * Trial domain asset limit reached
+     */
+    402: unknown;
+    /**
      * Permission denied
      */
     403: unknown;
+    /**
+     * Subclip segment or collection to assign the asset to does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -6457,6 +6958,10 @@ export type PutAssetsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -6504,6 +7009,10 @@ export type GetAssetsRecentErrors = {
      */
     401: unknown;
     /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -6532,11 +7041,21 @@ export type PostAssetsReindexData = {
      */
     body?: ReindexAllAssetsSchema;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * If true, the assets listed in asset_ids are reindexed using the low priority queue
+         *
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/assets/reindex/';
 };
 
 export type PostAssetsReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -6553,7 +7072,7 @@ export type PostAssetsReindexError = PostAssetsReindexErrors[keyof PostAssetsRei
 
 export type PostAssetsReindexResponses = {
     /**
-     * ID and status of the job
+     * Reindex has been scheduled
      */
     201: unknown;
 };
@@ -6586,7 +7105,7 @@ export type GetAssetsRelationTypesError = GetAssetsRelationTypesErrors[keyof Get
 
 export type GetAssetsRelationTypesResponses = {
     /**
-     * Returns a relation type
+     * Returns a list of relation types
      */
     200: RelationTypesSchema;
 };
@@ -6650,6 +7169,10 @@ export type DeleteAssetsRelationTypesByRelationTypeErrors = {
      */
     401: unknown;
     /**
+     * Relation type does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -6687,6 +7210,10 @@ export type GetAssetsRelationTypesByRelationTypeErrors = {
      */
     401: unknown;
     /**
+     * Relation type does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -6698,7 +7225,7 @@ export type GetAssetsRelationTypesByRelationTypeError = GetAssetsRelationTypesBy
 
 export type GetAssetsRelationTypesByRelationTypeResponses = {
     /**
-     * Returns a created relation
+     * Returns a relation type
      */
     200: RelationTypeSchema;
 };
@@ -6726,6 +7253,10 @@ export type PatchAssetsRelationTypesByRelationTypeErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Relation type does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -6767,6 +7298,10 @@ export type PutAssetsRelationTypesByRelationTypeErrors = {
      */
     401: unknown;
     /**
+     * Relation type does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -6797,6 +7332,10 @@ export type PostAssetsSegmentsReindexData = {
 
 export type PostAssetsSegmentsReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -6822,7 +7361,12 @@ export type DeleteAssetsByAssetIdData = {
     path: {
         asset_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the asset is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/assets/{asset_id}/';
 };
 
@@ -6876,6 +7420,10 @@ export type GetAssetsByAssetIdData = {
          * include info about the users who have interacted with this asset
          */
         include_users?: boolean;
+        /**
+         * include the asset data stored in the search index
+         */
+        include_elastic_data?: boolean;
     };
     url: '/v1/assets/{asset_id}/';
 };
@@ -6893,6 +7441,10 @@ export type GetAssetsByAssetIdErrors = {
      * Asset does not exist
      */
     404: unknown;
+    /**
+     * include_elastic_data was requested but the asset is not in the search index yet, try again later
+     */
+    425: unknown;
     /**
      * Error response
      */
@@ -6925,6 +7477,10 @@ export type PatchAssetsByAssetIdData = {
          * If the asset is a subclip, generate keyframes for it
          */
         generate_subclip_keyframes?: boolean;
+        /**
+         * If true, the asset is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
     };
     url: '/v1/assets/{asset_id}/';
 };
@@ -6938,6 +7494,10 @@ export type PatchAssetsByAssetIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied, changing a subclip's time range requires can_create_subclips
+     */
+    403: unknown;
     /**
      * Asset does not exist
      */
@@ -6974,6 +7534,10 @@ export type PutAssetsByAssetIdData = {
          * If the asset is a subclip, generate keyframes for it
          */
         generate_subclip_keyframes?: boolean;
+        /**
+         * If true, the asset is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
     };
     url: '/v1/assets/{asset_id}/';
 };
@@ -6987,6 +7551,10 @@ export type PutAssetsByAssetIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied, changing a subclip's time range requires can_create_subclips
+     */
+    403: unknown;
     /**
      * Asset does not exist
      */
@@ -7032,6 +7600,14 @@ export type GetAssetsByAssetIdHistoryData = {
          * A comma separated list of fieldnames with order For example - first_name,eq,Vlad;last_name,eq,Gudkov
          */
         filter?: string;
+        /**
+         * Search using query
+         */
+        query?: string;
+        /**
+         * A comma separated list of asset history entity IDs to filter by
+         */
+        ids?: string;
     };
     url: '/v1/assets/{asset_id}/history/';
 };
@@ -7076,7 +7652,12 @@ export type PostAssetsByAssetIdHistoryData = {
     path: {
         asset_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the date_modified of the asset is updated
+         */
+        update_asset_date_modified?: boolean;
+    };
     url: '/v1/assets/{asset_id}/history/';
 };
 
@@ -7132,6 +7713,10 @@ export type DeleteAssetsByAssetIdHistoryByHistoryEntityIdErrors = {
      */
     401: unknown;
     /**
+     * Asset history entity does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7143,11 +7728,7 @@ export type DeleteAssetsByAssetIdHistoryByHistoryEntityIdError = DeleteAssetsByA
 
 export type DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponses = {
     /**
-     * Returns a created asset history entity
-     */
-    201: AssetHistorySchema;
-    /**
-     * No Content
+     * Successfully deleted
      */
     204: void;
 };
@@ -7174,6 +7755,10 @@ export type GetAssetsByAssetIdHistoryByHistoryEntityIdErrors = {
      */
     401: unknown;
     /**
+     * Asset history entity does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7185,7 +7770,7 @@ export type GetAssetsByAssetIdHistoryByHistoryEntityIdError = GetAssetsByAssetId
 
 export type GetAssetsByAssetIdHistoryByHistoryEntityIdResponses = {
     /**
-     * Returns a created asset history entity
+     * Returns an asset history entity
      */
     200: AssetHistorySchema;
 };
@@ -7194,11 +7779,9 @@ export type GetAssetsByAssetIdHistoryByHistoryEntityIdResponse = GetAssetsByAsse
 
 export type PostAssetsByAssetIdHistoryByHistoryEntityIdReindexData = {
     /**
-     * empty reindex body
+     * body
      */
-    body: {
-        [key: string]: unknown;
-    };
+    body: ReindexAssetHistorySchema;
     path: {
         asset_id: string;
         history_entity_id: string;
@@ -7208,6 +7791,10 @@ export type PostAssetsByAssetIdHistoryByHistoryEntityIdReindexData = {
 };
 
 export type PostAssetsByAssetIdHistoryByHistoryEntityIdReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -7232,6 +7819,60 @@ export type PostAssetsByAssetIdHistoryByHistoryEntityIdReindexResponses = {
      */
     201: unknown;
 };
+
+export type GetAssetsByAssetIdPortalsData = {
+    body?: never;
+    path: {
+        asset_id: string;
+    };
+    query?: {
+        /**
+         * The number of items for each page
+         */
+        per_page?: number;
+        /**
+         * Which page number to fetch
+         */
+        page?: number;
+    };
+    url: '/v1/assets/{asset_id}/portals/';
+};
+
+export type GetAssetsByAssetIdPortalsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * No read access to the asset, or no permission to read portals
+     */
+    403: unknown;
+    /**
+     * Asset or requested page does not exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetAssetsByAssetIdPortalsError = GetAssetsByAssetIdPortalsErrors[keyof GetAssetsByAssetIdPortalsErrors];
+
+export type GetAssetsByAssetIdPortalsResponses = {
+    /**
+     * Returns a list of portals
+     */
+    200: PortalsSchema;
+};
+
+export type GetAssetsByAssetIdPortalsResponse = GetAssetsByAssetIdPortalsResponses[keyof GetAssetsByAssetIdPortalsResponses];
 
 export type DeleteAssetsByAssetIdPurgeData = {
     body?: never;
@@ -7282,11 +7923,33 @@ export type PostAssetsByAssetIdReindexData = {
     path: {
         asset_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Collection ID to exclude from the asset's collection paths
+         */
+        old_parent_id?: string;
+        /**
+         * Collection ID to add to the asset's collection paths
+         */
+        new_parent_id?: string;
+        /**
+         * If true, the asset is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+        /**
+         * If true, the reindex is a sync from another data center and is not synced back
+         *
+         */
+        dc_sync?: boolean;
+    };
     url: '/v1/assets/{asset_id}/reindex/';
 };
 
 export type PostAssetsByAssetIdReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -7307,7 +7970,7 @@ export type PostAssetsByAssetIdReindexError = PostAssetsByAssetIdReindexErrors[k
 
 export type PostAssetsByAssetIdReindexResponses = {
     /**
-     * ID and status of the job
+     * Reindex has been scheduled
      */
     201: unknown;
 };
@@ -7455,6 +8118,10 @@ export type GetAssetsByAssetIdRelationsByRelationTypeErrors = {
      */
     401: unknown;
     /**
+     * Requested page does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7493,6 +8160,10 @@ export type DeleteAssetsByAssetIdRelationsByRelationTypeByRelatedToAssetIdErrors
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Relation does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -7579,6 +8250,10 @@ export type PostAssetsByAssetIdRelationsByRelationTypeByRelatedToAssetIdReverseE
      */
     401: unknown;
     /**
+     * Relation does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -7631,9 +8306,9 @@ export type PutAssetsByAssetIdRestoreError = PutAssetsByAssetIdRestoreErrors[key
 
 export type PutAssetsByAssetIdRestoreResponses = {
     /**
-     * Without body
+     * Returns the restored asset
      */
-    204: void;
+    200: AssetSchemaTyped;
 };
 
 export type PutAssetsByAssetIdRestoreResponse = PutAssetsByAssetIdRestoreResponses[keyof PutAssetsByAssetIdRestoreResponses];
@@ -7829,7 +8504,16 @@ export type PostAssetsByAssetIdSegmentsData = {
     path: {
         asset_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the segment is not reindexed
+         */
+        ignore_reindexing?: boolean;
+        /**
+         * If false, the asset is not reindexed after the segment change
+         */
+        should_reindex_assets?: boolean;
+    };
     url: '/v1/assets/{asset_id}/segments/';
 };
 
@@ -7842,6 +8526,14 @@ export type PostAssetsByAssetIdSegmentsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * User is not allowed to leave a comment
+     */
+    403: unknown;
+    /**
+     * Asset, share, share user or version does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -7892,6 +8584,10 @@ export type DeleteAssetsByAssetIdSegmentsBulkErrors = {
      */
     401: unknown;
     /**
+     * Share user is not allowed to delete the segments
+     */
+    403: unknown;
+    /**
      * No segments found
      */
     404: unknown;
@@ -7922,7 +8618,12 @@ export type PostAssetsByAssetIdSegmentsBulkData = {
     path: {
         asset_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If false, the asset is not reindexed after the segments change
+         */
+        should_reindex_assets?: boolean;
+    };
     url: '/v1/assets/{asset_id}/segments/bulk/';
 };
 
@@ -7935,6 +8636,10 @@ export type PostAssetsByAssetIdSegmentsBulkErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Asset does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -7965,6 +8670,10 @@ export type PutAssetsByAssetIdSegmentsBulkData = {
          * If the segment is a subclip, generate keyframes for it
          */
         generate_subclip_keyframes?: boolean;
+        /**
+         * If false, the asset is not reindexed after the segments change
+         */
+        should_reindex_assets?: boolean;
     };
     url: '/v1/assets/{asset_id}/segments/bulk/';
 };
@@ -8079,6 +8788,10 @@ export type PostAssetsByAssetIdSegmentsReindexData = {
 };
 
 export type PostAssetsByAssetIdSegmentsReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -8339,9 +9052,17 @@ export type DeleteAssetsByAssetIdSegmentsBySegmentIdData = {
 
 export type DeleteAssetsByAssetIdSegmentsBySegmentIdErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Share user is not allowed to delete the segment
+     */
+    403: unknown;
     /**
      * Segment not found
      */
@@ -8371,17 +9092,7 @@ export type GetAssetsByAssetIdSegmentsBySegmentIdData = {
         asset_id: string;
         segment_id: string;
     };
-    query?: {
-        /**
-         * If true passed then uses scroll pagination instead of default one
-         */
-        scroll?: boolean;
-        /**
-         * In order to get next batch of results using scroll pagination the scroll_id is required
-         *
-         */
-        scroll_id?: string;
-    };
+    query?: never;
     url: '/v1/assets/{asset_id}/segments/{segment_id}/';
 };
 
@@ -8431,6 +9142,10 @@ export type PatchAssetsByAssetIdSegmentsBySegmentIdData = {
          * If the segment is a subclip, generate keyframes for it
          */
         generate_subclip_keyframes?: boolean;
+        /**
+         * If true, the segment is indexed immediately
+         */
+        index_immediately?: boolean;
     };
     url: '/v1/assets/{asset_id}/segments/{segment_id}/';
 };
@@ -8444,6 +9159,11 @@ export type PatchAssetsByAssetIdSegmentsBySegmentIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied, a comment can only be edited by its author or a user with the can_edit_other_users_comments role
+     *
+     */
+    403: unknown;
     /**
      * Segment does not exist
      */
@@ -8481,6 +9201,10 @@ export type PutAssetsByAssetIdSegmentsBySegmentIdData = {
          * If the segment is a subclip, generate keyframes for it
          */
         generate_subclip_keyframes?: boolean;
+        /**
+         * If true, the segment is indexed immediately
+         */
+        index_immediately?: boolean;
     };
     url: '/v1/assets/{asset_id}/segments/{segment_id}/';
 };
@@ -8494,6 +9218,11 @@ export type PutAssetsByAssetIdSegmentsBySegmentIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied, a comment can only be edited by its author or a user with the can_edit_other_users_comments role
+     *
+     */
+    403: unknown;
     /**
      * Segment does not exist
      */
@@ -8532,6 +9261,10 @@ export type PostAssetsByAssetIdSegmentsBySegmentIdReindexData = {
 
 export type PostAssetsByAssetIdSegmentsBySegmentIdReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -8551,7 +9284,7 @@ export type PostAssetsByAssetIdSegmentsBySegmentIdReindexError = PostAssetsByAss
 
 export type PostAssetsByAssetIdSegmentsBySegmentIdReindexResponses = {
     /**
-     * ID and status of the job
+     * Without body
      */
     201: unknown;
 };
@@ -8561,7 +9294,12 @@ export type GetAssetsByAssetIdSharesAllData = {
     path: {
         asset_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Include automatic approval shares
+         */
+        include_automatic_approval_share?: boolean;
+    };
     url: '/v1/assets/{asset_id}/shares/all/';
 };
 
@@ -8602,7 +9340,12 @@ export type DeleteAssetsByAssetIdUploadsData = {
     path: {
         asset_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the asset is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/assets/{asset_id}/uploads/';
 };
 
@@ -8615,6 +9358,10 @@ export type DeleteAssetsByAssetIdUploadsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied, the asset was not created by the requesting user
+     */
+    403: unknown;
     /**
      * Asset does not exist
      */
@@ -8664,6 +9411,10 @@ export type PostAssetsByAssetIdVersionsErrors = {
      */
     404: unknown;
     /**
+     * Another version of the asset is being created
+     */
+    423: unknown;
+    /**
      * Error response
      */
     default: {
@@ -8675,7 +9426,7 @@ export type PostAssetsByAssetIdVersionsError = PostAssetsByAssetIdVersionsErrors
 
 export type PostAssetsByAssetIdVersionsResponses = {
     /**
-     * Returns an updated asset
+     * Returns the asset versions
      */
     200: AssetVersionsSchema;
 };
@@ -8712,6 +9463,10 @@ export type PostAssetsByAssetIdVersionsFromAssetsBySourceAssetIdErrors = {
      * The asset is being transcoded and cannot be set as a new version
      */
     409: unknown;
+    /**
+     * Another version of the asset is being created
+     */
+    423: unknown;
     /**
      * Error response
      */
@@ -8752,9 +9507,13 @@ export type PostAssetsByAssetIdVersionsFromVersionsBySourceVersionIdErrors = {
      */
     401: unknown;
     /**
-     * Source or destination asset does not exist
+     * Asset or source version does not exist
      */
     404: unknown;
+    /**
+     * Another version of the asset is being created
+     */
+    423: unknown;
     /**
      * Error response
      */
@@ -8906,9 +9665,9 @@ export type PatchAssetsByAssetIdVersionsByVersionIdError = PatchAssetsByAssetIdV
 
 export type PatchAssetsByAssetIdVersionsByVersionIdResponses = {
     /**
-     * Returns an updated asset
+     * Returns the asset versions
      */
-    200: AssetVersionSchema;
+    200: AssetVersionsSchema;
 };
 
 export type PatchAssetsByAssetIdVersionsByVersionIdResponse = PatchAssetsByAssetIdVersionsByVersionIdResponses[keyof PatchAssetsByAssetIdVersionsByVersionIdResponses];
@@ -8951,9 +9710,9 @@ export type PutAssetsByAssetIdVersionsByVersionIdError = PutAssetsByAssetIdVersi
 
 export type PutAssetsByAssetIdVersionsByVersionIdResponses = {
     /**
-     * Returns an updated asset
+     * Returns the asset versions
      */
-    200: AssetVersionSchema;
+    200: AssetVersionsSchema;
 };
 
 export type PutAssetsByAssetIdVersionsByVersionIdResponse = PutAssetsByAssetIdVersionsByVersionIdResponses[keyof PutAssetsByAssetIdVersionsByVersionIdResponses];
@@ -8993,7 +9752,7 @@ export type PutAssetsByAssetIdVersionsByVersionIdPromoteError = PutAssetsByAsset
 
 export type PutAssetsByAssetIdVersionsByVersionIdPromoteResponses = {
     /**
-     * Without body
+     * Returns the updated asset versions
      */
     200: AssetVersionsSchema;
 };
@@ -9082,7 +9841,7 @@ export type PostAssetsByAssetIdVersionsByVersionIdTranscriptionsPropertiesRespon
     /**
      * Returns transcription properties
      */
-    200: AssetTranscriptionPropertiesSchema;
+    201: AssetTranscriptionPropertiesSchema;
 };
 
 export type PostAssetsByAssetIdVersionsByVersionIdTranscriptionsPropertiesResponse = PostAssetsByAssetIdVersionsByVersionIdTranscriptionsPropertiesResponses[keyof PostAssetsByAssetIdVersionsByVersionIdTranscriptionsPropertiesResponses];
@@ -9127,7 +9886,7 @@ export type PostAssetsByAssetIdVersionsByVersionIdTranscriptionsSubtitlesRespons
     /**
      * Returns transcription properties
      */
-    200: AssetTranscriptionPropertiesSchema;
+    201: AssetTranscriptionPropertiesSchema;
 };
 
 export type PostAssetsByAssetIdVersionsByVersionIdTranscriptionsSubtitlesResponse = PostAssetsByAssetIdVersionsByVersionIdTranscriptionsSubtitlesResponses[keyof PostAssetsByAssetIdVersionsByVersionIdTranscriptionsSubtitlesResponses];
@@ -9315,7 +10074,12 @@ export type PostAssetsByAssetIdViewsData = {
     path: {
         asset_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the asset is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/assets/{asset_id}/views/';
 };
 
@@ -9391,6 +10155,10 @@ export type GetCollectionsData = {
          * If false, keyframe data and presigned URLs are omitted from the response
          */
         include_keyframes?: boolean;
+        /**
+         * A comma separated list of collection IDs to filter by
+         */
+        ids?: string;
     };
     url: '/v1/collections/';
 };
@@ -9404,6 +10172,10 @@ export type GetCollectionsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -9450,6 +10222,11 @@ export type PostCollectionsData = {
          * Adds template ACLs to a collection
          */
         apply_acl_template_id?: string;
+        /**
+         * If true, the parent collection content is reindexed using the low priority queue
+         *
+         */
+        low_priority_indexing?: boolean;
     };
     url: '/v1/collections/';
 };
@@ -9463,6 +10240,10 @@ export type PostCollectionsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -9512,6 +10293,10 @@ export type GetCollectionsRecentErrors = {
      */
     401: unknown;
     /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -9540,11 +10325,21 @@ export type PostCollectionsReindexData = {
      */
     body?: ReindexAllCollectionsSchema;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * If true, the collections in collection_ids are reindexed using the low priority queue. Reindexing all collections always uses the low priority queue
+         *
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/collections/reindex/';
 };
 
 export type PostCollectionsReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -9571,7 +10366,13 @@ export type DeleteCollectionsByCollectionIdData = {
     path: {
         collection_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If false, no storage gateway event is created for deleted collections mapped to a storage
+         *
+         */
+        trigger_storage_event?: boolean;
+    };
     url: '/v1/collections/{collection_id}/';
 };
 
@@ -9584,6 +10385,10 @@ export type DeleteCollectionsByCollectionIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission to this resource is denied
+     */
+    403: unknown;
     /**
      * Collection does not exist
      */
@@ -9616,7 +10421,12 @@ export type GetCollectionsByCollectionIdData = {
     path: {
         collection_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Include info about the user who created the collection
+         */
+        include_users?: boolean;
+    };
     url: '/v1/collections/{collection_id}/';
 };
 
@@ -9629,6 +10439,10 @@ export type GetCollectionsByCollectionIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Collection does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -9661,6 +10475,14 @@ export type PatchCollectionsByCollectionIdData = {
          * Set to 'move' or 'copy'. Ignored if 'parent_id' hasn't changed
          */
         change_parent_mode?: string;
+        /**
+         * If true, the collection is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+        /**
+         * Copy collection ACLs. Ignored unless 'change_parent_mode' is 'copy'
+         */
+        copy_acl?: boolean;
     };
     url: '/v1/collections/{collection_id}/';
 };
@@ -9674,6 +10496,10 @@ export type PatchCollectionsByCollectionIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Collection does not exist
      */
@@ -9710,6 +10536,14 @@ export type PutCollectionsByCollectionIdData = {
          * Set to 'move' or 'copy'. Ignored if 'parent_id' hasn't changed
          */
         change_parent_mode?: string;
+        /**
+         * If true, the collection is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+        /**
+         * Copy collection ACLs. Ignored unless 'change_parent_mode' is 'copy'
+         */
+        copy_acl?: boolean;
     };
     url: '/v1/collections/{collection_id}/';
 };
@@ -9723,6 +10557,10 @@ export type PutCollectionsByCollectionIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Collection does not exist
      */
@@ -9780,7 +10618,7 @@ export type GetCollectionsByCollectionIdAncestorsError = GetCollectionsByCollect
 
 export type GetCollectionsByCollectionIdAncestorsResponses = {
     /**
-     * Returns a collections content
+     * Returns a list of ancestor collections
      */
     200: CollectionsSchema;
 };
@@ -9812,7 +10650,7 @@ export type GetCollectionsByCollectionIdContentInfoData = {
         /**
          * Comma separated list of object types to include in counts.
          */
-        types?: boolean;
+        types?: string;
     };
     url: '/v1/collections/{collection_id}/content/info/';
 };
@@ -9865,6 +10703,10 @@ export type GetCollectionsByCollectionIdContentsData = {
         object_ids?: string;
         external_id?: string;
         /**
+         * Filter by exact title
+         */
+        title?: string;
+        /**
          * The number of items for each page
          */
         per_page?: number;
@@ -9884,6 +10726,10 @@ export type GetCollectionsByCollectionIdContentsData = {
          * If false, keyframe data and presigned URLs are omitted from the response
          */
         include_keyframes?: boolean;
+        /**
+         * Comma separated list of asset types to include. Collections are always included. Defaults to all types except POST.
+         */
+        types?: string;
     };
     url: '/v1/collections/{collection_id}/contents/';
 };
@@ -9913,7 +10759,7 @@ export type GetCollectionsByCollectionIdContentsError = GetCollectionsByCollecti
 
 export type GetCollectionsByCollectionIdContentsResponses = {
     /**
-     * Returns a collections content
+     * Returns a collection's content
      */
     200: CollectionContentsSchema;
 };
@@ -9928,7 +10774,16 @@ export type PostCollectionsByCollectionIdContentsData = {
     path: {
         collection_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the added object is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+        /**
+         * If true, the added object is reindexed synchronously instead of queued
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/collections/{collection_id}/contents/';
 };
 
@@ -9941,6 +10796,10 @@ export type PostCollectionsByCollectionIdContentsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Collection not found
      */
@@ -10056,7 +10915,12 @@ export type DeleteCollectionsByCollectionIdContentsByObjectTypeByObjectIdData = 
         object_type: string;
         object_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the removed object is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/collections/{collection_id}/contents/{object_type}/{object_id}/';
 };
 
@@ -10069,6 +10933,10 @@ export type DeleteCollectionsByCollectionIdContentsByObjectTypeByObjectIdErrors 
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Content object not found
      */
@@ -10102,7 +10970,13 @@ export type PutCollectionsByCollectionIdContentsByObjectTypeByObjectIdData = {
         object_type: string;
         object_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the content order is reindexed using the low priority queue when the immediate reindex fails
+         *
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/collections/{collection_id}/contents/{object_type}/{object_id}/';
 };
 
@@ -10146,11 +11020,20 @@ export type PostCollectionsByCollectionIdContentsByObjectTypeByObjectIdReindexDa
         object_type: string;
         object_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the content order is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/collections/{collection_id}/contents/{object_type}/{object_id}/reindex/';
 };
 
 export type PostCollectionsByCollectionIdContentsByObjectTypeByObjectIdReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -10171,7 +11054,7 @@ export type PostCollectionsByCollectionIdContentsByObjectTypeByObjectIdReindexEr
 
 export type PostCollectionsByCollectionIdContentsByObjectTypeByObjectIdReindexResponses = {
     /**
-     * ID and status of the job
+     * Reindex has been scheduled
      */
     201: unknown;
 };
@@ -10283,7 +11166,7 @@ export type DeleteCollectionsByCollectionIdPurgeErrors = {
      */
     401: unknown;
     /**
-     * Forbidden - Collection is not empty
+     * Permission to this resource is denied
      */
     403: unknown;
     /**
@@ -10321,11 +11204,32 @@ export type PostCollectionsByCollectionIdReindexData = {
     path: {
         collection_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the collection is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+        /**
+         * Set when the reindex is triggered by a sync from another data center
+         */
+        dc_sync?: boolean;
+        /**
+         * ID of the collection's previous parent, when reindexing after a move
+         */
+        old_parent_id?: string;
+        /**
+         * ID of the collection's new parent, when reindexing after a move
+         */
+        new_parent_id?: string;
+    };
     url: '/v1/collections/{collection_id}/reindex/';
 };
 
 export type PostCollectionsByCollectionIdReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -10346,7 +11250,7 @@ export type PostCollectionsByCollectionIdReindexError = PostCollectionsByCollect
 
 export type PostCollectionsByCollectionIdReindexResponses = {
     /**
-     * ID and status of the job
+     * Reindex has been scheduled
      */
     201: unknown;
 };
@@ -10361,11 +11265,20 @@ export type PostCollectionsByCollectionIdReindexContentsData = {
     path: {
         collection_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the collection is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/collections/{collection_id}/reindex/contents/';
 };
 
 export type PostCollectionsByCollectionIdReindexContentsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -10386,7 +11299,7 @@ export type PostCollectionsByCollectionIdReindexContentsError = PostCollectionsB
 
 export type PostCollectionsByCollectionIdReindexContentsResponses = {
     /**
-     * ID and status of the job
+     * Reindex has been scheduled
      */
     201: unknown;
 };
@@ -10410,7 +11323,7 @@ export type PutCollectionsByCollectionIdRestoreErrors = {
      */
     401: unknown;
     /**
-     * Forbidden - Collection is not empty
+     * Permission to this resource is denied
      */
     403: unknown;
     /**
@@ -10429,7 +11342,7 @@ export type PutCollectionsByCollectionIdRestoreError = PutCollectionsByCollectio
 
 export type PutCollectionsByCollectionIdRestoreResponses = {
     /**
-     * Without body
+     * Status and job_id
      */
     202: {
         job_id?: string | null;
@@ -10488,7 +11401,12 @@ export type GetCollectionsByCollectionIdSharesAllData = {
     path: {
         collection_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Include automatic approval shares
+         */
+        include_automatic_approval_share?: boolean;
+    };
     url: '/v1/collections/{collection_id}/shares/all/';
 };
 
@@ -10582,11 +11500,11 @@ export type PostCollectionsByCollectionIdSubcollectionsData = {
         /**
          * Copy collection acls.
          */
-        copy_acl?: string;
+        copy_acl?: boolean;
         /**
          * Copy collection keyframes.
          */
-        copy_keyframes?: string;
+        copy_keyframes?: boolean;
     };
     url: '/v1/collections/{collection_id}/subcollections/';
 };
@@ -10600,6 +11518,10 @@ export type PostCollectionsByCollectionIdSubcollectionsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
     /**
      * Collection not found
      */
@@ -10616,7 +11538,7 @@ export type PostCollectionsByCollectionIdSubcollectionsError = PostCollectionsBy
 
 export type PostCollectionsByCollectionIdSubcollectionsResponses = {
     /**
-     * Returns an updated collection
+     * Returns a created collection
      */
     201: CollectionSchema;
 };
@@ -10628,7 +11550,12 @@ export type PostCollectionsByCollectionIdViewsData = {
     path: {
         collection_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the collection is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/collections/{collection_id}/views/';
 };
 
@@ -10730,6 +11657,10 @@ export type PostCustomActionsSharedByContextByActionIdCallbackErrors = {
      */
     404: unknown;
     /**
+     * Custom action is disabled
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10744,6 +11675,10 @@ export type PostCustomActionsSharedByContextByActionIdCallbackResponses = {
      * Returns a custom action reply
      */
     200: CustomActionCallbackReplySchema;
+    /**
+     * Custom action call scheduled
+     */
+    202: unknown;
 };
 
 export type PostCustomActionsSharedByContextByActionIdCallbackResponse = PostCustomActionsSharedByContextByActionIdCallbackResponses[keyof PostCustomActionsSharedByContextByActionIdCallbackResponses];
@@ -10811,6 +11746,10 @@ export type PostCustomActionsByContextErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10848,6 +11787,14 @@ export type DeleteCustomActionsByContextByActionIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * Custom action does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -10887,6 +11834,10 @@ export type GetCustomActionsByContextByActionIdErrors = {
      */
     401: unknown;
     /**
+     * Custom action does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10898,7 +11849,7 @@ export type GetCustomActionsByContextByActionIdError = GetCustomActionsByContext
 
 export type GetCustomActionsByContextByActionIdResponses = {
     /**
-     * Returns a created asset custom action
+     * Returns a custom action
      */
     200: CustomActionSchema;
 };
@@ -10928,6 +11879,14 @@ export type PatchCustomActionsByContextByActionIdErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * Custom action does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10939,7 +11898,7 @@ export type PatchCustomActionsByContextByActionIdError = PatchCustomActionsByCon
 
 export type PatchCustomActionsByContextByActionIdResponses = {
     /**
-     * Returns an created custom action
+     * Returns an updated custom action
      */
     200: CustomActionSchema;
 };
@@ -10969,6 +11928,14 @@ export type PutCustomActionsByContextByActionIdErrors = {
      */
     401: unknown;
     /**
+     * Permission denied
+     */
+    403: unknown;
+    /**
+     * Custom action does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -10980,7 +11947,7 @@ export type PutCustomActionsByContextByActionIdError = PutCustomActionsByContext
 
 export type PutCustomActionsByContextByActionIdResponses = {
     /**
-     * Returns an created custom action
+     * Returns an updated custom action
      */
     200: CustomActionSchema;
 };
@@ -11014,6 +11981,10 @@ export type PostCustomActionsByContextByActionIdCallbackErrors = {
      */
     404: unknown;
     /**
+     * Custom action is disabled
+     */
+    409: unknown;
+    /**
      * Error response
      */
     default: {
@@ -11028,6 +11999,10 @@ export type PostCustomActionsByContextByActionIdCallbackResponses = {
      * Returns a custom action reply
      */
     200: CustomActionCallbackReplySchema;
+    /**
+     * Custom action call scheduled
+     */
+    202: unknown;
 };
 
 export type PostCustomActionsByContextByActionIdCallbackResponse = PostCustomActionsByContextByActionIdCallbackResponses[keyof PostCustomActionsByContextByActionIdCallbackResponses];
@@ -11051,6 +12026,10 @@ export type DeleteDeleteQueueAssetsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -11104,6 +12083,10 @@ export type GetDeleteQueueAssetsErrors = {
      */
     401: unknown;
     /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
      * Requested page does not exist
      */
     404: unknown;
@@ -11119,7 +12102,7 @@ export type GetDeleteQueueAssetsError = GetDeleteQueueAssetsErrors[keyof GetDele
 
 export type GetDeleteQueueAssetsResponses = {
     /**
-     * Returns a list of asset
+     * Returns a list of assets
      */
     200: AssetsSchema;
 };
@@ -11145,6 +12128,10 @@ export type PostDeleteQueueAssetsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -11211,6 +12198,10 @@ export type PostDeleteQueueAssetsPurgeAllData = {
 
 export type PostDeleteQueueAssetsPurgeAllErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -11245,6 +12236,10 @@ export type PostDeleteQueueAssetsRestoreAllData = {
 };
 
 export type PostDeleteQueueAssetsRestoreAllErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11291,6 +12286,10 @@ export type PostDeleteQueueBulkErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -11345,10 +12344,6 @@ export type DeleteDeleteQueueCollectionsResponses = {
     /**
      * Without body
      */
-    201: unknown;
-    /**
-     * No Content
-     */
     204: void;
 };
 
@@ -11387,6 +12382,10 @@ export type GetDeleteQueueCollectionsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -11503,6 +12502,10 @@ export type PostDeleteQueueCollectionsPurgeAllData = {
 
 export type PostDeleteQueueCollectionsPurgeAllErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -11537,6 +12540,10 @@ export type PostDeleteQueueCollectionsRestoreAllData = {
 };
 
 export type PostDeleteQueueCollectionsRestoreAllErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -11573,6 +12580,10 @@ export type PostDeleteQueuePurgeAllData = {
 
 export type PostDeleteQueuePurgeAllErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
@@ -11605,7 +12616,12 @@ export type DeleteFavoritesData = {
      */
     body: BulkDeleteFromFavoritesSchema;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * If true, the objects are indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/favorites/';
 };
 
@@ -11703,7 +12719,12 @@ export type PostFavoritesData = {
      */
     body: BulkAddToFavoritesSchema;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * If true, the objects are indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/favorites/';
 };
 
@@ -11716,6 +12737,10 @@ export type PostFavoritesErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission check failed
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -11940,7 +12965,20 @@ export type PostPlaylistsData = {
      */
     body: PlaylistCreateSchemaWritable;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Adds default ACLs to a playlist
+         */
+        apply_default_acls?: boolean;
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+        /**
+         * If true, the playlist is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/playlists/';
 };
 
@@ -12018,7 +13056,12 @@ export type GetPlaylistsByPlaylistIdData = {
     path: {
         playlist_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * include info about the user who created this playlist
+         */
+        include_users?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/';
 };
 
@@ -12031,6 +13074,10 @@ export type GetPlaylistsByPlaylistIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Playlist does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -12058,7 +13105,16 @@ export type PatchPlaylistsByPlaylistIdData = {
     path: {
         playlist_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+        /**
+         * If true, the playlist is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/';
 };
 
@@ -12102,7 +13158,16 @@ export type PutPlaylistsByPlaylistIdData = {
     path: {
         playlist_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+        /**
+         * If true, the playlist is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/';
 };
 
@@ -12200,7 +13265,16 @@ export type PostPlaylistsByPlaylistIdItemsData = {
     path: {
         playlist_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+        /**
+         * If true, the playlist is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/items/';
 };
 
@@ -12213,6 +13287,10 @@ export type PostPlaylistsByPlaylistIdItemsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Playlist does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -12238,7 +13316,12 @@ export type DeletePlaylistsByPlaylistIdItemsByItemIdData = {
         playlist_id: string;
         item_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/items/{item_id}/';
 };
 
@@ -12283,7 +13366,12 @@ export type PatchPlaylistsByPlaylistIdItemsByItemIdData = {
         playlist_id: string;
         item_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/items/{item_id}/';
 };
 
@@ -12296,6 +13384,10 @@ export type PatchPlaylistsByPlaylistIdItemsByItemIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Playlist or playlist item does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -12324,7 +13416,12 @@ export type PutPlaylistsByPlaylistIdItemsByItemIdData = {
         playlist_id: string;
         item_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/items/{item_id}/';
 };
 
@@ -12337,6 +13434,10 @@ export type PutPlaylistsByPlaylistIdItemsByItemIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Playlist or playlist item does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -12365,7 +13466,12 @@ export type PutPlaylistsByPlaylistIdItemsByItemIdPositionData = {
         playlist_id: string;
         item_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/items/{item_id}/position/';
 };
 
@@ -12378,6 +13484,10 @@ export type PutPlaylistsByPlaylistIdItemsByItemIdPositionErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Playlist does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -12447,7 +13557,12 @@ export type PostPlaylistsByPlaylistIdReindexData = {
     path: {
         playlist_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/playlists/{playlist_id}/reindex/';
 };
 
@@ -12559,7 +13674,20 @@ export type PostPortalsData = {
      */
     body: PortalCreateSchemaWritable;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Adds default ACLs to a portal
+         */
+        apply_default_acls?: boolean;
+        /**
+         * If true, the portal is indexed immediately
+         */
+        index_immediately?: boolean;
+        /**
+         * If true, the portal is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/portals/';
 };
 
@@ -12572,6 +13700,10 @@ export type PostPortalsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Portal limit reached
+     */
+    402: unknown;
     /**
      * Error response
      */
@@ -12637,7 +13769,12 @@ export type GetPortalsByPortalIdData = {
     path: {
         portal_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * include info about the user who created this portal
+         */
+        include_users?: boolean;
+    };
     url: '/v1/portals/{portal_id}/';
 };
 
@@ -12650,6 +13787,10 @@ export type GetPortalsByPortalIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Portal does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -12677,7 +13818,12 @@ export type PatchPortalsByPortalIdData = {
     path: {
         portal_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the portal is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/portals/{portal_id}/';
 };
 
@@ -12721,7 +13867,12 @@ export type PutPortalsByPortalIdData = {
     path: {
         portal_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the portal is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/portals/{portal_id}/';
 };
 
@@ -12803,7 +13954,12 @@ export type PostPortalsByPortalIdLogoData = {
     path: {
         portal_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the portal is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/portals/{portal_id}/logo/';
 };
 
@@ -12847,7 +14003,12 @@ export type PostPortalsByPortalIdReindexData = {
     path: {
         portal_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the portal is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/portals/{portal_id}/reindex/';
 };
 
@@ -12951,7 +14112,12 @@ export type PostProjectsData = {
      */
     body: ProjectCreateSchemaWritable;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * If true, the project is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/projects/';
 };
 
@@ -12964,6 +14130,14 @@ export type PostProjectsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Access to parent collection denied
+     */
+    403: unknown;
+    /**
+     * Collection or parent collection does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -13002,6 +14176,10 @@ export type DeleteProjectsByProjectIdErrors = {
      */
     401: unknown;
     /**
+     * You are not a member of this project
+     */
+    403: unknown;
+    /**
      * Project does not exist
      */
     404: unknown;
@@ -13017,11 +14195,7 @@ export type DeleteProjectsByProjectIdError = DeleteProjectsByProjectIdErrors[key
 
 export type DeleteProjectsByProjectIdResponses = {
     /**
-     * Deletion has been scheduled
-     */
-    202: unknown;
-    /**
-     * No Content
+     * Successfully deleted
      */
     204: void;
 };
@@ -13052,6 +14226,14 @@ export type GetProjectsByProjectIdErrors = {
      */
     401: unknown;
     /**
+     * You are not a member of this project
+     */
+    403: unknown;
+    /**
+     * Project does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13066,6 +14248,10 @@ export type GetProjectsByProjectIdResponses = {
      * Returns a project
      */
     200: ProjectSchema;
+    /**
+     * Returns a project from the database when it is not found in the search index
+     */
+    202: ProjectSchema;
 };
 
 export type GetProjectsByProjectIdResponse = GetProjectsByProjectIdResponses[keyof GetProjectsByProjectIdResponses];
@@ -13078,7 +14264,12 @@ export type PatchProjectsByProjectIdData = {
     path: {
         project_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the project is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/projects/{project_id}/';
 };
 
@@ -13091,6 +14282,10 @@ export type PatchProjectsByProjectIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * You are not a member of this project
+     */
+    403: unknown;
     /**
      * Project does not exist
      */
@@ -13122,7 +14317,12 @@ export type PutProjectsByProjectIdData = {
     path: {
         project_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the project is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/projects/{project_id}/';
 };
 
@@ -13135,6 +14335,10 @@ export type PutProjectsByProjectIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * You are not a member of this project
+     */
+    403: unknown;
     /**
      * Project does not exist
      */
@@ -13176,6 +14380,10 @@ export type GetProjectsByProjectIdMembersErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * You are not a member of this project
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -13221,6 +14429,10 @@ export type PostProjectsByProjectIdMembersErrors = {
      */
     401: unknown;
     /**
+     * You are not a member of this project
+     */
+    403: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13259,7 +14471,11 @@ export type DeleteProjectsByProjectIdMembersByMemberIdErrors = {
      */
     401: unknown;
     /**
-     * Project does not exist
+     * You are not a member of this project
+     */
+    403: unknown;
+    /**
+     * Project member does not exist
      */
     404: unknown;
     /**
@@ -13301,6 +14517,14 @@ export type GetProjectsByProjectIdMembersByMemberIdErrors = {
      */
     401: unknown;
     /**
+     * You are not a member of this project
+     */
+    403: unknown;
+    /**
+     * Project member does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13327,15 +14551,28 @@ export type PostProjectsByProjectIdReindexData = {
     path: {
         project_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the project is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/projects/{project_id}/reindex/';
 };
 
 export type PostProjectsByProjectIdReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
+    /**
+     * You are not a member of this project
+     */
+    403: unknown;
     /**
      * Project does not exist
      */
@@ -13399,7 +14636,7 @@ export type GetPublicationsDestinationsAccountsResponses = {
     /**
      * Returns a list of destination accounts.
      */
-    200: DestinationItemsSchema;
+    200: DestinationAccountItemsSchema;
 };
 
 export type GetPublicationsDestinationsAccountsResponse = GetPublicationsDestinationsAccountsResponses[keyof GetPublicationsDestinationsAccountsResponses];
@@ -13451,16 +14688,100 @@ export type GetPublicationsDestinationsPlatformsResponses = {
 
 export type GetPublicationsDestinationsPlatformsResponse = GetPublicationsDestinationsPlatformsResponses[keyof GetPublicationsDestinationsPlatformsResponses];
 
-export type GetPublicationsDraftsByAssetIdData = {
+export type GetPublicationsDraftsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Filter by asset_id (repeatable)
+         */
+        asset_id?: string;
+        /**
+         * Filter by clip_id (repeatable)
+         */
+        clip_id?: string;
+        /**
+         * Filter by created_by_user (repeatable)
+         */
+        created_by_user?: string;
+        /**
+         * Filter by updated_by_user (repeatable)
+         */
+        updated_by_user?: string;
+        /**
+         * Filter by template_id (repeatable)
+         */
+        template_id?: string;
+        /**
+         * Filter by the id of a destination (repeatable)
+         */
+        destination_id?: string;
+        /**
+         * Filter by status, `DRAFT` or `PUBLISHED` (repeatable)
+         */
+        status?: string;
+        /**
+         * Filter by date_created. Can either be a single ISO8601 timestamp or two timestamps separated by a semicolon `;`. The timestamp can also be expressed as number of milliseconds since Jan 1 1970 (epoch) or as Elasticsearch date math (e.g. `now-7d/d`). Either timestamp can also be replaced with an asterisk `*` to make the query open ended. Times are UTC.
+         * For example: 2026-11-01T00:00:00Z;2026-11-08T00:00:00Z
+         */
+        date_created?: string;
+        /**
+         * Filter by date_modified. Can either be a single ISO8601 timestamp or two timestamps separated by a semicolon `;`. The timestamp can also be expressed as number of milliseconds since Jan 1 1970 (epoch) or as Elasticsearch date math (e.g. `now-7d/d`). Either timestamp can also be replaced with an asterisk `*` to make the query open ended. Times are UTC.
+         * For example: now-7d/d;*
+         */
+        date_modified?: string;
+        /**
+         * Free text search over the draft title, with wildcard (`*`) support
+         */
+        query?: string;
+        /**
+         * A comma separated list of fieldnames with order. Defaults to date_modified,desc. For example - title,asc;date_created,desc
+         */
+        sort?: string;
+        page?: number;
+        per_page?: number;
+    };
+    url: '/v1/publications/drafts/';
+};
+
+export type GetPublicationsDraftsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetPublicationsDraftsError = GetPublicationsDraftsErrors[keyof GetPublicationsDraftsErrors];
+
+export type GetPublicationsDraftsResponses = {
+    /**
+     * A list of publication drafts.
+     */
+    200: PublicationDraftObjectsSchema;
+};
+
+export type GetPublicationsDraftsResponse = GetPublicationsDraftsResponses[keyof GetPublicationsDraftsResponses];
+
+export type GetPublicationsDraftsAssetsByAssetIdData = {
     body?: never;
     path: {
         asset_id: string;
     };
     query?: never;
-    url: '/v1/publications/drafts/{asset_id}/';
+    url: '/v1/publications/drafts/assets/{asset_id}/';
 };
 
-export type GetPublicationsDraftsByAssetIdErrors = {
+export type GetPublicationsDraftsAssetsByAssetIdErrors = {
     /**
      * Token is invalid
      */
@@ -13489,16 +14810,292 @@ export type GetPublicationsDraftsByAssetIdErrors = {
     };
 };
 
-export type GetPublicationsDraftsByAssetIdError = GetPublicationsDraftsByAssetIdErrors[keyof GetPublicationsDraftsByAssetIdErrors];
+export type GetPublicationsDraftsAssetsByAssetIdError = GetPublicationsDraftsAssetsByAssetIdErrors[keyof GetPublicationsDraftsAssetsByAssetIdErrors];
 
-export type GetPublicationsDraftsByAssetIdResponses = {
+export type GetPublicationsDraftsAssetsByAssetIdResponses = {
     /**
      * Returns the iconik-native fields saved for the draft.
      */
     200: PublicationDraftSchema;
 };
 
-export type GetPublicationsDraftsByAssetIdResponse = GetPublicationsDraftsByAssetIdResponses[keyof GetPublicationsDraftsByAssetIdResponses];
+export type GetPublicationsDraftsAssetsByAssetIdResponse = GetPublicationsDraftsAssetsByAssetIdResponses[keyof GetPublicationsDraftsAssetsByAssetIdResponses];
+
+export type PostPublicationsDraftsSyncData = {
+    /**
+     * body
+     */
+    body: PublicationDraftObjectSchemaWritable;
+    path?: never;
+    query?: never;
+    url: '/v1/publications/drafts/sync/';
+};
+
+export type PostPublicationsDraftsSyncErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Not allowed to write the source asset
+     */
+    403: unknown;
+    /**
+     * The source asset does not exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostPublicationsDraftsSyncError = PostPublicationsDraftsSyncErrors[keyof PostPublicationsDraftsSyncErrors];
+
+export type PostPublicationsDraftsSyncResponses = {
+    /**
+     * The created draft. Its `id` is returned so the backend can store it and reference the draft later (update / delete).
+     */
+    201: PublicationDraftObjectSchema;
+};
+
+export type PostPublicationsDraftsSyncResponse = PostPublicationsDraftsSyncResponses[keyof PostPublicationsDraftsSyncResponses];
+
+export type DeletePublicationsDraftsSyncByDraftIdData = {
+    body?: never;
+    path: {
+        draft_id: string;
+    };
+    query?: never;
+    url: '/v1/publications/drafts/sync/{draft_id}/';
+};
+
+export type DeletePublicationsDraftsSyncByDraftIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Not allowed to delete the draft
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeletePublicationsDraftsSyncByDraftIdError = DeletePublicationsDraftsSyncByDraftIdErrors[keyof DeletePublicationsDraftsSyncByDraftIdErrors];
+
+export type DeletePublicationsDraftsSyncByDraftIdResponses = {
+    /**
+     * The draft was deleted (or did not exist).
+     */
+    204: void;
+};
+
+export type DeletePublicationsDraftsSyncByDraftIdResponse = DeletePublicationsDraftsSyncByDraftIdResponses[keyof DeletePublicationsDraftsSyncByDraftIdResponses];
+
+export type PatchPublicationsDraftsSyncByDraftIdData = {
+    /**
+     * body
+     */
+    body: PublicationDraftSyncUpdateSchemaWritable;
+    path: {
+        draft_id: string;
+    };
+    query?: never;
+    url: '/v1/publications/drafts/sync/{draft_id}/';
+};
+
+export type PatchPublicationsDraftsSyncByDraftIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Not allowed to write the draft
+     */
+    403: unknown;
+    /**
+     * The draft does not exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PatchPublicationsDraftsSyncByDraftIdError = PatchPublicationsDraftsSyncByDraftIdErrors[keyof PatchPublicationsDraftsSyncByDraftIdErrors];
+
+export type PatchPublicationsDraftsSyncByDraftIdResponses = {
+    /**
+     * The updated draft.
+     */
+    200: PublicationDraftObjectSchema;
+};
+
+export type PatchPublicationsDraftsSyncByDraftIdResponse = PatchPublicationsDraftsSyncByDraftIdResponses[keyof PatchPublicationsDraftsSyncByDraftIdResponses];
+
+export type DeletePublicationsDraftsByDraftIdData = {
+    body?: never;
+    path: {
+        draft_id: string;
+    };
+    query?: never;
+    url: '/v1/publications/drafts/{draft_id}/';
+};
+
+export type DeletePublicationsDraftsByDraftIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * User is not allowed to delete the clip in Wildmoka
+     */
+    403: unknown;
+    /**
+     * The draft does not exist
+     */
+    404: unknown;
+    /**
+     * Publishing is not configured
+     */
+    422: unknown;
+    /**
+     * Failed to reach Wildmoka
+     */
+    502: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeletePublicationsDraftsByDraftIdError = DeletePublicationsDraftsByDraftIdErrors[keyof DeletePublicationsDraftsByDraftIdErrors];
+
+export type DeletePublicationsDraftsByDraftIdResponses = {
+    /**
+     * The draft was deleted.
+     */
+    204: void;
+};
+
+export type DeletePublicationsDraftsByDraftIdResponse = DeletePublicationsDraftsByDraftIdResponses[keyof DeletePublicationsDraftsByDraftIdResponses];
+
+export type GetPublicationsDraftsByDraftIdData = {
+    body?: never;
+    path: {
+        draft_id: string;
+    };
+    query?: never;
+    url: '/v1/publications/drafts/{draft_id}/';
+};
+
+export type GetPublicationsDraftsByDraftIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * The draft does not exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetPublicationsDraftsByDraftIdError = GetPublicationsDraftsByDraftIdErrors[keyof GetPublicationsDraftsByDraftIdErrors];
+
+export type GetPublicationsDraftsByDraftIdResponses = {
+    /**
+     * The publication draft.
+     */
+    200: PublicationDraftObjectSchema;
+};
+
+export type GetPublicationsDraftsByDraftIdResponse = GetPublicationsDraftsByDraftIdResponses[keyof GetPublicationsDraftsByDraftIdResponses];
+
+export type PostPublicationsDraftsByDraftIdReindexData = {
+    /**
+     * body
+     */
+    body: ReindexPublicationDraftSchema;
+    path: {
+        draft_id: string;
+    };
+    query?: {
+        /**
+         * If true, the draft is indexed immediately instead of via a background task
+         */
+        index_immediately?: boolean;
+    };
+    url: '/v1/publications/drafts/{draft_id}/reindex/';
+};
+
+export type PostPublicationsDraftsByDraftIdReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * The draft does not exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostPublicationsDraftsByDraftIdReindexError = PostPublicationsDraftsByDraftIdReindexErrors[keyof PostPublicationsDraftsByDraftIdReindexErrors];
+
+export type PostPublicationsDraftsByDraftIdReindexResponses = {
+    /**
+     * Reindex scheduled (or performed when index_immediately is set)
+     */
+    201: unknown;
+};
 
 export type PostPublicationsJobsData = {
     /**
@@ -13527,6 +15124,14 @@ export type PostPublicationsJobsErrors = {
      * Requested page does not exist
      */
     404: unknown;
+    /**
+     * Publishing is not configured
+     */
+    422: unknown;
+    /**
+     * Failed to reach Wildmoka
+     */
+    502: unknown;
     /**
      * Error response
      */
@@ -13564,6 +15169,14 @@ export type GetPublicationsTemplatesErrors = {
      * Requested page does not exist
      */
     404: unknown;
+    /**
+     * Publishing is not configured
+     */
+    422: unknown;
+    /**
+     * Failed to reach Wildmoka
+     */
+    502: unknown;
     /**
      * Error response
      */
@@ -13603,6 +15216,10 @@ export type GetPublicationsTokenErrors = {
      * Requested page does not exist
      */
     404: unknown;
+    /**
+     * Publishing is not configured
+     */
+    422: unknown;
     /**
      * Error response
      */
@@ -13648,6 +15265,10 @@ export type PostPublicationsByPublicationIdCancelErrors = {
      * Publishing is not configured
      */
     422: unknown;
+    /**
+     * Failed to reach Wildmoka
+     */
+    502: unknown;
     /**
      * Error response
      */
@@ -13701,6 +15322,154 @@ export type PostReindexBulkResponses = {
     200: unknown;
 };
 
+export type PostSearchCriteriaApprovalsBulkData = {
+    /**
+     * body
+     */
+    body: SearchBulkSetApprovalSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/search_criteria/approvals/bulk/';
+};
+
+export type PostSearchCriteriaApprovalsBulkErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaApprovalsBulkError = PostSearchCriteriaApprovalsBulkErrors[keyof PostSearchCriteriaApprovalsBulkErrors];
+
+export type PostSearchCriteriaApprovalsBulkResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
+
+export type PostSearchCriteriaApprovalsBulkRemoveData = {
+    /**
+     * body
+     */
+    body: SearchBulkRemoveApprovalSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/search_criteria/approvals/bulk_remove/';
+};
+
+export type PostSearchCriteriaApprovalsBulkRemoveErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaApprovalsBulkRemoveError = PostSearchCriteriaApprovalsBulkRemoveErrors[keyof PostSearchCriteriaApprovalsBulkRemoveErrors];
+
+export type PostSearchCriteriaApprovalsBulkRemoveResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
+
+export type PostSearchCriteriaDeleteQueueBulkData = {
+    /**
+     * body
+     */
+    body: SearchBulkDeleteSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/search_criteria/delete_queue/bulk/';
+};
+
+export type PostSearchCriteriaDeleteQueueBulkErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Access denied for share users
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaDeleteQueueBulkError = PostSearchCriteriaDeleteQueueBulkErrors[keyof PostSearchCriteriaDeleteQueueBulkErrors];
+
+export type PostSearchCriteriaDeleteQueueBulkResponses = {
+    /**
+     * Bulk delete was scheduled
+     */
+    202: unknown;
+};
+
+export type PostSearchCriteriaReindexBulkData = {
+    /**
+     * body
+     */
+    body: SearchReindexBulkActionSchema;
+    path?: never;
+    query?: never;
+    url: '/v1/search_criteria/reindex/bulk/';
+};
+
+export type PostSearchCriteriaReindexBulkErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostSearchCriteriaReindexBulkError = PostSearchCriteriaReindexBulkErrors[keyof PostSearchCriteriaReindexBulkErrors];
+
+export type PostSearchCriteriaReindexBulkResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
+
 export type PostSegmentsReindexData = {
     /**
      * body
@@ -13712,6 +15481,10 @@ export type PostSegmentsReindexData = {
 };
 
 export type PostSegmentsReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -13803,7 +15576,12 @@ export type PostSequencesData = {
      */
     body: SequenceCreateSchemaWritable;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * If true, the sequence is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/sequences/';
 };
 
@@ -13881,7 +15659,12 @@ export type GetSequencesBySequenceIdData = {
     path: {
         sequence_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * include info about the user who created this sequence
+         */
+        include_users?: boolean;
+    };
     url: '/v1/sequences/{sequence_id}/';
 };
 
@@ -13894,6 +15677,10 @@ export type GetSequencesBySequenceIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Sequence does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -13921,7 +15708,12 @@ export type PatchSequencesBySequenceIdData = {
     path: {
         sequence_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the sequence is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/sequences/{sequence_id}/';
 };
 
@@ -13965,7 +15757,12 @@ export type PutSequencesBySequenceIdData = {
     path: {
         sequence_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the sequence is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+    };
     url: '/v1/sequences/{sequence_id}/';
 };
 
@@ -14044,7 +15841,7 @@ export type GetSequencesBySequenceIdItemsError = GetSequencesBySequenceIdItemsEr
 
 export type GetSequencesBySequenceIdItemsResponses = {
     /**
-     * Returns a list of sequences
+     * Returns a list of sequence items
      */
     200: SequenceItemsSchema;
 };
@@ -14072,6 +15869,10 @@ export type PostSequencesBySequenceIdItemsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Sequence does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -14156,6 +15957,10 @@ export type PutSequencesBySequenceIdItemsByItemIdPositionErrors = {
      */
     401: unknown;
     /**
+     * Sequence does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -14182,7 +15987,12 @@ export type PostSequencesBySequenceIdReindexData = {
     path: {
         sequence_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the sequence is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/sequences/{sequence_id}/reindex/';
 };
 
@@ -14238,7 +16048,7 @@ export type PostShareByObjectTypeErrors = {
      */
     401: unknown;
     /**
-     * Shares are restricted by system administator
+     * Shares are restricted by system administrator
      */
     403: unknown;
     /**
@@ -14304,6 +16114,15 @@ export type GetSharesData = {
          */
         expires?: string;
         /**
+         * Filter by starts Can either be a single ISO8601 timestamp or two timestamps separated by a semicolon `;`. The timestamp can also be expressed as number of milliseconds since Jan 1 1970 (epoch). Either timestamp can also be replaced with an asterisk `*` to make the query open ended.
+         * For example: *;1544450400
+         */
+        starts?: string;
+        /**
+         * Filter by schedule status (comma separated), derived from starts and expires. One or more of: SCHEDULED, ACTIVE, EXPIRED
+         */
+        schedule_status?: string;
+        /**
          * Include shares created by the current user
          */
         include_created_by_me?: boolean;
@@ -14331,6 +16150,10 @@ export type GetSharesData = {
          * A comma separated list of fieldnames with order. For example - title,asc;object_type,desc
          */
         sort?: string;
+        /**
+         * Include automatic approval shares
+         */
+        include_automatic_approval_share?: boolean;
     };
     url: '/v1/shares/';
 };
@@ -14419,6 +16242,15 @@ export type GetSharesAllData = {
          */
         expires?: string;
         /**
+         * Filter by starts Can either be a single ISO8601 timestamp or two timestamps separated by a semicolon `;`. The timestamp can also be expressed as number of milliseconds since Jan 1 1970 (epoch). Either timestamp can also be replaced with an asterisk `*` to make the query open ended.
+         * For example: *;1544450400
+         */
+        starts?: string;
+        /**
+         * Filter by schedule status (comma separated), derived from starts and expires. One or more of: SCHEDULED, ACTIVE, EXPIRED
+         */
+        schedule_status?: string;
+        /**
          * Which page number to fetch
          */
         page?: number;
@@ -14438,6 +16270,10 @@ export type GetSharesAllData = {
          * A comma separated list of fieldnames with order. For example - title,asc;object_type,desc
          */
         sort?: string;
+        /**
+         * Include automatic approval shares
+         */
+        include_automatic_approval_share?: boolean;
     };
     url: '/v1/shares/all/';
 };
@@ -14693,9 +16529,17 @@ export type PostSharesAuthLoginErrors = {
      */
     400: unknown;
     /**
+     * Share link access is not allowed when forensic watermarking is enabled
+     */
+    401: unknown;
+    /**
      * Share does not exist
      */
     404: unknown;
+    /**
+     * The share has not started yet; starts in the body is its start date
+     */
+    423: unknown;
     /**
      * Error response
      */
@@ -14739,6 +16583,10 @@ export type GetSharesAuthTokenErrors = {
      */
     404: unknown;
     /**
+     * The share has not started yet; starts in the body is its start date
+     */
+    423: unknown;
+    /**
      * Error response
      */
     default: {
@@ -14750,7 +16598,7 @@ export type GetSharesAuthTokenError = GetSharesAuthTokenErrors[keyof GetSharesAu
 
 export type GetSharesAuthTokenResponses = {
     /**
-     * Returns an updated share
+     * Returns the share token details
      */
     200: ShareTokenSchema;
 };
@@ -14773,9 +16621,17 @@ export type PutSharesAuthTokenErrors = {
      */
     400: unknown;
     /**
+     * Share-Auth-Token is missing or invalid
+     */
+    401: unknown;
+    /**
      * Share does not exist
      */
     404: unknown;
+    /**
+     * The share has not started yet; starts in the body is its start date
+     */
+    423: unknown;
     /**
      * Error response
      */
@@ -14830,11 +16686,11 @@ export type DeleteSharesBulkError = DeleteSharesBulkErrors[keyof DeleteSharesBul
 
 export type DeleteSharesBulkResponses = {
     /**
-     * Accepted
+     * Without body
      */
     202: unknown;
     /**
-     * Without body
+     * No Content
      */
     204: void;
 };
@@ -14877,6 +16733,10 @@ export type DeleteSharesBulkAllError = DeleteSharesBulkAllErrors[keyof DeleteSha
 export type DeleteSharesBulkAllResponses = {
     /**
      * Without body
+     */
+    202: unknown;
+    /**
+     * No Content
      */
     204: void;
 };
@@ -15002,6 +16862,10 @@ export type PostSharesByShareIdMagicLinkValidateErrors = {
      */
     404: unknown;
     /**
+     * The share has not started yet; starts in the body is its start date
+     */
+    423: unknown;
+    /**
      * Rate limit exceeded
      */
     429: unknown;
@@ -15081,7 +16945,7 @@ export type DeleteSyncSessionsBySyncSessionIdErrors = {
      */
     401: unknown;
     /**
-     * Playlist does not exist
+     * Sync session does not exist
      */
     404: unknown;
     /**
@@ -15319,7 +17183,7 @@ export type GetByObjectTypeByObjectIdApprovalsError = GetByObjectTypeByObjectIdA
 
 export type GetByObjectTypeByObjectIdApprovalsResponses = {
     /**
-     * Returns an objects approval
+     * Returns a list of approvals
      */
     200: ApprovalsBySchema;
 };
@@ -15364,9 +17228,9 @@ export type PutByObjectTypeByObjectIdApprovalsError = PutByObjectTypeByObjectIdA
 
 export type PutByObjectTypeByObjectIdApprovalsResponses = {
     /**
-     * Returns an objects approval
+     * Returns an object's approval
      */
-    200: ApprovalBySchema;
+    201: ApprovalBySchema;
 };
 
 export type PutByObjectTypeByObjectIdApprovalsResponse = PutByObjectTypeByObjectIdApprovalsResponses[keyof PutByObjectTypeByObjectIdApprovalsResponses];
@@ -15391,6 +17255,10 @@ export type DeleteByObjectTypeByObjectIdApprovalsExternalByEmailErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Cannot delete other users' requests
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -15449,11 +17317,7 @@ export type DeleteByObjectTypeByObjectIdApprovalsRequestError = DeleteByObjectTy
 
 export type DeleteByObjectTypeByObjectIdApprovalsRequestResponses = {
     /**
-     * Returns a objects approval
-     */
-    200: ApprovalSchema;
-    /**
-     * No Content
+     * Empty body
      */
     204: void;
 };
@@ -15495,7 +17359,7 @@ export type GetByObjectTypeByObjectIdApprovalsRequestError = GetByObjectTypeByOb
 
 export type GetByObjectTypeByObjectIdApprovalsRequestResponses = {
     /**
-     * Returns a objects approval
+     * Returns an object's approval request
      */
     200: ApprovalSchema;
 };
@@ -15540,7 +17404,7 @@ export type PatchByObjectTypeByObjectIdApprovalsRequestError = PatchByObjectType
 
 export type PatchByObjectTypeByObjectIdApprovalsRequestResponses = {
     /**
-     * Returns a assets approval
+     * Returns an object's approval request
      */
     200: ApprovalSchema;
 };
@@ -15573,6 +17437,10 @@ export type PostByObjectTypeByObjectIdApprovalsRequestErrors = {
      * Requested page does not exist
      */
     404: unknown;
+    /**
+     * Approval requests are not implemented for this object type
+     */
+    501: unknown;
     /**
      * Error response
      */
@@ -15634,7 +17502,7 @@ export type PutByObjectTypeByObjectIdApprovalsRequestError = PutByObjectTypeByOb
 
 export type PutByObjectTypeByObjectIdApprovalsRequestResponses = {
     /**
-     * Returns a assets approval
+     * Returns an object's approval request
      */
     200: ApprovalSchema;
 };
@@ -15661,6 +17529,10 @@ export type DeleteByObjectTypeByObjectIdApprovalsUserByUserIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Cannot delete other users' requests
+     */
+    403: unknown;
     /**
      * Requested page does not exist
      */
@@ -15725,7 +17597,7 @@ export type GetByObjectTypeByObjectIdSharesError = GetByObjectTypeByObjectIdShar
 
 export type GetByObjectTypeByObjectIdSharesResponses = {
     /**
-     * Returns a list of share
+     * Returns a list of shares
      */
     200: SharesSchema;
 };
@@ -15741,7 +17613,13 @@ export type PostByObjectTypeByObjectIdSharesData = {
         object_type: string;
         object_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true and is_approval is not set in the body, the share is created as an approval share
+         *
+         */
+        is_approval?: boolean;
+    };
     url: '/v1/{object_type}/{object_id}/shares/';
 };
 
@@ -15755,7 +17633,7 @@ export type PostByObjectTypeByObjectIdSharesErrors = {
      */
     401: unknown;
     /**
-     * Shares are restricted by system administator
+     * Shares are restricted by system administrator
      */
     403: unknown;
     /**
@@ -15801,7 +17679,7 @@ export type PostByObjectTypeByObjectIdSharesUrlErrors = {
      */
     401: unknown;
     /**
-     * Shares are restricted by system administator
+     * Shares are restricted by system administrator
      */
     403: unknown;
     /**
@@ -15844,6 +17722,11 @@ export type DeleteByObjectTypeByObjectIdSharesByShareIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied, only the share owner or a user with write access to the object is allowed
+     *
+     */
+    403: unknown;
     /**
      * Share does not exist
      */
@@ -15920,7 +17803,12 @@ export type PutByObjectTypeByObjectIdSharesByShareIdData = {
         object_id: string;
         share_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the share is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/{object_type}/{object_id}/shares/{share_id}/';
 };
 
@@ -15933,6 +17821,11 @@ export type PutByObjectTypeByObjectIdSharesByShareIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied, only the share owner or a user with write access to the object is allowed
+     *
+     */
+    403: unknown;
     /**
      * Share does not exist
      */
@@ -15966,17 +17859,26 @@ export type PostByObjectTypeByObjectIdSharesByShareIdReindexData = {
         object_id: string;
         share_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the share is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/{object_type}/{object_id}/shares/{share_id}/reindex/';
 };
 
 export type PostByObjectTypeByObjectIdSharesByShareIdReindexErrors = {
     /**
+     * Bad request
+     */
+    400: unknown;
+    /**
      * Token is invalid
      */
     401: unknown;
     /**
-     * Asset share does not exist
+     * Share does not exist
      */
     404: unknown;
     /**
@@ -16038,7 +17940,7 @@ export type GetByObjectTypeByObjectIdSharesByShareIdUsersError = GetByObjectType
 
 export type GetByObjectTypeByObjectIdSharesByShareIdUsersResponses = {
     /**
-     * Returns a list of share
+     * Returns a list of share users
      */
     200: ShareUsersSchema;
 };
@@ -16055,7 +17957,12 @@ export type PostByObjectTypeByObjectIdSharesByShareIdUsersData = {
         object_id: string;
         share_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the share is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
     url: '/v1/{object_type}/{object_id}/shares/{share_id}/users/';
 };
 
@@ -16073,6 +17980,10 @@ export type PostByObjectTypeByObjectIdSharesByShareIdUsersErrors = {
      */
     403: unknown;
     /**
+     * Share does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -16083,6 +17994,10 @@ export type PostByObjectTypeByObjectIdSharesByShareIdUsersErrors = {
 export type PostByObjectTypeByObjectIdSharesByShareIdUsersError = PostByObjectTypeByObjectIdSharesByShareIdUsersErrors[keyof PostByObjectTypeByObjectIdSharesByShareIdUsersErrors];
 
 export type PostByObjectTypeByObjectIdSharesByShareIdUsersResponses = {
+    /**
+     * The email is already a user of the share, returns the existing share user
+     */
+    200: ShareUserSchema;
     /**
      * Returns a created share user
      */
@@ -16112,6 +18027,11 @@ export type DeleteByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdErrors 
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Permission denied, only the share owner or a user with write access to the object is allowed
+     *
+     */
+    403: unknown;
     /**
      * Share does not exist
      */
@@ -16176,7 +18096,7 @@ export type GetByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdError = Ge
 
 export type GetByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdResponses = {
     /**
-     * Returns a share
+     * Returns a share user
      */
     200: ShareUserSchema;
 };
@@ -16208,6 +18128,11 @@ export type PatchByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdErrors =
      */
     401: unknown;
     /**
+     * Permission denied, only the share owner or a user with write access to the object is allowed
+     *
+     */
+    403: unknown;
+    /**
      * Share does not exist
      */
     404: unknown;
@@ -16223,7 +18148,7 @@ export type PatchByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdError = 
 
 export type PatchByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdResponses = {
     /**
-     * Returns an updated share
+     * Returns an updated share user
      */
     200: ShareUserSchema;
 };
@@ -16255,6 +18180,11 @@ export type PutByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdErrors = {
      */
     401: unknown;
     /**
+     * Permission denied, only the share owner or a user with write access to the object is allowed
+     *
+     */
+    403: unknown;
+    /**
      * Share does not exist
      */
     404: unknown;
@@ -16270,7 +18200,7 @@ export type PutByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdError = Pu
 
 export type PutByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdResponses = {
     /**
-     * Returns an updated share
+     * Returns an updated share user
      */
     200: ShareUserSchema;
 };
@@ -16313,7 +18243,7 @@ export type GetByObjectTypeByObjectIdVersionsByVersionIdApprovalsError = GetByOb
 
 export type GetByObjectTypeByObjectIdVersionsByVersionIdApprovalsResponses = {
     /**
-     * Returns a objects approval
+     * Returns a list of approvals
      */
     200: ApprovalsBySchema;
 };
@@ -16356,7 +18286,7 @@ export type GetByObjectTypeByObjectIdVersionsByVersionIdApprovalsRequestError = 
 
 export type GetByObjectTypeByObjectIdVersionsByVersionIdApprovalsRequestResponses = {
     /**
-     * Returns a objects approval
+     * Returns an object's approval request
      */
     200: ApprovalSchema;
 };

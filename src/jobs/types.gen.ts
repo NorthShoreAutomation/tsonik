@@ -833,7 +833,7 @@ export type PatchJobsData = {
         /**
          * Merge metadata in body with existing job metadata
          */
-        merge_metadata?: string;
+        merge_metadata?: boolean;
         /**
          * Gives an ability to retrieve jobs created by a specific automation
          */
@@ -882,7 +882,7 @@ export type PostJobsData = {
     /**
      * body
      */
-    body: JobSchemaWritable;
+    body: JobCreateSchemaWritable;
     path?: never;
     query?: never;
     url: '/v1/jobs/';
@@ -897,6 +897,10 @@ export type PostJobsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Parent job does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1090,7 +1094,7 @@ export type PatchJobsByJobIdData = {
         job_id: string;
     };
     query?: {
-        merge_metadata?: string;
+        merge_metadata?: boolean;
     };
     url: '/v1/jobs/{job_id}/';
 };
@@ -1104,6 +1108,10 @@ export type PatchJobsByJobIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Job or parent job does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1132,7 +1140,7 @@ export type PutJobsByJobIdData = {
         job_id: string;
     };
     query?: {
-        merge_metadata?: string;
+        merge_metadata?: boolean;
     };
     url: '/v1/jobs/{job_id}/';
 };
@@ -1146,6 +1154,10 @@ export type PutJobsByJobIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Job or parent job does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1187,6 +1199,10 @@ export type PostJobsByJobIdReindexErrors = {
      */
     401: unknown;
     /**
+     * Job does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1224,6 +1240,10 @@ export type PatchJobsByJobIdStepsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Job or job step does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1265,6 +1285,10 @@ export type PutJobsByJobIdStepsErrors = {
      */
     401: unknown;
     /**
+     * Job or job step does not exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1287,7 +1311,7 @@ export type PatchJobsByJobIdStepsByJobStepIdData = {
     /**
      * body
      */
-    body: JobStepSchemaWritable;
+    body: JobStepUpdateSchemaWritable;
     path: {
         job_id: string;
         job_step_id: string;
@@ -1305,6 +1329,10 @@ export type PatchJobsByJobIdStepsByJobStepIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Job or job step does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1328,7 +1356,7 @@ export type PutJobsByJobIdStepsByJobStepIdData = {
     /**
      * body
      */
-    body: JobStepSchemaWritable;
+    body: JobStepUpdateSchemaWritable;
     path: {
         job_id: string;
         job_step_id: string;
@@ -1346,6 +1374,10 @@ export type PutJobsByJobIdStepsByJobStepIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Job or job step does not exist
+     */
+    404: unknown;
     /**
      * Error response
      */

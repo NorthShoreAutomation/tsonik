@@ -40,6 +40,7 @@ export type CreateMetadataValuesBatchSchema = {
 };
 
 export type ExternalSourceFieldOptionsSchema = {
+    color?: string | null;
     label?: string | null;
     value?: string | null;
 };
@@ -49,6 +50,7 @@ export type FacetFieldNamesSchema = {
 };
 
 export type FieldOptionsSchema = {
+    color?: string | null;
     label?: string | null;
     value?: string | null;
 };
@@ -90,10 +92,15 @@ export type MetadataCategorySchema = {
 
 export type MetadataField = {
     /**
+     * When true, AI metadata generation (AiME) never fills this field. Its saved value may still be used as context when generating other fields.
+     */
+    ai_generation_excluded?: boolean | null;
+    /**
      * LLM prompt override used when generating values for this field. If unset, the LLM prompt falls back to `description`.
      */
     ai_prompt_description?: string | null;
     auto_set?: boolean | null;
+    color?: string | null;
     date_created?: string | null;
     date_modified?: string | null;
     description?: string | null;
@@ -122,10 +129,15 @@ export type MetadataField = {
 
 export type MetadataFieldBaseSchema = {
     /**
+     * When true, AI metadata generation (AiME) never fills this field. Its saved value may still be used as context when generating other fields.
+     */
+    ai_generation_excluded?: boolean | null;
+    /**
      * LLM prompt override used when generating values for this field. If unset, the LLM prompt falls back to `description`.
      */
     ai_prompt_description?: string | null;
     auto_set?: boolean | null;
+    color?: string | null;
     date_created?: string | null;
     date_modified?: string | null;
     description?: string | null;
@@ -152,10 +164,15 @@ export type MetadataFieldBaseSchema = {
 
 export type MetadataFieldCreateSchema = {
     /**
+     * When true, AI metadata generation (AiME) never fills this field. Its saved value may still be used as context when generating other fields.
+     */
+    ai_generation_excluded?: boolean | null;
+    /**
      * LLM prompt override used when generating values for this field. If unset, the LLM prompt falls back to `description`.
      */
     ai_prompt_description?: string | null;
     auto_set?: boolean | null;
+    color?: string | null;
     date_created?: string | null;
     date_modified?: string | null;
     description?: string | null;
@@ -208,10 +225,15 @@ export type MetadataFieldMappingsSchema = {
 
 export type MetadataFieldSchema = {
     /**
+     * When true, AI metadata generation (AiME) never fills this field. Its saved value may still be used as context when generating other fields.
+     */
+    ai_generation_excluded?: boolean | null;
+    /**
      * LLM prompt override used when generating values for this field. If unset, the LLM prompt falls back to `description`.
      */
     ai_prompt_description?: string | null;
     auto_set?: boolean | null;
+    color?: string | null;
     date_created?: string | null;
     date_modified?: string | null;
     description?: string | null;
@@ -314,6 +336,7 @@ export type MetadataViewCreateSchema = {
 };
 
 export type MetadataViewField = {
+    readonly ai_generation_excluded?: boolean | null;
     auto_set?: boolean | null;
     hide_if_not_set?: boolean | null;
     label?: string | null;
@@ -329,6 +352,7 @@ export type MetadataViewField = {
 };
 
 export type MetadataViewFieldSchema = {
+    readonly ai_generation_excluded?: boolean | null;
     auto_set?: boolean | null;
     hide_if_not_set?: boolean | null;
     label?: string | null;
@@ -374,6 +398,17 @@ export type MetadataViewsSchema = {
 
 export type ReindexMetadataViewSchema = {
     sync_to_another_dc?: boolean | null;
+};
+
+export type SearchMetadataValuesBatchSchema = {
+    include_assets: boolean;
+    include_collections: boolean;
+    metadata_values: {
+        [key: string]: MetadataFieldValueSchema;
+    };
+    search_criteria: {
+        [key: string]: unknown;
+    };
 };
 
 export type SegmentsCopyMapping = {
@@ -433,10 +468,15 @@ export type MetadataCategorySchemaWritable = {
 
 export type MetadataFieldWritable = {
     /**
+     * When true, AI metadata generation (AiME) never fills this field. Its saved value may still be used as context when generating other fields.
+     */
+    ai_generation_excluded?: boolean | null;
+    /**
      * LLM prompt override used when generating values for this field. If unset, the LLM prompt falls back to `description`.
      */
     ai_prompt_description?: string | null;
     auto_set?: boolean | null;
+    color?: string | null;
     date_created?: string | null;
     date_modified?: string | null;
     description?: string | null;
@@ -463,10 +503,15 @@ export type MetadataFieldWritable = {
 
 export type MetadataFieldBaseSchemaWritable = {
     /**
+     * When true, AI metadata generation (AiME) never fills this field. Its saved value may still be used as context when generating other fields.
+     */
+    ai_generation_excluded?: boolean | null;
+    /**
      * LLM prompt override used when generating values for this field. If unset, the LLM prompt falls back to `description`.
      */
     ai_prompt_description?: string | null;
     auto_set?: boolean | null;
+    color?: string | null;
     date_created?: string | null;
     date_modified?: string | null;
     description?: string | null;
@@ -492,10 +537,15 @@ export type MetadataFieldBaseSchemaWritable = {
 
 export type MetadataFieldCreateSchemaWritable = {
     /**
+     * When true, AI metadata generation (AiME) never fills this field. Its saved value may still be used as context when generating other fields.
+     */
+    ai_generation_excluded?: boolean | null;
+    /**
      * LLM prompt override used when generating values for this field. If unset, the LLM prompt falls back to `description`.
      */
     ai_prompt_description?: string | null;
     auto_set?: boolean | null;
+    color?: string | null;
     date_created?: string | null;
     date_modified?: string | null;
     description?: string | null;
@@ -536,10 +586,15 @@ export type MetadataFieldMappingsSchemaWritable = {
 
 export type MetadataFieldSchemaWritable = {
     /**
+     * When true, AI metadata generation (AiME) never fills this field. Its saved value may still be used as context when generating other fields.
+     */
+    ai_generation_excluded?: boolean | null;
+    /**
      * LLM prompt override used when generating values for this field. If unset, the LLM prompt falls back to `description`.
      */
     ai_prompt_description?: string | null;
     auto_set?: boolean | null;
+    color?: string | null;
     date_created?: string | null;
     date_modified?: string | null;
     description?: string | null;
@@ -681,6 +736,17 @@ export type MetadataViewsSchemaWritable = {
     [key: string]: unknown;
 };
 
+export type SearchMetadataValuesBatchSchemaWritable = {
+    include_assets: boolean;
+    include_collections: boolean;
+    metadata_values: {
+        [key: string]: MetadataFieldValueSchemaWritable;
+    };
+    search_criteria: {
+        [key: string]: unknown;
+    };
+};
+
 export type GetAssetsByAssetIdVersionsByVersionIdViewsByViewIdData = {
     body?: never;
     path: {
@@ -719,7 +785,7 @@ export type GetAssetsByAssetIdVersionsByVersionIdViewsByViewIdError = GetAssetsB
 
 export type GetAssetsByAssetIdVersionsByVersionIdViewsByViewIdResponses = {
     /**
-     * Returns a metadata values for object and view if it exists
+     * Returns metadata values for object and view if it exists
      */
     200: MetadataValuesSchema;
 };
@@ -764,7 +830,7 @@ export type GetAssetsByAssetIdByObjectTypeByObjectIdVersionsByVersionIdViewsByVi
 
 export type GetAssetsByAssetIdByObjectTypeByObjectIdVersionsByVersionIdViewsByViewIdResponses = {
     /**
-     * Returns a metadata values for object and view if it exists
+     * Returns metadata values for object and view if it exists
      */
     200: MetadataValuesSchema;
 };
@@ -810,7 +876,7 @@ export type GetAssetsByAssetIdByObjectTypeByObjectIdViewsByViewIdError = GetAsse
 
 export type GetAssetsByAssetIdByObjectTypeByObjectIdViewsByViewIdResponses = {
     /**
-     * Returns a metadata values for object and view if it exists
+     * Returns metadata values for object and view if it exists
      */
     200: MetadataValuesSchema;
 };
@@ -859,7 +925,7 @@ export type PutAssetsByAssetIdByObjectTypeByObjectIdViewsByViewIdError = PutAsse
 
 export type PutAssetsByAssetIdByObjectTypeByObjectIdViewsByViewIdResponses = {
     /**
-     * Returns a created metadata values for object and view
+     * Returns created metadata values for object and view
      */
     200: MetadataValuesSchema;
 };
@@ -871,7 +937,7 @@ export type GetFieldsData = {
     path?: never;
     query?: {
         /**
-         * The number of items for each page (Default 500)
+         * The number of items for each page (Default 5000)
          */
         per_page?: number;
         /**
@@ -907,7 +973,7 @@ export type GetFieldsError = GetFieldsErrors[keyof GetFieldsErrors];
 
 export type GetFieldsResponses = {
     /**
-     * Returns a list of metadata entities
+     * Returns a list of metadata fields
      */
     200: MetadataFieldsSchema;
 };
@@ -933,6 +999,10 @@ export type PostFieldsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * A field with the same name already exists
+     */
+    409: unknown;
     /**
      * Error response
      */
@@ -1142,6 +1212,10 @@ export type PostMappingFieldsErrors = {
      */
     401: unknown;
     /**
+     * Metadata field doesn't exist
+     */
+    404: unknown;
+    /**
      * Error response
      */
     default: {
@@ -1178,6 +1252,10 @@ export type GetMappingFieldsByFieldNameErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Metadata field mapping doesn't exist
+     */
+    404: unknown;
     /**
      * Error response
      */
@@ -1232,6 +1310,48 @@ export type GetMappingOptionsResponses = {
 
 export type GetMappingOptionsResponse = GetMappingOptionsResponses[keyof GetMappingOptionsResponses];
 
+export type PutSearchCriteriaContentViewsByViewIdData = {
+    /**
+     * body
+     */
+    body: SearchMetadataValuesBatchSchemaWritable;
+    path: {
+        view_id: string;
+    };
+    query?: never;
+    url: '/v1/search_criteria/content/views/{view_id}/';
+};
+
+export type PutSearchCriteriaContentViewsByViewIdErrors = {
+    /**
+     * Bad request, or the search has no results or too many results
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Metadata view doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutSearchCriteriaContentViewsByViewIdError = PutSearchCriteriaContentViewsByViewIdErrors[keyof PutSearchCriteriaContentViewsByViewIdErrors];
+
+export type PutSearchCriteriaContentViewsByViewIdResponses = {
+    /**
+     * No body
+     */
+    202: unknown;
+};
+
 export type GetSharesCustomActionsByContextByActionIdViewsData = {
     body?: never;
     headers: {
@@ -1263,6 +1383,10 @@ export type GetSharesCustomActionsByContextByActionIdViewsErrors = {
      * Metadata view doesn't exist
      */
     404: unknown;
+    /**
+     * Failed to retrieve metadata view from search index
+     */
+    503: unknown;
     /**
      * Error response
      */
@@ -1298,6 +1422,10 @@ export type GetUserFieldsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Failed to retrieve user fields from search index
+     */
+    503: unknown;
     /**
      * Error response
      */
@@ -1344,6 +1472,10 @@ export type GetViewsErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Failed to retrieve metadata views from search index
+     */
+    503: unknown;
     /**
      * Error response
      */
@@ -1407,11 +1539,26 @@ export type PostViewsReindexData = {
      */
     body: ReindexMetadataViewSchema;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * If true, the first batch of views is reindexed using the low priority queue. Later batches and the orphaned view cleanup use the normal metadata indexing queue.
+         *
+         */
+        low_priority_indexing?: boolean;
+        /**
+         * If true, the request is a sync from another DC and the reindex is not synced back
+         *
+         */
+        dc_sync?: boolean;
+    };
     url: '/v1/views/reindex/';
 };
 
 export type PostViewsReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -1428,7 +1575,7 @@ export type PostViewsReindexError = PostViewsReindexErrors[keyof PostViewsReinde
 
 export type PostViewsReindexResponses = {
     /**
-     * ID and status of the job
+     * Reindex has been scheduled
      */
     201: unknown;
 };
@@ -1498,6 +1645,10 @@ export type GetViewsByViewIdErrors = {
      * Metadata view doesn't exist
      */
     404: unknown;
+    /**
+     * Failed to retrieve metadata view from search index
+     */
+    503: unknown;
     /**
      * Error response
      */
@@ -1613,11 +1764,25 @@ export type PostViewsByViewIdReindexData = {
     path: {
         view_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, the view is reindexed using the low priority queue
+         */
+        low_priority_indexing?: boolean;
+        /**
+         * If true, the request is a sync from another DC and the reindex is not synced back. If the view no longer exists it is removed from the index and the removal is still synced to the other DC, unless sync_to_another_dc is false in the request body.
+         *
+         */
+        dc_sync?: boolean;
+    };
     url: '/v1/views/{view_id}/reindex/';
 };
 
 export type PostViewsByViewIdReindexErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
     /**
      * Token is invalid
      */
@@ -1638,7 +1803,7 @@ export type PostViewsByViewIdReindexError = PostViewsByViewIdReindexErrors[keyof
 
 export type PostViewsByViewIdReindexResponses = {
     /**
-     * ID and status of the job
+     * Reindex has been scheduled
      */
     201: unknown;
 };
@@ -1743,6 +1908,10 @@ export type DeleteByObjectTypeCategoriesByNameErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Default categories cannot be deleted
+     */
+    403: unknown;
     /**
      * Metadata category by object type and category name doesn't exist
      */
@@ -1925,6 +2094,10 @@ export type PutByObjectTypeContentViewsByViewIdErrors = {
      */
     404: unknown;
     /**
+     * Invalid object type
+     */
+    501: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2057,6 +2230,10 @@ export type GetByObjectTypeByObjectIdErrors = {
      */
     404: unknown;
     /**
+     * Failed to retrieve metadata views from search index
+     */
+    503: unknown;
+    /**
      * Error response
      */
     default: {
@@ -2068,7 +2245,7 @@ export type GetByObjectTypeByObjectIdError = GetByObjectTypeByObjectIdErrors[key
 
 export type GetByObjectTypeByObjectIdResponses = {
     /**
-     * Returns a metadata values for object and view if it exists
+     * Returns metadata values for the object if they exist
      */
     200: {
         [key: string]: {
@@ -2095,6 +2272,11 @@ export type PutByObjectTypeByObjectIdData = {
     query?: {
         check_if_subclip?: boolean;
         ignore_unchanged?: boolean;
+        /**
+         * Skip reindexing the asset or collection after the metadata update. Updates of a subclip that are redirected to its original segment still trigger segment reindexing.
+         *
+         */
+        ignore_reindexing?: boolean;
     };
     url: '/v1/{object_type}/{object_id}/';
 };
@@ -2109,9 +2291,9 @@ export type PutByObjectTypeByObjectIdErrors = {
      */
     401: unknown;
     /**
-     * Metadata view doesn't exist
+     * This endpoint is only available for admins
      */
-    404: unknown;
+    403: unknown;
     /**
      * Error response
      */
@@ -2124,7 +2306,7 @@ export type PutByObjectTypeByObjectIdError = PutByObjectTypeByObjectIdErrors[key
 
 export type PutByObjectTypeByObjectIdResponses = {
     /**
-     * Returns a created metadata values for object and view
+     * Returns created metadata values for the object
      */
     200: MetadataValuesSchema;
 };
@@ -2170,7 +2352,7 @@ export type GetByObjectTypeByObjectIdViewsByViewIdError = GetByObjectTypeByObjec
 
 export type GetByObjectTypeByObjectIdViewsByViewIdResponses = {
     /**
-     * Returns a metadata values for object and view if it exists
+     * Returns metadata values for object and view if it exists
      */
     200: MetadataValuesSchema;
 };
@@ -2219,7 +2401,7 @@ export type PutByObjectTypeByObjectIdViewsByViewIdError = PutByObjectTypeByObjec
 
 export type PutByObjectTypeByObjectIdViewsByViewIdResponses = {
     /**
-     * Returns a created metadata values for object and view
+     * Returns created metadata values for object and view
      */
     200: MetadataValuesSchema;
 };
