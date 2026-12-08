@@ -32,8 +32,9 @@ export interface IconikConfig {
   /** `Auth-Token` header value. */
   authToken: string;
   /**
-   * iconik deployment origin; each service client's base URL becomes
-   * `<baseUrl>/API/<service>`.
+   * iconik deployment origin, without `/API`: each service client's base URL
+   * becomes `<baseUrl>/API/<service>`. A trailing `/`, `/API` or `/API/` is
+   * dropped, so the URL copied from an API reference works too.
    * @default 'https://app.iconik.io'
    */
   baseUrl?: string;
@@ -63,10 +64,23 @@ const clients: ReadonlyArray<readonly [Client, string]> = [
  */
 export const configure = ({ appId, authToken, baseUrl = 'https://app.iconik.io' }: IconikConfig): void => {
   const auth = (scheme: Auth): string => (scheme.name === 'App-ID' ? appId : authToken);
+  // without this an origin given with /API calls /API/API/... and gets a bare 404
+  const origin = baseUrl.replace(/(\/+API)?\/*$/, '');
   for (const [client, service] of clients) {
-    client.setConfig({ auth, baseUrl: `${baseUrl}/API/${service}` });
+    client.setConfig({ auth, baseUrl: `${origin}/API/${service}` });
   }
 };
 
 // human-readable alias per operation (the `iconik` CLI's names)
 export * from './friendly.js';
+
+// one call for a task that takes several iconik calls
+export { createAsset, purgeAsset, InputError, WorkflowError } from './workflows.js';
+export type {
+  CreateAssetInputs,
+  CreateAssetResult,
+  PurgeAssetInputs,
+  PurgeAssetResult,
+  WorkflowPartialResult,
+  WorkflowStep,
+} from './workflows.js';
