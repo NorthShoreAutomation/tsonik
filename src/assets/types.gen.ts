@@ -89,6 +89,7 @@ export type AssetBaseSchema = {
     original_segment_id?: string | null;
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetBaseSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -98,6 +99,7 @@ export type AssetBaseSchema = {
     readonly updated_by_user?: string | null;
     updated_by_user_info?: User | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetBaseSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -144,6 +146,7 @@ export type AssetCreateSchema = {
     original_segment_id?: string | null;
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetCreateSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -153,6 +156,7 @@ export type AssetCreateSchema = {
     readonly updated_by_user?: string | null;
     updated_by_user_info?: User | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetCreateSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -204,6 +208,7 @@ export type AssetEditSchema = {
     original_segment_id?: string | null;
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetEditSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -213,6 +218,7 @@ export type AssetEditSchema = {
     readonly updated_by_user?: string | null;
     updated_by_user_info?: User | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetEditSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -291,6 +297,7 @@ export type AssetElasticSchema = {
         [key: string]: unknown;
     }> | null;
     readonly relations?: Array<RelationElastic> | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetElasticSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -302,6 +309,7 @@ export type AssetElasticSchema = {
     readonly versions?: Array<AssetVersion> | null;
     readonly versions_number?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetElasticSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -467,6 +475,7 @@ export type AssetPostCreate = {
         [key: string]: unknown;
     } | null;
     publication_status?: AssetPostCreatePublicationStatus | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetPostCreateStatus | null;
     time_end_milliseconds?: number | null;
@@ -477,6 +486,7 @@ export type AssetPostCreate = {
     updated_by_user_info?: User | null;
     views?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetPostCreateAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -532,6 +542,7 @@ export type AssetPostCreateSchema = {
         [key: string]: unknown;
     } | null;
     publication_status?: AssetPostCreateSchemaPublicationStatus | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetPostCreateSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -542,6 +553,7 @@ export type AssetPostCreateSchema = {
     updated_by_user_info?: User | null;
     views?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetPostCreateSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -604,6 +616,7 @@ export type AssetPostEdit = {
         [key: string]: unknown;
     } | null;
     publication_status?: AssetPostEditPublicationStatus | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetPostEditStatus | null;
     time_end_milliseconds?: number | null;
@@ -614,6 +627,7 @@ export type AssetPostEdit = {
     updated_by_user_info?: User | null;
     views?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetPostEditAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -668,6 +682,7 @@ export type AssetPostEditSchema = {
         [key: string]: unknown;
     } | null;
     publication_status?: AssetPostEditSchemaPublicationStatus | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetPostEditSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -678,6 +693,7 @@ export type AssetPostEditSchema = {
     updated_by_user_info?: User | null;
     views?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetPostEditSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -767,6 +783,7 @@ export type AssetPostElastic = {
     } | null;
     publication_status?: AssetPostElasticPublicationStatus | null;
     readonly relations?: Array<RelationElastic> | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetPostElasticStatus | null;
     time_end_milliseconds?: number | null;
@@ -779,6 +796,7 @@ export type AssetPostElastic = {
     readonly versions_number?: number | null;
     views?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetPostElasticAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -860,6 +878,7 @@ export type AssetPostElasticSchema = {
     } | null;
     publication_status?: AssetPostElasticSchemaPublicationStatus | null;
     readonly relations?: Array<RelationElastic> | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetPostElasticSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -872,6 +891,7 @@ export type AssetPostElasticSchema = {
     readonly versions_number?: number | null;
     views?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetPostElasticSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -935,6 +955,7 @@ export type AssetPostSchema = {
         [key: string]: unknown;
     } | null;
     publication_status?: AssetPostSchemaPublicationStatus | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetPostSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -946,6 +967,7 @@ export type AssetPostSchema = {
     readonly versions?: Array<AssetVersion> | null;
     views?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetPostSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -994,6 +1016,7 @@ export type AssetSchema = {
     original_segment_id?: string | null;
     original_version_id?: string | null;
     person_ids?: Array<string> | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: AssetSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -1004,6 +1027,7 @@ export type AssetSchema = {
     updated_by_user_info?: User | null;
     readonly versions?: Array<AssetVersion> | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type AssetSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -2557,6 +2581,40 @@ export type MetadataFieldValueSchema = {
     }> | null;
 };
 
+export type ObjectRightsSchema = {
+    readonly allowed_actions?: Array<'download' | 'edit' | 'publish' | 'share' | 'view'> | null;
+    readonly date_expires?: string | null;
+    readonly date_next_change?: string | null;
+    readonly date_status_start?: string | null;
+    next_status?: ObjectRightsSchemaNextStatus | null;
+    readonly object_id?: string | null;
+    readonly object_type?: string | null;
+    readonly right_id?: string | null;
+    readonly rights?: Array<Right> | null;
+    status?: ObjectRightsSchemaStatus | null;
+};
+
+export type ObjectRightsSchemaNextStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type ObjectRightsSchemaStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type PersonAssetsQueryParamsSchema = {
+    asset_id?: string | null;
+    asset_ids?: Array<string> | null;
+    /**
+     * Which page number to fetch
+     */
+    page?: number | null;
+    /**
+     * The number of items for each page
+     */
+    per_page?: number | null;
+    /**
+     * A comma separated list of fieldnames with order (asc/desc)
+     */
+    sort?: string | null;
+};
+
 export type Playlist = {
     readonly created_by_user?: string | null;
     custom_keyframe?: string | null;
@@ -2686,6 +2744,7 @@ export type PlaylistItemElasticSchema = {
         [key: string]: unknown;
     }> | null;
     readonly relations?: Array<RelationElastic> | null;
+    rights?: RightsSummary | null;
     site_name?: string | null;
     status?: PlaylistItemElasticSchemaStatus | null;
     time_end_milliseconds?: number | null;
@@ -2697,6 +2756,7 @@ export type PlaylistItemElasticSchema = {
     readonly versions?: Array<AssetVersionSchema> | null;
     readonly versions_number?: number | null;
     warning?: string | null;
+    readonly warning_color?: string | null;
 };
 
 export type PlaylistItemElasticSchemaAnalyzeStatus = 'DONE' | 'FAILED' | 'IN_PROGRESS' | 'N/A' | 'REQUESTED';
@@ -2726,6 +2786,12 @@ export type PlaylistItemUpdatePositionSchema = {
      * New position of the item in the playlist.If not provided, the item will be appended to the end of the playlist
      */
     position?: number | null;
+};
+
+export type PlaylistItemsOfObjectQueryParamsSchema = {
+    object_id: string;
+    object_type: 'assets' | 'sequences';
+    version_id?: string | null;
 };
 
 export type PlaylistItemsQueryParamsSchema = {
@@ -2816,7 +2882,10 @@ export type PortalBaseSchema = {
     readonly logo?: string | null;
     readonly logo_storage_id?: string | null;
     name: string;
+    readonly parent_id?: string | null;
+    readonly parents?: Array<string> | null;
     playlist_id?: string | null;
+    readonly root_portal_id?: string | null;
     status?: PortalBaseSchemaStatus | null;
     readonly system_domain_id?: string | null;
 };
@@ -2844,7 +2913,10 @@ export type PortalCreateSchema = {
     readonly logo?: string | null;
     readonly logo_storage_id?: string | null;
     name: string;
+    parent_id?: string | null;
+    readonly parents?: Array<string> | null;
     playlist_id: string;
+    readonly root_portal_id?: string | null;
     status?: PortalCreateSchemaStatus | null;
     readonly system_domain_id?: string | null;
 };
@@ -2864,7 +2936,10 @@ export type PortalSchema = {
     readonly logo?: string | null;
     readonly logo_storage_id?: string | null;
     name: string;
+    readonly parent_id?: string | null;
+    readonly parents?: Array<string> | null;
     playlist_id?: string | null;
+    readonly root_portal_id?: string | null;
     status?: PortalSchemaStatus | null;
     readonly system_domain_id?: string | null;
 };
@@ -2880,6 +2955,10 @@ export type PortalsQueryParamsSchema = {
      * Which page number to fetch
      */
     page?: number | null;
+    /**
+     * Only return direct children of this portal. Top level portals by default
+     */
+    parent_id?: string | null;
     /**
      * The number of items for each page
      */
@@ -3470,6 +3549,138 @@ export type RequestAnalyticsSchemaSource = 'ICONIK_API_PUBLISH' | 'ICONIK_API_SA
  */
 export type RequestAnalyticsSource = 'ICONIK_API_PUBLISH' | 'ICONIK_API_SAVE_DRAFT' | 'ICONIK_API_SCHEDULED_PUBLISH' | 'ICONIK_AUTOMATION' | 'ICONIK_UI_PUBLISH' | 'ICONIK_UI_SAVE_DRAFT' | 'ICONIK_UI_SCHEDULED_PUBLISH';
 
+export type Right = {
+    after_end_status?: RightAfterEndStatus | null;
+    readonly date_created?: string | null;
+    date_end?: string | null;
+    readonly date_modified?: string | null;
+    date_start?: string | null;
+    readonly date_status_set?: string | null;
+    readonly has_multiple_assignments?: boolean | null;
+    readonly id?: string | null;
+    readonly is_standalone?: boolean | null;
+    record_type?: string | null;
+    status?: RightStatus | null;
+    status_reason?: string | null;
+    readonly status_set_by?: string | null;
+    usage_term?: RightsUsageTermRef | null;
+    usage_term_id?: string | null;
+};
+
+export type RightAfterEndStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type RightSchema = {
+    after_end_status?: RightSchemaAfterEndStatus | null;
+    readonly date_created?: string | null;
+    date_end?: string | null;
+    readonly date_modified?: string | null;
+    date_start?: string | null;
+    readonly date_status_set?: string | null;
+    readonly has_multiple_assignments?: boolean | null;
+    readonly id?: string | null;
+    readonly is_standalone?: boolean | null;
+    record_type?: string | null;
+    status?: RightSchemaStatus | null;
+    status_reason?: string | null;
+    readonly status_set_by?: string | null;
+    usage_term?: RightsUsageTermRef | null;
+    usage_term_id?: string | null;
+};
+
+export type RightSchemaAfterEndStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type RightSchemaStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type RightStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type RightsAllowedActionsSchema = {
+    readonly allowed_actions?: Array<'download' | 'edit' | 'publish' | 'share' | 'view'> | null;
+};
+
+export type RightsBulkAssignmentResultSchema = {
+    readonly object_ids?: Array<string> | null;
+    readonly skipped?: Array<RightsSkippedObject> | null;
+};
+
+export type RightsBulkAssignmentSchema = {
+    action: 'assign' | 'unassign';
+    /**
+     * At most 500
+     */
+    object_ids: Array<string>;
+    object_type: 'assets';
+};
+
+export type RightsDomainSchema = {
+    readonly has_rights?: boolean | null;
+};
+
+export type RightsSkippedObject = {
+    readonly object_id?: string | null;
+    reason?: RightsSkippedObjectReason | null;
+};
+
+export type RightsSkippedObjectReason = 'not_assigned' | 'not_found' | 'permission_denied' | 'rights_status';
+
+export type RightsSkippedObjectSchema = {
+    readonly object_id?: string | null;
+    reason?: RightsSkippedObjectSchemaReason | null;
+};
+
+export type RightsSkippedObjectSchemaReason = 'not_assigned' | 'not_found' | 'permission_denied' | 'rights_status';
+
+export type RightsSummary = {
+    readonly date_next_change?: string | null;
+    next_status?: RightsSummaryNextStatus | null;
+    status?: RightsSummaryStatus | null;
+    readonly usage_terms?: Array<string> | null;
+};
+
+export type RightsSummaryNextStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type RightsSummarySchema = {
+    readonly date_next_change?: string | null;
+    next_status?: RightsSummarySchemaNextStatus | null;
+    status?: RightsSummarySchemaStatus | null;
+    readonly usage_terms?: Array<string> | null;
+};
+
+export type RightsSummarySchemaNextStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type RightsSummarySchemaStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type RightsSummaryStatus = 'EXPIRED' | 'LIMITED_USAGE';
+
+export type RightsUsageTermRef = {
+    readonly id?: string | null;
+    readonly name?: string | null;
+};
+
+export type RightsUsageTermRefSchema = {
+    readonly id?: string | null;
+    readonly name?: string | null;
+};
+
+export type RightsUsageTermSchema = {
+    readonly date_created?: string | null;
+    readonly id?: string | null;
+    name: string;
+};
+
+export type RightsUsageTermsSchema = {
+    readonly first_url?: string | null;
+    readonly last_url?: string | null;
+    readonly next_url?: string | null;
+    readonly objects?: Array<RightsUsageTermSchema> | null;
+    readonly page?: number | null;
+    readonly pages?: number | null;
+    readonly per_page?: number | null;
+    readonly prev_url?: string | null;
+    readonly scroll_id?: string | null;
+    readonly search_after?: Array<unknown> | null;
+    readonly total?: number | null;
+};
+
 export type SchedulePersonActionSchema = {
     job_id: string;
     new_person_id?: string | null;
@@ -3852,114 +4063,18 @@ export type SemanticTranscriptionSchema = {
 };
 
 export type SemanticVisual = {
-    actions?: Array<string> | null;
-    camera_angle?: Array<string> | null;
-    camera_coverage?: string | null;
-    camera_label?: string | null;
-    camera_movement?: Array<string> | null;
-    camera_pan_direction?: string | null;
-    camera_roll?: Array<string> | null;
-    camera_speed?: string | null;
-    camera_stability?: string | null;
-    camera_tilt_direction?: string | null;
-    camera_viewpoint?: Array<string> | null;
-    camera_zoom_direction?: string | null;
-    chroma?: string | null;
-    color_temperature?: string | null;
-    contrast?: string | null;
-    cut_reasons?: Array<string> | null;
-    dog_breed?: Array<string> | null;
-    dominant_hue?: string | null;
-    embedding?: string | null;
-    embedding_dim?: number | null;
-    embedding_encoding?: string | null;
-    embedding_model?: string | null;
-    embedding_model_version?: string | null;
-    facial_expression?: Array<string> | null;
+    analysis?: {
+        [key: string]: unknown;
+    } | null;
     keyframe_milliseconds?: number | null;
-    labels_version?: string | null;
-    light_angle?: string | null;
-    lighting_key?: string | null;
-    lighting_level?: string | null;
-    locations?: Array<string> | null;
-    logos?: Array<string> | null;
-    motion_level?: string | null;
-    objects?: Array<string> | null;
-    pace?: string | null;
-    palette_colors?: Array<string> | null;
-    palette_proportions?: Array<number> | null;
-    people_age_range?: Array<string> | null;
-    people_bucket?: Array<string> | null;
-    quality?: string | null;
-    saturation?: string | null;
-    scene_count?: number | null;
-    season?: Array<string> | null;
-    sensitive_content?: Array<string> | null;
-    setting?: Array<string> | null;
-    setting_root?: string | null;
-    shot_scale?: Array<string> | null;
-    skipped_steps?: Array<string> | null;
-    sport_type?: Array<string> | null;
-    time_of_day?: Array<string> | null;
-    time_of_day_confidence?: number | null;
-    track_id?: string | null;
-    weather?: Array<string> | null;
     [key: string]: unknown;
 };
 
 export type SemanticVisualSchema = {
-    actions?: Array<string> | null;
-    camera_angle?: Array<string> | null;
-    camera_coverage?: string | null;
-    camera_label?: string | null;
-    camera_movement?: Array<string> | null;
-    camera_pan_direction?: string | null;
-    camera_roll?: Array<string> | null;
-    camera_speed?: string | null;
-    camera_stability?: string | null;
-    camera_tilt_direction?: string | null;
-    camera_viewpoint?: Array<string> | null;
-    camera_zoom_direction?: string | null;
-    chroma?: string | null;
-    color_temperature?: string | null;
-    contrast?: string | null;
-    cut_reasons?: Array<string> | null;
-    dog_breed?: Array<string> | null;
-    dominant_hue?: string | null;
-    embedding?: string | null;
-    embedding_dim?: number | null;
-    embedding_encoding?: string | null;
-    embedding_model?: string | null;
-    embedding_model_version?: string | null;
-    facial_expression?: Array<string> | null;
+    analysis?: {
+        [key: string]: unknown;
+    } | null;
     keyframe_milliseconds?: number | null;
-    labels_version?: string | null;
-    light_angle?: string | null;
-    lighting_key?: string | null;
-    lighting_level?: string | null;
-    locations?: Array<string> | null;
-    logos?: Array<string> | null;
-    motion_level?: string | null;
-    objects?: Array<string> | null;
-    pace?: string | null;
-    palette_colors?: Array<string> | null;
-    palette_proportions?: Array<number> | null;
-    people_age_range?: Array<string> | null;
-    people_bucket?: Array<string> | null;
-    quality?: string | null;
-    saturation?: string | null;
-    scene_count?: number | null;
-    season?: Array<string> | null;
-    sensitive_content?: Array<string> | null;
-    setting?: Array<string> | null;
-    setting_root?: string | null;
-    shot_scale?: Array<string> | null;
-    skipped_steps?: Array<string> | null;
-    sport_type?: Array<string> | null;
-    time_of_day?: Array<string> | null;
-    time_of_day_confidence?: number | null;
-    track_id?: string | null;
-    weather?: Array<string> | null;
     [key: string]: unknown;
 };
 
@@ -5928,6 +6043,11 @@ export type MagicLinkAllowlistListSchemaWritable = {
     [key: string]: unknown;
 };
 
+export type ObjectRightsSchemaWritable = {
+    next_status?: unknown;
+    status?: unknown;
+};
+
 export type PlaylistWritable = {
     custom_keyframe?: string | null;
     custom_poster?: string | null;
@@ -6023,6 +6143,7 @@ export type PortalCreateSchemaWritable = {
     config?: PortalConfigSchema | null;
     description?: string | null;
     name: string;
+    parent_id?: string | null;
     playlist_id: string;
     status?: PortalCreateSchemaStatus | null;
 };
@@ -6149,6 +6270,56 @@ export type RelationTypesSchemaWritable = {
 };
 
 export type RelationsSchemaWritable = {
+    [key: string]: unknown;
+};
+
+export type RightWritable = {
+    after_end_status?: RightAfterEndStatus | null;
+    date_end?: string | null;
+    date_start?: string | null;
+    record_type?: string | null;
+    status?: RightStatus | null;
+    status_reason?: string | null;
+    usage_term_id?: string | null;
+};
+
+export type RightSchemaWritable = {
+    after_end_status?: RightSchemaAfterEndStatus | null;
+    date_end?: string | null;
+    date_start?: string | null;
+    record_type?: string | null;
+    status?: RightSchemaStatus | null;
+    status_reason?: string | null;
+    usage_term_id?: string | null;
+};
+
+export type RightsBulkAssignmentResultSchemaWritable = {
+    [key: string]: unknown;
+};
+
+export type RightsSkippedObjectWritable = {
+    reason?: unknown;
+};
+
+export type RightsSkippedObjectSchemaWritable = {
+    reason?: unknown;
+};
+
+export type RightsSummaryWritable = {
+    next_status?: unknown;
+    status?: unknown;
+};
+
+export type RightsSummarySchemaWritable = {
+    next_status?: unknown;
+    status?: unknown;
+};
+
+export type RightsUsageTermSchemaWritable = {
+    name: string;
+};
+
+export type RightsUsageTermsSchemaWritable = {
     [key: string]: unknown;
 };
 
@@ -7043,7 +7214,7 @@ export type PostAssetsReindexData = {
     path?: never;
     query?: {
         /**
-         * If true, the assets listed in asset_ids are reindexed using the low priority queue
+         * If true, the assets listed in asset_ids are reindexed using the low priority queue. If omitted, more than one asset_id is reindexed using the low priority queue. If false, fewer than 100 asset_ids are reindexed using the normal queue.
          *
          */
         low_priority_indexing?: boolean;
@@ -12859,6 +13030,10 @@ export type GetPersonsByPersonIdData = {
         page?: number;
         per_page?: number;
         asset_id?: string;
+        /**
+         * A comma separated list of asset IDs to filter, at most 100
+         */
+        asset_ids?: string;
     };
     url: '/v1/persons/{person_id}/';
 };
@@ -13033,6 +13208,10 @@ export type DeletePlaylistsByPlaylistIdErrors = {
      */
     404: unknown;
     /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13132,6 +13311,10 @@ export type PatchPlaylistsByPlaylistIdErrors = {
      */
     404: unknown;
     /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13185,6 +13368,10 @@ export type PutPlaylistsByPlaylistIdErrors = {
      */
     404: unknown;
     /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13202,6 +13389,69 @@ export type PutPlaylistsByPlaylistIdResponses = {
 };
 
 export type PutPlaylistsByPlaylistIdResponse = PutPlaylistsByPlaylistIdResponses[keyof PutPlaylistsByPlaylistIdResponses];
+
+export type DeletePlaylistsByPlaylistIdItemsData = {
+    body?: never;
+    path: {
+        playlist_id: string;
+    };
+    query: {
+        /**
+         * Type of the object the items point at
+         */
+        object_type: string;
+        /**
+         * ID of the object the items point at
+         */
+        object_id: string;
+        /**
+         * Version of the object the items point at, matched like the dedupe of adding an item. When omitted only items without a version (all versions) match, items of the object in another version are kept
+         *
+         */
+        version_id?: string;
+        /**
+         * If true, the playlist is indexed immediately
+         */
+        index_immediately?: boolean;
+    };
+    url: '/v1/playlists/{playlist_id}/items/';
+};
+
+export type DeletePlaylistsByPlaylistIdItemsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Playlist does not exist
+     */
+    404: unknown;
+    /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeletePlaylistsByPlaylistIdItemsError = DeletePlaylistsByPlaylistIdItemsErrors[keyof DeletePlaylistsByPlaylistIdItemsErrors];
+
+export type DeletePlaylistsByPlaylistIdItemsResponses = {
+    /**
+     * Successfully deleted, or the object was not in the playlist
+     */
+    204: void;
+};
+
+export type DeletePlaylistsByPlaylistIdItemsResponse = DeletePlaylistsByPlaylistIdItemsResponses[keyof DeletePlaylistsByPlaylistIdItemsResponses];
 
 export type GetPlaylistsByPlaylistIdItemsData = {
     body?: never;
@@ -13267,7 +13517,13 @@ export type PostPlaylistsByPlaylistIdItemsData = {
     };
     query?: {
         /**
-         * If true, the playlist is indexed immediately
+         * Do not add the object when the playlist already has an item with the same object type, id and version, regardless of its time range
+         *
+         */
+        dedupe?: boolean;
+        /**
+         * If true, the playlist is indexed immediately, also when dedupe finds an existing item
+         *
          */
         index_immediately?: boolean;
         /**
@@ -13292,6 +13548,14 @@ export type PostPlaylistsByPlaylistIdItemsErrors = {
      */
     404: unknown;
     /**
+     * The playlist backs a portal that already holds the maximum number of items
+     */
+    409: unknown;
+    /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13302,6 +13566,10 @@ export type PostPlaylistsByPlaylistIdItemsErrors = {
 export type PostPlaylistsByPlaylistIdItemsError = PostPlaylistsByPlaylistIdItemsErrors[keyof PostPlaylistsByPlaylistIdItemsErrors];
 
 export type PostPlaylistsByPlaylistIdItemsResponses = {
+    /**
+     * Returns the existing item, the object was already in the playlist (dedupe)
+     */
+    200: PlaylistItemSchema;
     /**
      * Returns a created item
      */
@@ -13339,6 +13607,10 @@ export type DeletePlaylistsByPlaylistIdItemsByItemIdErrors = {
      */
     404: unknown;
     /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13350,7 +13622,7 @@ export type DeletePlaylistsByPlaylistIdItemsByItemIdError = DeletePlaylistsByPla
 
 export type DeletePlaylistsByPlaylistIdItemsByItemIdResponses = {
     /**
-     * Successfully deleted
+     * Successfully deleted, or the item was not in the playlist
      */
     204: void;
 };
@@ -13388,6 +13660,10 @@ export type PatchPlaylistsByPlaylistIdItemsByItemIdErrors = {
      * Playlist or playlist item does not exist
      */
     404: unknown;
+    /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
     /**
      * Error response
      */
@@ -13439,6 +13715,10 @@ export type PutPlaylistsByPlaylistIdItemsByItemIdErrors = {
      */
     404: unknown;
     /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
+    /**
      * Error response
      */
     default: {
@@ -13488,6 +13768,10 @@ export type PutPlaylistsByPlaylistIdItemsByItemIdPositionErrors = {
      * Playlist does not exist
      */
     404: unknown;
+    /**
+     * The playlist is being changed by another request, try again
+     */
+    423: unknown;
     /**
      * Error response
      */
@@ -13632,6 +13916,10 @@ export type GetPortalsData = {
          * Free text search over the portal name, with wildcard (`*`) support
          */
         query?: string;
+        /**
+         * Only return the direct children of this portal. Without it (and without `ids`) only top level portals are returned
+         */
+        parent_id?: string;
     };
     url: '/v1/portals/';
 };
@@ -13676,7 +13964,7 @@ export type PostPortalsData = {
     path?: never;
     query?: {
         /**
-         * Adds default ACLs to a portal
+         * Adds default ACLs to a portal. A sub-portal gets a copy of its parent portal's ACLs
          */
         apply_default_acls?: boolean;
         /**
@@ -13704,6 +13992,10 @@ export type PostPortalsErrors = {
      * Portal limit reached
      */
     402: unknown;
+    /**
+     * No write access to the parent portal
+     */
+    403: unknown;
     /**
      * Error response
      */
@@ -13907,6 +14199,72 @@ export type PutPortalsByPortalIdResponses = {
 };
 
 export type PutPortalsByPortalIdResponse = PutPortalsByPortalIdResponses[keyof PutPortalsByPortalIdResponses];
+
+export type GetPortalsByPortalIdContentsData = {
+    body?: never;
+    path: {
+        portal_id: string;
+    };
+    query?: {
+        /**
+         * The number of items for each page
+         */
+        per_page?: number;
+        /**
+         * Which page number to fetch
+         */
+        page?: number;
+        /**
+         * If true passed then uses scroll pagination instead of default one
+         */
+        scroll?: boolean;
+        /**
+         * In order to get next batch of results using scroll pagination the scroll_id is required
+         */
+        scroll_id?: string;
+        /**
+         * A comma separated list of fieldnames with order. For example - title,asc;date_created,desc
+         */
+        sort?: string;
+        /**
+         * Free text search over the portal name, with wildcard (`*`) support
+         */
+        query?: string;
+    };
+    url: '/v1/portals/{portal_id}/contents/';
+};
+
+export type GetPortalsByPortalIdContentsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * Portal does not exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetPortalsByPortalIdContentsError = GetPortalsByPortalIdContentsErrors[keyof GetPortalsByPortalIdContentsErrors];
+
+export type GetPortalsByPortalIdContentsResponses = {
+    /**
+     * Returns a list of portals
+     */
+    200: PortalsSchema;
+};
+
+export type GetPortalsByPortalIdContentsResponse = GetPortalsByPortalIdContentsResponses[keyof GetPortalsByPortalIdContentsResponses];
 
 export type DeletePortalsByPortalIdLogoData = {
     body?: never;
@@ -15321,6 +15679,344 @@ export type PostReindexBulkResponses = {
      */
     200: unknown;
 };
+
+export type PostRightsData = {
+    /**
+     * body
+     */
+    body: RightSchemaWritable;
+    path?: never;
+    query?: never;
+    url: '/v1/rights/';
+};
+
+export type PostRightsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * No edit role for the right's statuses, or rights management is off
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostRightsError = PostRightsErrors[keyof PostRightsErrors];
+
+export type PostRightsResponses = {
+    /**
+     * The new right
+     */
+    201: RightSchema;
+};
+
+export type PostRightsResponse = PostRightsResponses[keyof PostRightsResponses];
+
+export type GetRightsUsageTermsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/rights/usage_terms/';
+};
+
+export type GetRightsUsageTermsErrors = {
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetRightsUsageTermsError = GetRightsUsageTermsErrors[keyof GetRightsUsageTermsErrors];
+
+export type GetRightsUsageTermsResponses = {
+    /**
+     * The usage term options
+     */
+    200: RightsUsageTermsSchema;
+};
+
+export type GetRightsUsageTermsResponse = GetRightsUsageTermsResponses[keyof GetRightsUsageTermsResponses];
+
+export type PostRightsUsageTermsData = {
+    /**
+     * body
+     */
+    body: RightsUsageTermSchemaWritable;
+    path?: never;
+    query?: never;
+    url: '/v1/rights/usage_terms/';
+};
+
+export type PostRightsUsageTermsErrors = {
+    /**
+     * Bad request, an empty or duplicate name
+     */
+    400: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostRightsUsageTermsError = PostRightsUsageTermsErrors[keyof PostRightsUsageTermsErrors];
+
+export type PostRightsUsageTermsResponses = {
+    /**
+     * The created option
+     */
+    201: RightsUsageTermSchema;
+};
+
+export type PostRightsUsageTermsResponse = PostRightsUsageTermsResponses[keyof PostRightsUsageTermsResponses];
+
+export type DeleteRightsUsageTermsByUsageTermIdData = {
+    body?: never;
+    path: {
+        usage_term_id: string;
+    };
+    query?: never;
+    url: '/v1/rights/usage_terms/{usage_term_id}/';
+};
+
+export type DeleteRightsUsageTermsByUsageTermIdErrors = {
+    /**
+     * The option doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteRightsUsageTermsByUsageTermIdError = DeleteRightsUsageTermsByUsageTermIdErrors[keyof DeleteRightsUsageTermsByUsageTermIdErrors];
+
+export type DeleteRightsUsageTermsByUsageTermIdResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteRightsUsageTermsByUsageTermIdResponse = DeleteRightsUsageTermsByUsageTermIdResponses[keyof DeleteRightsUsageTermsByUsageTermIdResponses];
+
+export type DeleteRightsByRightIdData = {
+    body?: never;
+    path: {
+        right_id: string;
+    };
+    query?: never;
+    url: '/v1/rights/{right_id}/';
+};
+
+export type DeleteRightsByRightIdErrors = {
+    /**
+     * No edit role for the right's status, or rights management is off
+     */
+    403: unknown;
+    /**
+     * The right doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteRightsByRightIdError = DeleteRightsByRightIdErrors[keyof DeleteRightsByRightIdErrors];
+
+export type DeleteRightsByRightIdResponses = {
+    /**
+     * Deleted, and being removed from its objects
+     */
+    202: unknown;
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteRightsByRightIdResponse = DeleteRightsByRightIdResponses[keyof DeleteRightsByRightIdResponses];
+
+export type GetRightsByRightIdData = {
+    body?: never;
+    path: {
+        right_id: string;
+    };
+    query?: never;
+    url: '/v1/rights/{right_id}/';
+};
+
+export type GetRightsByRightIdErrors = {
+    /**
+     * The right doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetRightsByRightIdError = GetRightsByRightIdErrors[keyof GetRightsByRightIdErrors];
+
+export type GetRightsByRightIdResponses = {
+    /**
+     * The right
+     */
+    200: RightSchema;
+};
+
+export type GetRightsByRightIdResponse = GetRightsByRightIdResponses[keyof GetRightsByRightIdResponses];
+
+export type PatchRightsByRightIdData = {
+    /**
+     * body
+     */
+    body: RightSchemaWritable;
+    path: {
+        right_id: string;
+    };
+    query?: never;
+    url: '/v1/rights/{right_id}/';
+};
+
+export type PatchRightsByRightIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * No edit role for the rights status, or rights management is off
+     */
+    403: unknown;
+    /**
+     * The right doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PatchRightsByRightIdError = PatchRightsByRightIdErrors[keyof PatchRightsByRightIdErrors];
+
+export type PatchRightsByRightIdResponses = {
+    /**
+     * The changed right
+     */
+    200: RightSchema;
+    /**
+     * The changed right; its objects are being reindexed
+     */
+    202: RightSchema;
+};
+
+export type PatchRightsByRightIdResponse = PatchRightsByRightIdResponses[keyof PatchRightsByRightIdResponses];
+
+export type PostRightsByRightIdAssignmentsBulkData = {
+    /**
+     * body
+     */
+    body: RightsBulkAssignmentSchema;
+    path: {
+        right_id: string;
+    };
+    query?: never;
+    url: '/v1/rights/{right_id}/assignments/bulk/';
+};
+
+export type PostRightsByRightIdAssignmentsBulkErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * No role for the action, or rights management is off
+     */
+    403: unknown;
+    /**
+     * The right doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostRightsByRightIdAssignmentsBulkError = PostRightsByRightIdAssignmentsBulkErrors[keyof PostRightsByRightIdAssignmentsBulkErrors];
+
+export type PostRightsByRightIdAssignmentsBulkResponses = {
+    /**
+     * The changed and the skipped objects
+     */
+    200: RightsBulkAssignmentResultSchema;
+};
+
+export type PostRightsByRightIdAssignmentsBulkResponse = PostRightsByRightIdAssignmentsBulkResponses[keyof PostRightsByRightIdAssignmentsBulkResponses];
+
+export type GetRightsByRightIdObjectsData = {
+    body?: never;
+    path: {
+        right_id: string;
+    };
+    query?: {
+        per_page?: number;
+        page?: number;
+    };
+    url: '/v1/rights/{right_id}/objects/';
+};
+
+export type GetRightsByRightIdObjectsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * The right doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetRightsByRightIdObjectsError = GetRightsByRightIdObjectsErrors[keyof GetRightsByRightIdObjectsErrors];
+
+export type GetRightsByRightIdObjectsResponses = {
+    /**
+     * The right's assets
+     */
+    200: AssetsSchema;
+};
+
+export type GetRightsByRightIdObjectsResponse = GetRightsByRightIdObjectsResponses[keyof GetRightsByRightIdObjectsResponses];
 
 export type PostSearchCriteriaApprovalsBulkData = {
     /**
@@ -17556,6 +18252,257 @@ export type DeleteByObjectTypeByObjectIdApprovalsUserByUserIdResponses = {
 
 export type DeleteByObjectTypeByObjectIdApprovalsUserByUserIdResponse = DeleteByObjectTypeByObjectIdApprovalsUserByUserIdResponses[keyof DeleteByObjectTypeByObjectIdApprovalsUserByUserIdResponses];
 
+export type GetByObjectTypeByObjectIdRightsData = {
+    body?: never;
+    path: {
+        object_type: string;
+        object_id: string;
+    };
+    query?: never;
+    url: '/v1/{object_type}/{object_id}/rights/';
+};
+
+export type GetByObjectTypeByObjectIdRightsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * The object doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetByObjectTypeByObjectIdRightsError = GetByObjectTypeByObjectIdRightsErrors[keyof GetByObjectTypeByObjectIdRightsErrors];
+
+export type GetByObjectTypeByObjectIdRightsResponses = {
+    /**
+     * The object's rights
+     */
+    200: ObjectRightsSchema;
+};
+
+export type GetByObjectTypeByObjectIdRightsResponse = GetByObjectTypeByObjectIdRightsResponses[keyof GetByObjectTypeByObjectIdRightsResponses];
+
+export type PostByObjectTypeByObjectIdRightsData = {
+    /**
+     * body
+     */
+    body: RightSchemaWritable;
+    path: {
+        object_type: string;
+        object_id: string;
+    };
+    query?: never;
+    url: '/v1/{object_type}/{object_id}/rights/';
+};
+
+export type PostByObjectTypeByObjectIdRightsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * No edit role for the object's rights status, or rights management is off
+     */
+    403: unknown;
+    /**
+     * The object doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostByObjectTypeByObjectIdRightsError = PostByObjectTypeByObjectIdRightsErrors[keyof PostByObjectTypeByObjectIdRightsErrors];
+
+export type PostByObjectTypeByObjectIdRightsResponses = {
+    /**
+     * The object's rights after the change
+     */
+    201: ObjectRightsSchema;
+};
+
+export type PostByObjectTypeByObjectIdRightsResponse = PostByObjectTypeByObjectIdRightsResponses[keyof PostByObjectTypeByObjectIdRightsResponses];
+
+export type GetByObjectTypeByObjectIdRightsByRightIdData = {
+    body?: never;
+    path: {
+        object_type: string;
+        object_id: string;
+        right_id: string;
+    };
+    query?: never;
+    url: '/v1/{object_type}/{object_id}/rights/{right_id}/';
+};
+
+export type GetByObjectTypeByObjectIdRightsByRightIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * The right isn't assigned to this object
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetByObjectTypeByObjectIdRightsByRightIdError = GetByObjectTypeByObjectIdRightsByRightIdErrors[keyof GetByObjectTypeByObjectIdRightsByRightIdErrors];
+
+export type GetByObjectTypeByObjectIdRightsByRightIdResponses = {
+    /**
+     * The right
+     */
+    200: RightSchema;
+};
+
+export type GetByObjectTypeByObjectIdRightsByRightIdResponse = GetByObjectTypeByObjectIdRightsByRightIdResponses[keyof GetByObjectTypeByObjectIdRightsByRightIdResponses];
+
+export type DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsData = {
+    body?: never;
+    path: {
+        object_type: string;
+        object_id: string;
+        right_id: string;
+    };
+    query?: never;
+    url: '/v1/{object_type}/{object_id}/rights/{right_id}/assignments/';
+};
+
+export type DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * No edit role for the object's rights status, or rights management is off
+     */
+    403: unknown;
+    /**
+     * The right isn't assigned to this object
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsError = DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsErrors[keyof DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsErrors];
+
+export type DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsResponses = {
+    /**
+     * Detached
+     */
+    204: void;
+};
+
+export type DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsResponse = DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsResponses[keyof DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsResponses];
+
+export type PostByObjectTypeByObjectIdRightsByRightIdAssignmentsData = {
+    body?: never;
+    path: {
+        object_type: string;
+        object_id: string;
+        right_id: string;
+    };
+    query?: never;
+    url: '/v1/{object_type}/{object_id}/rights/{right_id}/assignments/';
+};
+
+export type PostByObjectTypeByObjectIdRightsByRightIdAssignmentsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * No edit role for the object's rights status, or rights management is off
+     */
+    403: unknown;
+    /**
+     * The object or the right doesn't exist
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostByObjectTypeByObjectIdRightsByRightIdAssignmentsError = PostByObjectTypeByObjectIdRightsByRightIdAssignmentsErrors[keyof PostByObjectTypeByObjectIdRightsByRightIdAssignmentsErrors];
+
+export type PostByObjectTypeByObjectIdRightsByRightIdAssignmentsResponses = {
+    /**
+     * The object's rights after the change
+     */
+    201: ObjectRightsSchema;
+};
+
+export type PostByObjectTypeByObjectIdRightsByRightIdAssignmentsResponse = PostByObjectTypeByObjectIdRightsByRightIdAssignmentsResponses[keyof PostByObjectTypeByObjectIdRightsByRightIdAssignmentsResponses];
+
+export type PostByObjectTypeByObjectIdRightsByRightIdCopyData = {
+    body?: never;
+    path: {
+        object_type: string;
+        object_id: string;
+        right_id: string;
+    };
+    query?: never;
+    url: '/v1/{object_type}/{object_id}/rights/{right_id}/copy/';
+};
+
+export type PostByObjectTypeByObjectIdRightsByRightIdCopyErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * No edit role for the object's rights status, or rights management is off
+     */
+    403: unknown;
+    /**
+     * The right isn't assigned to this object
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostByObjectTypeByObjectIdRightsByRightIdCopyError = PostByObjectTypeByObjectIdRightsByRightIdCopyErrors[keyof PostByObjectTypeByObjectIdRightsByRightIdCopyErrors];
+
+export type PostByObjectTypeByObjectIdRightsByRightIdCopyResponses = {
+    /**
+     * The object's rights after the change, with the copy in place of the right
+     */
+    201: ObjectRightsSchema;
+};
+
+export type PostByObjectTypeByObjectIdRightsByRightIdCopyResponse = PostByObjectTypeByObjectIdRightsByRightIdCopyResponses[keyof PostByObjectTypeByObjectIdRightsByRightIdCopyResponses];
+
 export type GetByObjectTypeByObjectIdSharesData = {
     body?: never;
     path: {
@@ -17633,6 +18580,10 @@ export type PostByObjectTypeByObjectIdSharesErrors = {
      */
     401: unknown;
     /**
+     * Sharing sub-portals is only available on the Enterprise plan
+     */
+    402: unknown;
+    /**
      * Shares are restricted by system administrator
      */
     403: unknown;
@@ -17678,6 +18629,10 @@ export type PostByObjectTypeByObjectIdSharesUrlErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Sharing sub-portals is only available on the Enterprise plan
+     */
+    402: unknown;
     /**
      * Shares are restricted by system administrator
      */
@@ -17821,6 +18776,10 @@ export type PutByObjectTypeByObjectIdSharesByShareIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Changing sub-portal shares is only available on the Enterprise plan
+     */
+    402: unknown;
     /**
      * Permission denied, only the share owner or a user with write access to the object is allowed
      *
@@ -17976,6 +18935,10 @@ export type PostByObjectTypeByObjectIdSharesByShareIdUsersErrors = {
      */
     401: unknown;
     /**
+     * Changing sub-portal shares is only available on the Enterprise plan
+     */
+    402: unknown;
+    /**
      * Permission denied
      */
     403: unknown;
@@ -18128,6 +19091,10 @@ export type PatchByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdErrors =
      */
     401: unknown;
     /**
+     * Changing sub-portal shares is only available on the Enterprise plan
+     */
+    402: unknown;
+    /**
      * Permission denied, only the share owner or a user with write access to the object is allowed
      *
      */
@@ -18179,6 +19146,10 @@ export type PutByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdErrors = {
      * Token is invalid
      */
     401: unknown;
+    /**
+     * Changing sub-portal shares is only available on the Enterprise plan
+     */
+    402: unknown;
     /**
      * Permission denied, only the share owner or a user with write access to the object is allowed
      *

@@ -413,6 +413,14 @@ export const deleteObjectApprovalsUser = <ThrowOnError extends boolean = false>(
   assetsApi.deleteByObjectTypeByObjectIdApprovalsUserByUserId<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, user_id: userId } });
 
 /**
+ * Detaches a right from this object only
+ *
+ * `DELETE /v1/{object_type}/{object_id}/rights/{right_id}/assignments/` — assets.deleteByObjectTypeByObjectIdRightsByRightIdAssignments
+ */
+export const deleteObjectRightAssignments = <ThrowOnError extends boolean = false>(objectType: string, objectId: string, rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.deleteByObjectTypeByObjectIdRightsByRightIdAssignments<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, right_id: rightId } });
+
+/**
  * Delete a particular share by id
  *
  * `DELETE /v1/{object_type}/{object_id}/shares/{share_id}/` — assets.deleteByObjectTypeByObjectIdSharesByShareId
@@ -517,6 +525,14 @@ export const deletePlaylist = <ThrowOnError extends boolean = false>(playlistId:
   assetsApi.deletePlaylistsByPlaylistId<ThrowOnError>({ ...rest[0], path: { playlist_id: playlistId } });
 
 /**
+ * Delete every item of a playlist that points at an object in a version
+ *
+ * `DELETE /v1/playlists/{playlist_id}/items/` — assets.deletePlaylistsByPlaylistIdItems
+ */
+export const deletePlaylistItems = <ThrowOnError extends boolean = false>(playlistId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.DeletePlaylistsByPlaylistIdItemsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.deletePlaylistsByPlaylistIdItems<ThrowOnError>({ ...rest[0], path: { playlist_id: playlistId } });
+
+/**
  * Delete a particular playlist item by id
  *
  * `DELETE /v1/playlists/{playlist_id}/items/{item_id}/` — assets.deletePlaylistsByPlaylistIdItemsByItemId
@@ -525,7 +541,7 @@ export const deletePlaylistItem = <ThrowOnError extends boolean = false>(playlis
   assetsApi.deletePlaylistsByPlaylistIdItemsByItemId<ThrowOnError>({ ...rest[0], path: { playlist_id: playlistId, item_id: itemId } });
 
 /**
- * Delete a particular portal by id
+ * Delete a particular portal by id, together with every portal below it
  *
  * `DELETE /v1/portals/{portal_id}/` — assets.deletePortalsByPortalId
  */
@@ -571,6 +587,22 @@ export const deletePublicationsDraft = <ThrowOnError extends boolean = false>(dr
  */
 export const deletePublicationsDraftsSyncByDraft = <ThrowOnError extends boolean = false>(draftId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.DeletePublicationsDraftsSyncByDraftIdData, ThrowOnError>, 'path'>>) =>
   assetsApi.deletePublicationsDraftsSyncByDraftId<ThrowOnError>({ ...rest[0], path: { draft_id: draftId } });
+
+/**
+ * Deletes a right
+ *
+ * `DELETE /v1/rights/{right_id}/` — assets.deleteRightsByRightId
+ */
+export const deleteRight = <ThrowOnError extends boolean = false>(rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.DeleteRightsByRightIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.deleteRightsByRightId<ThrowOnError>({ ...rest[0], path: { right_id: rightId } });
+
+/**
+ * Deletes a usage term option. Rights that use it keep showing its name.
+ *
+ * `DELETE /v1/rights/usage_terms/{usage_term_id}/` — assets.deleteRightsUsageTermsByUsageTermId
+ */
+export const deleteRightsUsageTerm = <ThrowOnError extends boolean = false>(usageTermId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.DeleteRightsUsageTermsByUsageTermIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.deleteRightsUsageTermsByUsageTermId<ThrowOnError>({ ...rest[0], path: { usage_term_id: usageTermId } });
 
 /**
  * Delete a particular sequence by id
@@ -789,6 +821,22 @@ export const getObjectApprovalsRequest = <ThrowOnError extends boolean = false>(
   assetsApi.getByObjectTypeByObjectIdApprovalsRequest<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId } });
 
 /**
+ * Returns an object's rights and its overall rights status
+ *
+ * `GET /v1/{object_type}/{object_id}/rights/` — assets.getByObjectTypeByObjectIdRights
+ */
+export const getObjectRights = <ThrowOnError extends boolean = false>(objectType: string, objectId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetByObjectTypeByObjectIdRightsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getByObjectTypeByObjectIdRights<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId } });
+
+/**
+ * Returns one of the object's rights
+ *
+ * `GET /v1/{object_type}/{object_id}/rights/{right_id}/` — assets.getByObjectTypeByObjectIdRightsByRightId
+ */
+export const getObjectRight = <ThrowOnError extends boolean = false>(objectType: string, objectId: string, rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetByObjectTypeByObjectIdRightsByRightIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getByObjectTypeByObjectIdRightsByRightId<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, right_id: rightId } });
+
+/**
  * Get list of object shares
  *
  * `GET /v1/{object_type}/{object_id}/shares/` — assets.getByObjectTypeByObjectIdShares
@@ -1005,6 +1053,14 @@ export const getPortal = <ThrowOnError extends boolean = false>(portalId: string
   assetsApi.getPortalsByPortalId<ThrowOnError>({ ...rest[0], path: { portal_id: portalId } });
 
 /**
+ * Returns contents of a portal (its direct sub-portals) by id
+ *
+ * `GET /v1/portals/{portal_id}/contents/` — assets.getPortalsByPortalIdContents
+ */
+export const getPortalContents = <ThrowOnError extends boolean = false>(portalId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetPortalsByPortalIdContentsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getPortalsByPortalIdContents<ThrowOnError>({ ...rest[0], path: { portal_id: portalId } });
+
+/**
  * Get list of projects
  *
  * `GET /v1/projects/` — assets.getProjects
@@ -1091,6 +1147,30 @@ export const getPublicationsTemplates = <ThrowOnError extends boolean = false>(.
  */
 export const getPublicationsToken = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.GetPublicationsTokenData, ThrowOnError>, 'path'>>) =>
   assetsApi.getPublicationsToken<ThrowOnError>(rest[0]);
+
+/**
+ * Returns a right, whatever objects it's assigned to
+ *
+ * `GET /v1/rights/{right_id}/` — assets.getRightsByRightId
+ */
+export const getRight = <ThrowOnError extends boolean = false>(rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetRightsByRightIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getRightsByRightId<ThrowOnError>({ ...rest[0], path: { right_id: rightId } });
+
+/**
+ * Returns the assets a right is assigned to that the user can read
+ *
+ * `GET /v1/rights/{right_id}/objects/` — assets.getRightsByRightIdObjects
+ */
+export const getRightObjects = <ThrowOnError extends boolean = false>(rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.GetRightsByRightIdObjectsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getRightsByRightIdObjects<ThrowOnError>({ ...rest[0], path: { right_id: rightId } });
+
+/**
+ * Returns the usage term options. Deleted ones are left out.
+ *
+ * `GET /v1/rights/usage_terms/` — assets.getRightsUsageTerms
+ */
+export const getRightsUsageTerms = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.GetRightsUsageTermsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.getRightsUsageTerms<ThrowOnError>(rest[0]);
 
 /**
  * Get list of sequences
@@ -1283,6 +1363,14 @@ export const patchProject = <ThrowOnError extends boolean = false>(projectId: st
  */
 export const patchPublicationsDraftsSyncByDraft = <ThrowOnError extends boolean = false>(draftId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PatchPublicationsDraftsSyncByDraftIdData, ThrowOnError>, 'path'>>) =>
   assetsApi.patchPublicationsDraftsSyncByDraftId<ThrowOnError>({ ...rest[0], path: { draft_id: draftId } });
+
+/**
+ * Changes a right's terms, for every object it's assigned to
+ *
+ * `PATCH /v1/rights/{right_id}/` — assets.patchRightsByRightId
+ */
+export const patchRight = <ThrowOnError extends boolean = false>(rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PatchRightsByRightIdData, ThrowOnError>, 'path'>>) =>
+  assetsApi.patchRightsByRightId<ThrowOnError>({ ...rest[0], path: { right_id: rightId } });
 
 /**
  * Update a sequence
@@ -1483,6 +1571,30 @@ export const postAssetsSegmentsReindex = <ThrowOnError extends boolean = false>(
  */
 export const postObjectApprovalsRequest = <ThrowOnError extends boolean = false>(objectType: string, objectId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PostByObjectTypeByObjectIdApprovalsRequestData, ThrowOnError>, 'path'>>) =>
   assetsApi.postByObjectTypeByObjectIdApprovalsRequest<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId } });
+
+/**
+ * Creates a right for this object only
+ *
+ * `POST /v1/{object_type}/{object_id}/rights/` — assets.postByObjectTypeByObjectIdRights
+ */
+export const postObjectRights = <ThrowOnError extends boolean = false>(objectType: string, objectId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PostByObjectTypeByObjectIdRightsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postByObjectTypeByObjectIdRights<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId } });
+
+/**
+ * Assigns an existing right to this object as well
+ *
+ * `POST /v1/{object_type}/{object_id}/rights/{right_id}/assignments/` — assets.postByObjectTypeByObjectIdRightsByRightIdAssignments
+ */
+export const postObjectRightAssignments = <ThrowOnError extends boolean = false>(objectType: string, objectId: string, rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PostByObjectTypeByObjectIdRightsByRightIdAssignmentsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postByObjectTypeByObjectIdRightsByRightIdAssignments<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, right_id: rightId } });
+
+/**
+ * Beta: Replaces a right this object shares with other objects by its own copy, so that
+ *
+ * `POST /v1/{object_type}/{object_id}/rights/{right_id}/copy/` — assets.postByObjectTypeByObjectIdRightsByRightIdCopy
+ */
+export const postObjectRightCopy = <ThrowOnError extends boolean = false>(objectType: string, objectId: string, rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PostByObjectTypeByObjectIdRightsByRightIdCopyData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postByObjectTypeByObjectIdRightsByRightIdCopy<ThrowOnError>({ ...rest[0], path: { object_type: objectType, object_id: objectId, right_id: rightId } });
 
 /**
  * Create a new share.
@@ -1827,6 +1939,30 @@ export const postPublicationsJobs = <ThrowOnError extends boolean = false>(...re
  */
 export const postReindexBulk = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostReindexBulkData, ThrowOnError>, 'path'>>) =>
   assetsApi.postReindexBulk<ThrowOnError>(rest[0]);
+
+/**
+ * Creates a right with no objects yet, the first step of applying rights to several assets
+ *
+ * `POST /v1/rights/` — assets.postRights
+ */
+export const postRights = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostRightsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postRights<ThrowOnError>(rest[0]);
+
+/**
+ * Assigns a right to a list of objects, or unassigns it from them
+ *
+ * `POST /v1/rights/{right_id}/assignments/bulk/` — assets.postRightsByRightIdAssignmentsBulk
+ */
+export const postRightAssignmentsBulk = <ThrowOnError extends boolean = false>(rightId: string, ...rest: Opt<Omit<assetsApi.Options<assetsApi.PostRightsByRightIdAssignmentsBulkData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postRightsByRightIdAssignmentsBulk<ThrowOnError>({ ...rest[0], path: { right_id: rightId } });
+
+/**
+ * Creates a usage term option
+ *
+ * `POST /v1/rights/usage_terms/` — assets.postRightsUsageTerms
+ */
+export const postRightsUsageTerms = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<assetsApi.Options<assetsApi.PostRightsUsageTermsData, ThrowOnError>, 'path'>>) =>
+  assetsApi.postRightsUsageTerms<ThrowOnError>(rest[0]);
 
 /**
  * Create a job for bulk set approval of the results of a search
@@ -2237,6 +2373,46 @@ export const deleteReferralCodesByCode = <ThrowOnError extends boolean = false>(
   authApi.deleteReferralCodesByCode<ThrowOnError>({ ...rest[0], path: { code: code } });
 
 /**
+ * Delete a SCIM provisioning config (revokes its token)
+ *
+ * `DELETE /v1/scim/config/{config_id}/` — auth.deleteScimConfigByConfigId
+ */
+export const deleteScimConfig = <ThrowOnError extends boolean = false>(configId: string, ...rest: Opt<Omit<authApi.Options<authApi.DeleteScimConfigByConfigIdData, ThrowOnError>, 'path'>>) =>
+  authApi.deleteScimConfigByConfigId<ThrowOnError>({ ...rest[0], path: { config_id: configId } });
+
+/**
+ * Stop a SCIM config from managing a group (the group is kept)
+ *
+ * `DELETE /v1/scim/config/{config_id}/groups/{group_id}/` — auth.deleteScimConfigByConfigIdGroupsByGroupId
+ */
+export const deleteScimConfigGroup = <ThrowOnError extends boolean = false>(configId: string, groupId: string, ...rest: Opt<Omit<authApi.Options<authApi.DeleteScimConfigByConfigIdGroupsByGroupIdData, ThrowOnError>, 'path'>>) =>
+  authApi.deleteScimConfigByConfigIdGroupsByGroupId<ThrowOnError>({ ...rest[0], path: { config_id: configId, group_id: groupId } });
+
+/**
+ * Revoke the SCIM bearer token
+ *
+ * `DELETE /v1/scim/config/{config_id}/token/` — auth.deleteScimConfigByConfigIdToken
+ */
+export const deleteScimConfigToken = <ThrowOnError extends boolean = false>(configId: string, ...rest: Opt<Omit<authApi.Options<authApi.DeleteScimConfigByConfigIdTokenData, ThrowOnError>, 'path'>>) =>
+  authApi.deleteScimConfigByConfigIdToken<ThrowOnError>({ ...rest[0], path: { config_id: configId } });
+
+/**
+ * Delete a SCIM Group
+ *
+ * `DELETE /v1/scim/v2/Groups/{group_id}/` — auth.deleteScimGroupsByGroupId
+ */
+export const deleteScimGroupV2 = <ThrowOnError extends boolean = false>(groupId: string, ...rest: Opt<Omit<authApi.Options<authApi.DeleteScimGroupsByGroupIdData, ThrowOnError>, 'path'>>) =>
+  authApi.deleteScimGroupsByGroupId<ThrowOnError>({ ...rest[0], path: { group_id: groupId } });
+
+/**
+ * Deprovision a SCIM User (deactivates the iconik user)
+ *
+ * `DELETE /v1/scim/v2/Users/{user_id}/` — auth.deleteScimUsersByUserId
+ */
+export const deleteScimUserV2 = <ThrowOnError extends boolean = false>(userId: string, ...rest: Opt<Omit<authApi.Options<authApi.DeleteScimUsersByUserIdData, ThrowOnError>, 'path'>>) =>
+  authApi.deleteScimUsersByUserId<ThrowOnError>({ ...rest[0], path: { user_id: userId } });
+
+/**
  * Delete a particular system_domain by id
  *
  * `DELETE /v1/system_domains/{system_domain_id}/` — auth.deleteSystemDomainsBySystemDomainId
@@ -2453,6 +2629,102 @@ export const getRegistrationsCountries = <ThrowOnError extends boolean = false>(
   authApi.getRegistrationsCountries<ThrowOnError>(rest[0]);
 
 /**
+ * List SCIM provisioning configs
+ *
+ * `GET /v1/scim/config/` — auth.getScimConfig
+ */
+export const getScimConfigs = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.GetScimConfigData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimConfig<ThrowOnError>(rest[0]);
+
+/**
+ * Get a SCIM provisioning config
+ *
+ * `GET /v1/scim/config/{config_id}/` — auth.getScimConfigByConfigId
+ */
+export const getScimConfig = <ThrowOnError extends boolean = false>(configId: string, ...rest: Opt<Omit<authApi.Options<authApi.GetScimConfigByConfigIdData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimConfigByConfigId<ThrowOnError>({ ...rest[0], path: { config_id: configId } });
+
+/**
+ * List the iconik groups managed by a SCIM config
+ *
+ * `GET /v1/scim/config/{config_id}/groups/` — auth.getScimConfigByConfigIdGroups
+ */
+export const getScimConfigGroups = <ThrowOnError extends boolean = false>(configId: string, ...rest: Opt<Omit<authApi.Options<authApi.GetScimConfigByConfigIdGroupsData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimConfigByConfigIdGroups<ThrowOnError>({ ...rest[0], path: { config_id: configId } });
+
+/**
+ * List or filter SCIM Groups
+ *
+ * `GET /v1/scim/v2/Groups/` — auth.getScimGroups
+ */
+export const getScimGroupsV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.GetScimGroupsData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimGroups<ThrowOnError>(rest[0]);
+
+/**
+ * Get a SCIM Group
+ *
+ * `GET /v1/scim/v2/Groups/{group_id}/` — auth.getScimGroupsByGroupId
+ */
+export const getScimGroupV2 = <ThrowOnError extends boolean = false>(groupId: string, ...rest: Opt<Omit<authApi.Options<authApi.GetScimGroupsByGroupIdData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimGroupsByGroupId<ThrowOnError>({ ...rest[0], path: { group_id: groupId } });
+
+/**
+ * List SCIM ResourceTypes
+ *
+ * `GET /v1/scim/v2/ResourceTypes/` — auth.getScimResourcetypes
+ */
+export const getScimResourcetypesV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.GetScimResourcetypesData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimResourcetypes<ThrowOnError>(rest[0]);
+
+/**
+ * Get a SCIM ResourceType
+ *
+ * `GET /v1/scim/v2/ResourceTypes/{resource}/` — auth.getScimResourcetypesByResource
+ */
+export const getScimResourcetypesByResourceV2 = <ThrowOnError extends boolean = false>(resource: string, ...rest: Opt<Omit<authApi.Options<authApi.GetScimResourcetypesByResourceData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimResourcetypesByResource<ThrowOnError>({ ...rest[0], path: { resource: resource } });
+
+/**
+ * List SCIM Schemas
+ *
+ * `GET /v1/scim/v2/Schemas/` — auth.getScimSchemas
+ */
+export const getScimSchemasV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.GetScimSchemasData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimSchemas<ThrowOnError>(rest[0]);
+
+/**
+ * Get one SCIM schema by its URN (the `meta.location` of a /Schemas entry)
+ *
+ * `GET /v1/scim/v2/Schemas/{schema_id}/` — auth.getScimSchemasBySchemaId
+ */
+export const getScimSchemaV2 = <ThrowOnError extends boolean = false>(schemaId: string, ...rest: Opt<Omit<authApi.Options<authApi.GetScimSchemasBySchemaIdData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimSchemasBySchemaId<ThrowOnError>({ ...rest[0], path: { schema_id: schemaId } });
+
+/**
+ * SCIM ServiceProviderConfig (RFC 7643 section 5)
+ *
+ * `GET /v1/scim/v2/ServiceProviderConfig/` — auth.getScimServiceproviderconfig
+ */
+export const getScimServiceproviderconfigV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.GetScimServiceproviderconfigData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimServiceproviderconfig<ThrowOnError>(rest[0]);
+
+/**
+ * List or filter SCIM Users
+ *
+ * `GET /v1/scim/v2/Users/` — auth.getScimUsers
+ */
+export const getScimUsersV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.GetScimUsersData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimUsers<ThrowOnError>(rest[0]);
+
+/**
+ * Get a SCIM User
+ *
+ * `GET /v1/scim/v2/Users/{user_id}/` — auth.getScimUsersByUserId
+ */
+export const getScimUserV2 = <ThrowOnError extends boolean = false>(userId: string, ...rest: Opt<Omit<authApi.Options<authApi.GetScimUsersByUserIdData, ThrowOnError>, 'path'>>) =>
+  authApi.getScimUsersByUserId<ThrowOnError>({ ...rest[0], path: { user_id: userId } });
+
+/**
  * List of system domains
  *
  * `GET /v1/system_domains/` — auth.getSystemDomains
@@ -2515,6 +2787,30 @@ export const patchApp = <ThrowOnError extends boolean = false>(appId: string, ..
  */
 export const patchAuthSamlIdpByIdentityProvider = <ThrowOnError extends boolean = false>(identityProviderId: string, ...rest: Opt<Omit<authApi.Options<authApi.PatchAuthSamlIdpByIdentityProviderIdData, ThrowOnError>, 'path'>>) =>
   authApi.patchAuthSamlIdpByIdentityProviderId<ThrowOnError>({ ...rest[0], path: { identity_provider_id: identityProviderId } });
+
+/**
+ * Update a SCIM provisioning config
+ *
+ * `PATCH /v1/scim/config/{config_id}/` — auth.patchScimConfigByConfigId
+ */
+export const patchScimConfig = <ThrowOnError extends boolean = false>(configId: string, ...rest: Opt<Omit<authApi.Options<authApi.PatchScimConfigByConfigIdData, ThrowOnError>, 'path'>>) =>
+  authApi.patchScimConfigByConfigId<ThrowOnError>({ ...rest[0], path: { config_id: configId } });
+
+/**
+ * Patch a SCIM Group (rename / membership)
+ *
+ * `PATCH /v1/scim/v2/Groups/{group_id}/` — auth.patchScimGroupsByGroupId
+ */
+export const patchScimGroupV2 = <ThrowOnError extends boolean = false>(groupId: string, ...rest: Opt<Omit<authApi.Options<authApi.PatchScimGroupsByGroupIdData, ThrowOnError>, 'path'>>) =>
+  authApi.patchScimGroupsByGroupId<ThrowOnError>({ ...rest[0], path: { group_id: groupId } });
+
+/**
+ * Patch a SCIM User
+ *
+ * `PATCH /v1/scim/v2/Users/{user_id}/` — auth.patchScimUsersByUserId
+ */
+export const patchScimUserV2 = <ThrowOnError extends boolean = false>(userId: string, ...rest: Opt<Omit<authApi.Options<authApi.PatchScimUsersByUserIdData, ThrowOnError>, 'path'>>) =>
+  authApi.patchScimUsersByUserId<ThrowOnError>({ ...rest[0], path: { user_id: userId } });
 
 /**
  * Update system domain
@@ -2765,6 +3061,38 @@ export const postRegistrationsVerifyByEmailHash = <ThrowOnError extends boolean 
   authApi.postRegistrationsVerifyByEmailHash<ThrowOnError>({ ...rest[0], path: { email_hash: emailHash } });
 
 /**
+ * Create a SCIM provisioning config
+ *
+ * `POST /v1/scim/config/` — auth.postScimConfig
+ */
+export const postScimConfig = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.PostScimConfigData, ThrowOnError>, 'path'>>) =>
+  authApi.postScimConfig<ThrowOnError>(rest[0]);
+
+/**
+ * Generate (or rotate) the SCIM bearer token. The token is returned only once
+ *
+ * `POST /v1/scim/config/{config_id}/token/` — auth.postScimConfigByConfigIdToken
+ */
+export const postScimConfigToken = <ThrowOnError extends boolean = false>(configId: string, ...rest: Opt<Omit<authApi.Options<authApi.PostScimConfigByConfigIdTokenData, ThrowOnError>, 'path'>>) =>
+  authApi.postScimConfigByConfigIdToken<ThrowOnError>({ ...rest[0], path: { config_id: configId } });
+
+/**
+ * Create a SCIM Group
+ *
+ * `POST /v1/scim/v2/Groups/` — auth.postScimGroups
+ */
+export const postScimGroupsV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.PostScimGroupsData, ThrowOnError>, 'path'>>) =>
+  authApi.postScimGroups<ThrowOnError>(rest[0]);
+
+/**
+ * Create a SCIM User (one that already exists, by externalId or userName, is a 409)
+ *
+ * `POST /v1/scim/v2/Users/` — auth.postScimUsers
+ */
+export const postScimUsersV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<authApi.Options<authApi.PostScimUsersData, ThrowOnError>, 'path'>>) =>
+  authApi.postScimUsers<ThrowOnError>(rest[0]);
+
+/**
  * Create a new system domain
  *
  * `POST /v1/system_domains/` — auth.postSystemDomains
@@ -2843,6 +3171,38 @@ export const putInvitationCompleteByResetHash = <ThrowOnError extends boolean = 
  */
 export const putPasswordResetByResetHash = <ThrowOnError extends boolean = false>(resetHash: string, ...rest: Opt<Omit<authApi.Options<authApi.PutPasswordResetByResetHashData, ThrowOnError>, 'path'>>) =>
   authApi.putPasswordResetByResetHash<ThrowOnError>({ ...rest[0], path: { reset_hash: resetHash } });
+
+/**
+ * Update a SCIM provisioning config
+ *
+ * `PUT /v1/scim/config/{config_id}/` — auth.putScimConfigByConfigId
+ */
+export const putScimConfig = <ThrowOnError extends boolean = false>(configId: string, ...rest: Opt<Omit<authApi.Options<authApi.PutScimConfigByConfigIdData, ThrowOnError>, 'path'>>) =>
+  authApi.putScimConfigByConfigId<ThrowOnError>({ ...rest[0], path: { config_id: configId } });
+
+/**
+ * Mark existing iconik groups as managed by a SCIM config
+ *
+ * `PUT /v1/scim/config/{config_id}/groups/` — auth.putScimConfigByConfigIdGroups
+ */
+export const putScimConfigGroups = <ThrowOnError extends boolean = false>(configId: string, ...rest: Opt<Omit<authApi.Options<authApi.PutScimConfigByConfigIdGroupsData, ThrowOnError>, 'path'>>) =>
+  authApi.putScimConfigByConfigIdGroups<ThrowOnError>({ ...rest[0], path: { config_id: configId } });
+
+/**
+ * Replace a SCIM Group (displayName, externalId and the full member list)
+ *
+ * `PUT /v1/scim/v2/Groups/{group_id}/` — auth.putScimGroupsByGroupId
+ */
+export const putScimGroupV2 = <ThrowOnError extends boolean = false>(groupId: string, ...rest: Opt<Omit<authApi.Options<authApi.PutScimGroupsByGroupIdData, ThrowOnError>, 'path'>>) =>
+  authApi.putScimGroupsByGroupId<ThrowOnError>({ ...rest[0], path: { group_id: groupId } });
+
+/**
+ * Replace a SCIM User (omitted name/externalId are cleared, an omitted active is kept)
+ *
+ * `PUT /v1/scim/v2/Users/{user_id}/` — auth.putScimUsersByUserId
+ */
+export const putScimUserV2 = <ThrowOnError extends boolean = false>(userId: string, ...rest: Opt<Omit<authApi.Options<authApi.PutScimUsersByUserIdData, ThrowOnError>, 'path'>>) =>
+  authApi.putScimUsersByUserId<ThrowOnError>({ ...rest[0], path: { user_id: userId } });
 
 /**
  * Update system domain
@@ -6461,6 +6821,14 @@ export const getSearchBackendsByBackendV2 = <ThrowOnError extends boolean = fals
   searchApi.getSearchBackendsByBackendId<ThrowOnError>({ ...rest[0], path: { backend_id: backendId } });
 
 /**
+ * List the enabled search backends assets can be indexed on
+ *
+ * `GET /v2/search_backends/indexable/` — search.getSearchBackendsIndexable
+ */
+export const getSearchBackendsIndexableV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<searchApi.Options<searchApi.GetSearchBackendsIndexableData, ThrowOnError>, 'path'>>) =>
+  searchApi.getSearchBackendsIndexable<ThrowOnError>(rest[0]);
+
+/**
  * List the installed search backend kinds and their options schemas
  *
  * `GET /v2/search_backends/kinds/` — search.getSearchBackendsKinds
@@ -6597,22 +6965,6 @@ export const postFavoritesSearch = <ThrowOnError extends boolean = false>(...res
   searchApi.postFavorites<ThrowOnError>(rest[0]);
 
 /**
- * Parse a natural language query into structured search filters
- *
- * `POST /v1/nltf_parse/` — search.postNltfParse
- */
-export const postNltfParse = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<searchApi.Options<searchApi.PostNltfParseData, ThrowOnError>, 'path'>>) =>
-  searchApi.postNltfParse<ThrowOnError>(rest[0]);
-
-/**
- * NLTF Parse
- *
- * `POST /v2/nltf_parse/` — search.postNltfParse1
- */
-export const postNltfParseV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<searchApi.Options<searchApi.PostNltfParse1Data, ThrowOnError>, 'path'>>) =>
-  searchApi.postNltfParse1<ThrowOnError>(rest[0]);
-
-/**
  * Search
  *
  * `POST /v1/search/` — search.postSearch
@@ -6635,6 +6987,30 @@ export const postSearchV2 = <ThrowOnError extends boolean = false>(...rest: Opt<
  */
 export const postSearchBackendsV2 = <ThrowOnError extends boolean = false>(...rest: Opt<Omit<searchApi.Options<searchApi.PostSearchBackendsData, ThrowOnError>, 'path'>>) =>
   searchApi.postSearchBackends<ThrowOnError>(rest[0]);
+
+/**
+ * Index assets on a configured search backend
+ *
+ * `POST /v2/search_backends/{backend_id}/assets/bulk/index/` — search.postSearchBackendsByBackendIdAssetsBulkIndex
+ */
+export const postSearchBackendsAssetsBulkIndexByBackendV2 = <ThrowOnError extends boolean = false>(backendId: string, ...rest: Opt<Omit<searchApi.Options<searchApi.PostSearchBackendsByBackendIdAssetsBulkIndexData, ThrowOnError>, 'path'>>) =>
+  searchApi.postSearchBackendsByBackendIdAssetsBulkIndex<ThrowOnError>({ ...rest[0], path: { backend_id: backendId } });
+
+/**
+ * Index an asset on a configured search backend
+ *
+ * `POST /v2/search_backends/{backend_id}/assets/{asset_id}/index/` — search.postSearchBackendsByBackendIdAssetsByAssetIdIndex
+ */
+export const postSearchBackendsAssetIndexByBackendV2 = <ThrowOnError extends boolean = false>(backendId: string, assetId: string, ...rest: Opt<Omit<searchApi.Options<searchApi.PostSearchBackendsByBackendIdAssetsByAssetIdIndexData, ThrowOnError>, 'path'>>) =>
+  searchApi.postSearchBackendsByBackendIdAssetsByAssetIdIndex<ThrowOnError>({ ...rest[0], path: { backend_id: backendId, asset_id: assetId } });
+
+/**
+ * Index the assets of collections on a configured search backend
+ *
+ * `POST /v2/search_backends/{backend_id}/collections/bulk/index/` — search.postSearchBackendsByBackendIdCollectionsBulkIndex
+ */
+export const postSearchBackendsCollectionsBulkIndexByBackendV2 = <ThrowOnError extends boolean = false>(backendId: string, ...rest: Opt<Omit<searchApi.Options<searchApi.PostSearchBackendsByBackendIdCollectionsBulkIndexData, ThrowOnError>, 'path'>>) =>
+  searchApi.postSearchBackendsByBackendIdCollectionsBulkIndex<ThrowOnError>({ ...rest[0], path: { backend_id: backendId } });
 
 /**
  * Test a configured search backend against its remote provider

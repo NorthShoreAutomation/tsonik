@@ -34,6 +34,45 @@ export type BulkDeleteFromFavoritesSchema = {
     object_ids: Array<string>;
 };
 
+/**
+ * POST body of the assets bulk route.
+ *
+ * A direct call has no ``parent_job_id`` and 1..100 objects. A call carrying
+ * the ``parent_job_id`` of a collection's job is iconik_assets posting a chunk
+ * of the walk: 0..100 objects.
+ */
+export type BulkIndexAssetsSchema = {
+    objects: Array<BulkObjectSchema>;
+    parent_job_id?: string | null;
+};
+
+/**
+ * The collections bulk answer: the collections whose job could not be created
+ * are left out of ``job_ids`` and named in ``errors``.
+ */
+export type BulkIndexCollectionsQueuedSchema = {
+    errors?: Array<string> | null;
+    job_ids: Array<string>;
+};
+
+/**
+ * POST body of the collections bulk route.
+ */
+export type BulkIndexCollectionsSchema = {
+    objects: Array<BulkObjectSchema>;
+};
+
+/**
+ * The iconik jobs tracking an accepted bulk request: one parent per object set.
+ */
+export type BulkIndexQueuedSchema = {
+    job_ids: Array<string>;
+};
+
+export type BulkObjectSchema = {
+    id: string;
+};
+
 export type BulkSavedSearchActionSchema = {
     job_id: string;
     search_ids: Array<string>;
@@ -354,8 +393,6 @@ export type FacetFilterSchema = {
  */
 export type FilterDisposition = 'mandatory' | 'relaxable';
 
-export type FilterModifier = 'exclude_all_of' | 'exclude_any_of' | 'include_all_of' | 'include_any_of';
-
 /**
  * What a reported filter did: excluded (``FILTER``) or only ranked (``SCORING``).
  *
@@ -365,6 +402,28 @@ export type FilterRole = 'filter' | 'scoring';
 
 export type HttpValidationError = {
     detail?: Array<ValidationError> | null;
+};
+
+/**
+ * The accepted indexing request and the iconik job tracking it.
+ */
+export type IndexQueuedSchema = {
+    asset_id: string;
+    backend_id: string;
+    job_id: string;
+};
+
+/**
+ * A backend assets can be indexed on, as offered to users: never its options.
+ */
+export type IndexableBackendSchema = {
+    id: string;
+    kind: string;
+    name?: string | null;
+};
+
+export type IndexableBackendsListSchema = {
+    objects: Array<IndexableBackendSchema>;
 };
 
 /**
@@ -437,18 +496,6 @@ export type MatchAssessmentBasis = 'judge' | 'reranker' | 'retrieval';
  * ``None`` (no member) means structured metadata perceived in no media.
  */
 export type Modality = 'audio' | 'document' | 'spoken' | 'visual';
-
-export type MultiSelectFilterGroup = {
-    items: Array<string>;
-    modifier: FilterModifier;
-};
-
-export type MultiSelectFilterGroupSchema = {
-    readonly items?: Array<string> | null;
-    modifier?: MultiSelectFilterGroupSchemaModifier | null;
-};
-
-export type MultiSelectFilterGroupSchemaModifier = 'exclude_all_of' | 'exclude_any_of' | 'include_all_of' | 'include_any_of';
 
 /**
  * A natural-search hit: the regular search document plus its ranking story.
@@ -701,103 +748,6 @@ export type NaturalSearchSegment = {
     score?: number | null;
     start_s?: number | null;
     thumbnail_s?: number | null;
-};
-
-export type NltfContext = {
-    displayed_filters?: NltfDisplayedFilters | null;
-};
-
-export type NltfContextSchema = {
-    displayed_filters?: NltfDisplayedFilters | null;
-};
-
-export type NltfDisplayedFilters = {
-    facets?: {
-        [key: string]: unknown;
-    } | null;
-    filters?: {
-        [key: string]: unknown;
-    } | null;
-};
-
-export type NltfDisplayedFiltersSchema = {
-    facets?: {
-        [key: string]: Array<string | number>;
-    } | null;
-    filters?: {
-        [key: string]: Array<string | number>;
-    } | null;
-};
-
-export type NltfParseMetadata = {
-    model?: string | null;
-    original_query?: string | null;
-    provider?: string | null;
-    source_trace_id?: string | null;
-};
-
-export type NltfParseMetadataSchema = {
-    readonly model?: string | null;
-    readonly original_query?: string | null;
-    readonly provider?: string | null;
-};
-
-export type NltfParseRequest = {
-    context?: NltfContext | null;
-    query: string;
-};
-
-export type NltfParseRequestSchema = {
-    context?: NltfContextSchema | null;
-    query: string;
-};
-
-export type NltfParseResponse = {
-    metadata?: NltfParseMetadata | null;
-    result?: NltfParseResult | null;
-};
-
-export type NltfParseResponseSchema = {
-    metadata?: NltfParseMetadataSchema | null;
-    result?: NltfParseResult | null;
-};
-
-export type NltfParseResult = {
-    facets_filters?: {
-        [key: string]: Array<string>;
-    } | null;
-    field_types?: {
-        [key: string]: string;
-    } | null;
-    filter?: {
-        [key: string]: string | Array<string> | Array<MultiSelectFilterGroup> | CriteriaRangeFilter;
-    } | null;
-    filter_options?: {
-        [key: string]: Array<string | number>;
-    } | null;
-    query?: string | null;
-    query_mapping?: {
-        [key: string]: string;
-    } | null;
-};
-
-export type NltfParseResultSchema = {
-    readonly facets_filters?: {
-        [key: string]: Array<string>;
-    } | null;
-    readonly field_types?: {
-        [key: string]: string;
-    } | null;
-    readonly filter?: {
-        [key: string]: string | Array<string> | Array<MultiSelectFilterGroupSchema> | CriteriaRangeFilterSchema;
-    } | null;
-    readonly filter_options?: {
-        [key: string]: Array<string | number>;
-    } | null;
-    readonly query?: string | null;
-    readonly query_mapping?: {
-        [key: string]: string;
-    } | null;
 };
 
 /**
@@ -1637,18 +1587,6 @@ export type DiscoveryViewSettingsSchemaWritable = {
     entity_ids: Array<string>;
 };
 
-export type MultiSelectFilterGroupSchemaWritable = {
-    modifier?: unknown;
-};
-
-export type NltfParseResponseSchemaWritable = {
-    [key: string]: unknown;
-};
-
-export type NltfParseResultSchemaWritable = {
-    [key: string]: unknown;
-};
-
 export type SavedSearchWritable = {
     criteria: SearchCriteriaSaved;
     group_id?: string | null;
@@ -2290,61 +2228,6 @@ export type PostFavoritesResponses = {
 };
 
 export type PostFavoritesResponse = PostFavoritesResponses[keyof PostFavoritesResponses];
-
-export type PostNltfParseData = {
-    /**
-     * body
-     */
-    body: NltfParseRequestSchema;
-    path?: never;
-    query?: never;
-    url: '/v1/nltf_parse/';
-};
-
-export type PostNltfParseErrors = {
-    /**
-     * Bad request - missing or invalid query
-     */
-    400: unknown;
-    /**
-     * NLTF is not enabled for this domain
-     */
-    403: unknown;
-    /**
-     * AI service rate-limited — frontend should retry with backoff
-     */
-    429: unknown;
-    /**
-     * Internal server error during parsing
-     */
-    500: unknown;
-    /**
-     * Upstream error (LLM authentication failed or unparseable output)
-     *
-     */
-    502: unknown;
-    /**
-     * NLTF client not initialized or unhealthy
-     */
-    503: unknown;
-    /**
-     * Error response
-     */
-    default: {
-        [key: string]: unknown;
-    };
-};
-
-export type PostNltfParseError = PostNltfParseErrors[keyof PostNltfParseErrors];
-
-export type PostNltfParseResponses = {
-    /**
-     * Returns the parsed query result with metadata
-     */
-    200: NltfParseResponseSchema;
-};
-
-export type PostNltfParseResponse = PostNltfParseResponses[keyof PostNltfParseResponses];
 
 export type PostSearchData = {
     /**
@@ -3862,55 +3745,6 @@ export type PutViewsByViewIdResponses = {
 
 export type PutViewsByViewIdResponse = PutViewsByViewIdResponses[keyof PutViewsByViewIdResponses];
 
-export type PostNltfParse1Data = {
-    body: NltfParseRequest;
-    path?: never;
-    query?: never;
-    url: '/v2/nltf_parse/';
-};
-
-export type PostNltfParse1Errors = {
-    /**
-     * Bad request
-     */
-    400: ErrorResponse;
-    /**
-     * Forbidden
-     */
-    403: ErrorResponse;
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-    /**
-     * Too many requests
-     */
-    429: ErrorResponse;
-    /**
-     * Internal server error
-     */
-    500: ErrorResponse;
-    /**
-     * Upstream service error
-     */
-    502: ErrorResponse;
-    /**
-     * Service unavailable
-     */
-    503: ErrorResponse;
-};
-
-export type PostNltfParse1Error = PostNltfParse1Errors[keyof PostNltfParse1Errors];
-
-export type PostNltfParse1Responses = {
-    /**
-     * Parsed natural-language query
-     */
-    200: NltfParseResponse;
-};
-
-export type PostNltfParse1Response = PostNltfParse1Responses[keyof PostNltfParse1Responses];
-
 export type GetPingData = {
     body?: never;
     path?: never;
@@ -4146,6 +3980,43 @@ export type PostSearchBackendsResponses = {
 
 export type PostSearchBackendsResponse = PostSearchBackendsResponses[keyof PostSearchBackendsResponses];
 
+export type GetSearchBackendsIndexableData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v2/search_backends/indexable/';
+};
+
+export type GetSearchBackendsIndexableErrors = {
+    /**
+     * Token is invalid
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+    /**
+     * Service unavailable
+     */
+    503: ErrorResponse;
+};
+
+export type GetSearchBackendsIndexableError = GetSearchBackendsIndexableErrors[keyof GetSearchBackendsIndexableErrors];
+
+export type GetSearchBackendsIndexableResponses = {
+    /**
+     * Indexable search backends
+     */
+    200: IndexableBackendsListSchema;
+};
+
+export type GetSearchBackendsIndexableResponse = GetSearchBackendsIndexableResponses[keyof GetSearchBackendsIndexableResponses];
+
 export type GetSearchBackendsKindsData = {
     body?: never;
     path?: never;
@@ -4358,6 +4229,160 @@ export type PutSearchBackendsByBackendIdResponses = {
 };
 
 export type PutSearchBackendsByBackendIdResponse = PutSearchBackendsByBackendIdResponses[keyof PutSearchBackendsByBackendIdResponses];
+
+export type PostSearchBackendsByBackendIdAssetsBulkIndexData = {
+    body: BulkIndexAssetsSchema;
+    path: {
+        backend_id: string;
+    };
+    query?: never;
+    url: '/v2/search_backends/{backend_id}/assets/bulk/index/';
+};
+
+export type PostSearchBackendsByBackendIdAssetsBulkIndexErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Token is invalid
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Error
+     */
+    409: ErrorResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+    /**
+     * Service unavailable
+     */
+    503: ErrorResponse;
+};
+
+export type PostSearchBackendsByBackendIdAssetsBulkIndexError = PostSearchBackendsByBackendIdAssetsBulkIndexErrors[keyof PostSearchBackendsByBackendIdAssetsBulkIndexErrors];
+
+export type PostSearchBackendsByBackendIdAssetsBulkIndexResponses = {
+    /**
+     * Indexing started, tracked by a parent job with one sub-job per asset
+     */
+    202: BulkIndexQueuedSchema;
+};
+
+export type PostSearchBackendsByBackendIdAssetsBulkIndexResponse = PostSearchBackendsByBackendIdAssetsBulkIndexResponses[keyof PostSearchBackendsByBackendIdAssetsBulkIndexResponses];
+
+export type PostSearchBackendsByBackendIdAssetsByAssetIdIndexData = {
+    body?: never;
+    path: {
+        backend_id: string;
+        asset_id: string;
+    };
+    query?: never;
+    url: '/v2/search_backends/{backend_id}/assets/{asset_id}/index/';
+};
+
+export type PostSearchBackendsByBackendIdAssetsByAssetIdIndexErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Token is invalid
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Error
+     */
+    409: ErrorResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+    /**
+     * Service unavailable
+     */
+    503: ErrorResponse;
+};
+
+export type PostSearchBackendsByBackendIdAssetsByAssetIdIndexError = PostSearchBackendsByBackendIdAssetsByAssetIdIndexErrors[keyof PostSearchBackendsByBackendIdAssetsByAssetIdIndexErrors];
+
+export type PostSearchBackendsByBackendIdAssetsByAssetIdIndexResponses = {
+    /**
+     * Indexing started, tracked by a job
+     */
+    202: IndexQueuedSchema;
+};
+
+export type PostSearchBackendsByBackendIdAssetsByAssetIdIndexResponse = PostSearchBackendsByBackendIdAssetsByAssetIdIndexResponses[keyof PostSearchBackendsByBackendIdAssetsByAssetIdIndexResponses];
+
+export type PostSearchBackendsByBackendIdCollectionsBulkIndexData = {
+    body: BulkIndexCollectionsSchema;
+    path: {
+        backend_id: string;
+    };
+    query?: never;
+    url: '/v2/search_backends/{backend_id}/collections/bulk/index/';
+};
+
+export type PostSearchBackendsByBackendIdCollectionsBulkIndexErrors = {
+    /**
+     * Bad request
+     */
+    400: ErrorResponse;
+    /**
+     * Token is invalid
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not found
+     */
+    404: ErrorResponse;
+    /**
+     * Error
+     */
+    409: ErrorResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+    /**
+     * Service unavailable
+     */
+    503: ErrorResponse;
+};
+
+export type PostSearchBackendsByBackendIdCollectionsBulkIndexError = PostSearchBackendsByBackendIdCollectionsBulkIndexErrors[keyof PostSearchBackendsByBackendIdCollectionsBulkIndexErrors];
+
+export type PostSearchBackendsByBackendIdCollectionsBulkIndexResponses = {
+    /**
+     * Indexing started, one parent job per collection, in request order; the collections not started are listed in errors
+     */
+    202: BulkIndexCollectionsQueuedSchema;
+};
+
+export type PostSearchBackendsByBackendIdCollectionsBulkIndexResponse = PostSearchBackendsByBackendIdCollectionsBulkIndexResponses[keyof PostSearchBackendsByBackendIdCollectionsBulkIndexResponses];
 
 export type PostSearchBackendsByBackendIdTestData = {
     body?: never;

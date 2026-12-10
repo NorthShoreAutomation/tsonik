@@ -432,6 +432,14 @@ export type MergedSettingsSchema = {
     required_metadata_views?: Array<string> | null;
     review_experience_disabled?: boolean | null;
     review_experience_disabled_per_share?: boolean | null;
+    /**
+     * Rights search filters hidden from users; the rest are shown
+     */
+    rights_filters_disabled?: Array<'expiry_date' | 'next_change' | 'rights_status' | 'usage_terms'> | null;
+    /**
+     * Turns rights management on for the domain. Off by default
+     */
+    rights_management_enabled?: boolean | null;
     safe_searches_metadata_field?: string | null;
     saml_require_groups?: boolean | null;
     search_auto_resize_title_column?: boolean | null;
@@ -605,6 +613,14 @@ export type SystemSettingPublicSchema = {
     required_metadata_views?: Array<string> | null;
     review_experience_disabled?: boolean | null;
     review_experience_disabled_per_share?: boolean | null;
+    /**
+     * Rights search filters hidden from users; the rest are shown
+     */
+    rights_filters_disabled?: Array<'expiry_date' | 'next_change' | 'rights_status' | 'usage_terms'> | null;
+    /**
+     * Turns rights management on for the domain. Off by default
+     */
+    rights_management_enabled?: boolean | null;
     safe_searches_metadata_field?: string | null;
     saml_require_groups?: boolean | null;
     search_auto_resize_title_column?: boolean | null;
@@ -730,6 +746,14 @@ export type SystemSettingSchema = {
     required_metadata_views?: Array<string> | null;
     review_experience_disabled?: boolean | null;
     review_experience_disabled_per_share?: boolean | null;
+    /**
+     * Rights search filters hidden from users; the rest are shown
+     */
+    rights_filters_disabled?: Array<'expiry_date' | 'next_change' | 'rights_status' | 'usage_terms'> | null;
+    /**
+     * Turns rights management on for the domain. Off by default
+     */
+    rights_management_enabled?: boolean | null;
     safe_searches_metadata_field?: string | null;
     saml_require_groups?: boolean | null;
     search_auto_resize_title_column?: boolean | null;
@@ -1119,6 +1143,14 @@ export type MergedSettingsSchemaWritable = {
     required_metadata_views?: Array<string> | null;
     review_experience_disabled?: boolean | null;
     review_experience_disabled_per_share?: boolean | null;
+    /**
+     * Rights search filters hidden from users; the rest are shown
+     */
+    rights_filters_disabled?: Array<'expiry_date' | 'next_change' | 'rights_status' | 'usage_terms'> | null;
+    /**
+     * Turns rights management on for the domain. Off by default
+     */
+    rights_management_enabled?: boolean | null;
     safe_searches_metadata_field?: string | null;
     saml_require_groups?: boolean | null;
     search_auto_resize_title_column?: boolean | null;
@@ -1228,6 +1260,14 @@ export type SystemSettingPublicSchemaWritable = {
     required_metadata_views?: Array<string> | null;
     review_experience_disabled?: boolean | null;
     review_experience_disabled_per_share?: boolean | null;
+    /**
+     * Rights search filters hidden from users; the rest are shown
+     */
+    rights_filters_disabled?: Array<'expiry_date' | 'next_change' | 'rights_status' | 'usage_terms'> | null;
+    /**
+     * Turns rights management on for the domain. Off by default
+     */
+    rights_management_enabled?: boolean | null;
     safe_searches_metadata_field?: string | null;
     saml_require_groups?: boolean | null;
     search_auto_resize_title_column?: boolean | null;
@@ -1336,6 +1376,14 @@ export type SystemSettingSchemaWritable = {
     required_metadata_views?: Array<string> | null;
     review_experience_disabled?: boolean | null;
     review_experience_disabled_per_share?: boolean | null;
+    /**
+     * Rights search filters hidden from users; the rest are shown
+     */
+    rights_filters_disabled?: Array<'expiry_date' | 'next_change' | 'rights_status' | 'usage_terms'> | null;
+    /**
+     * Turns rights management on for the domain. Off by default
+     */
+    rights_management_enabled?: boolean | null;
     safe_searches_metadata_field?: string | null;
     saml_require_groups?: boolean | null;
     search_auto_resize_title_column?: boolean | null;

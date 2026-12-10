@@ -601,6 +601,9 @@ export type MetadataFillingPlaygroundRunSchema = {
     } | null;
     skipped_fields?: Array<string> | null;
     status?: MetadataFillingPlaygroundRunSchemaStatus | null;
+    unknown_reasons?: {
+        [key: string]: string;
+    } | null;
     version_id?: string | null;
     view_id?: string | null;
     warnings?: Array<string> | null;
@@ -636,6 +639,9 @@ export type MetadataFillingProposalSchema = {
     job_id?: string | null;
     parent_job_id?: string | null;
     review_status?: MetadataFillingProposalSchemaReviewStatus | null;
+    readonly unknown_reasons?: {
+        [key: string]: string;
+    } | null;
     user_id?: string | null;
     version_id?: string | null;
     view_id?: string | null;
@@ -691,6 +697,7 @@ export type PersonAssetsVersionsListSchema = {
 
 export type PersonByAssetAndVersion = {
     asset_id: string;
+    readonly confirmed_by_user?: boolean | null;
     readonly created_by_user: string | null;
     readonly date_created: string;
     readonly date_modified: string;
@@ -711,6 +718,7 @@ export type PersonByAssetAndVersion = {
 export type PersonByAssetAndVersionInAdmin = {
     asset_id: string;
     asset_title: string;
+    readonly confirmed_by_user?: boolean | null;
     readonly created_by_user: string | null;
     readonly date_created: string;
     readonly date_modified: string;
@@ -732,6 +740,7 @@ export type PersonByAssetAndVersionInAdmin = {
 export type PersonByAssetAndVersionInAdminSchema = {
     asset_id: string;
     asset_title: string;
+    readonly confirmed_by_user?: boolean | null;
     readonly created_by_user: string | null;
     readonly date_created: string;
     readonly date_modified: string;
@@ -756,6 +765,7 @@ export type PersonByAssetAndVersionListSchema = {
 
 export type PersonByAssetAndVersionSchema = {
     asset_id: string;
+    readonly confirmed_by_user?: boolean | null;
     readonly created_by_user: string | null;
     readonly date_created: string;
     readonly date_modified: string;
@@ -774,6 +784,7 @@ export type PersonByAssetAndVersionSchema = {
 };
 
 export type PersonInstancesQueryParamsSchema = {
+    confirmed_by_user?: boolean | null;
     include_admin_details?: boolean | null;
     /**
      * Which page number to fetch
@@ -1754,6 +1765,10 @@ export type GetFaceRecognitionPersonsData = {
          */
         has_name?: boolean;
         /**
+         * Filter by persons that have (true) or lack (false) a face new faces can match; set when a person is re-indexed
+         */
+        has_match_targets?: boolean;
+        /**
          * Filter by person IDs. Comma separated list of IDs.
          */
         ids?: string;
@@ -2216,7 +2231,7 @@ export type PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersion
 
 export type PostFaceRecognitionPersonsByPersonIdAssetsByAssetIdVersionsByVersionIdConfirmPersonResponses = {
     /**
-     * Person updated successfully
+     * The confirmed person instance. A LOW_CONFIDENCE instance stays LOW_CONFIDENCE, the confirmation is recorded on its faces and it is returned with confirmed_by_user true
      */
     200: PersonByAssetAndVersionSchema;
 };
@@ -2405,7 +2420,7 @@ export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesError = Pos
 
 export type PostFaceRecognitionPersonsByPersonIdCleanupDecisionsFacesResponses = {
     /**
-     * The updated and the skipped face ids
+     * The updated and the skipped face ids. Keeping a LOW_CONFIDENCE face records the confirmation; the face stays LOW_CONFIDENCE
      */
     200: BulkFaceStatusUpdateResultSchema;
 };
@@ -2749,7 +2764,7 @@ export type PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusError = PutFac
 
 export type PutFaceRecognitionPersonsByPersonIdFacesByFaceIdStatusResponses = {
     /**
-     * The updated person instance the face belongs to
+     * The updated person instance the face belongs to. USER_CONFIRMED on a LOW_CONFIDENCE face keeps the status and records the confirmation, so an instance shown by that face has status LOW_CONFIDENCE and confirmed_by_user true
      */
     200: PersonByAssetAndVersionSchema;
 };
@@ -2926,7 +2941,11 @@ export type GetFaceRecognitionPersonsByPersonIdVersionsData = {
          */
         status?: string;
         /**
-         * Only `status,asc` (instances needing review first: UNCONFIRMED, NEW, LOW_CONFIDENCE, SYSTEM_CONFIRMED, USER_CONFIRMED) or `status,desc` are supported; newest versions first within a status
+         * Only instances whose face was (true) or was not (false) confirmed by a user
+         */
+        confirmed_by_user?: boolean;
+        /**
+         * Only `status,asc` (instances needing review first: UNCONFIRMED, NEW, LOW_CONFIDENCE, SYSTEM_CONFIRMED, USER_CONFIRMED, then LOW_CONFIDENCE confirmed by a user) or `status,desc` are supported; newest versions first within a status
          */
         sort?: string;
     };

@@ -33,7 +33,6 @@ export type AddToCollectionActionSchema = {
 };
 
 export type AddToPortalActionParameters = {
-    index_immediately?: boolean | null;
     portal_id: string;
 };
 
@@ -321,7 +320,9 @@ export type CreateShareActionParameters = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
+    allow_sync?: boolean | null;
     allow_upload?: boolean | null;
     allow_user_search_for_mentions?: boolean | null;
     allow_view_transcriptions?: boolean | null;
@@ -343,7 +344,9 @@ export type CreateShareActionParametersSchema = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
+    allow_sync?: boolean | null;
     allow_upload?: boolean | null;
     allow_user_search_for_mentions?: boolean | null;
     allow_view_transcriptions?: boolean | null;
@@ -593,7 +596,6 @@ export type RemoveFromPortalAction = {
 };
 
 export type RemoveFromPortalActionParameters = {
-    index_immediately?: boolean | null;
     portal_id: string;
 };
 
@@ -1023,7 +1025,9 @@ export type CreateShareActionParametersWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
+    allow_sync?: boolean | null;
     allow_upload?: boolean | null;
     allow_user_search_for_mentions?: boolean | null;
     allow_view_transcriptions?: boolean | null;
@@ -1045,7 +1049,9 @@ export type CreateShareActionParametersSchemaWritable = {
     allow_custom_actions?: boolean | null;
     allow_download: boolean;
     allow_download_proxy?: boolean | null;
+    allow_extended_attachment_types?: boolean | null;
     allow_setting_approve_status: boolean;
+    allow_sync?: boolean | null;
     allow_upload?: boolean | null;
     allow_user_search_for_mentions?: boolean | null;
     allow_view_transcriptions?: boolean | null;

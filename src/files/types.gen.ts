@@ -314,6 +314,18 @@ export type AssetExportSchema = {
 
 export type AssetExportSchemaMetadataFormat = 'CSV' | 'JSON' | 'XML';
 
+export type AssetKeyframesRequestSchema = {
+    job_id?: string | null;
+    priority?: number | null;
+    /**
+     * The profiles to run. Leave it out to run all of them. Needs the next-generation transcoder
+     */
+    profile_selection?: Array<'EDIT_PROXY' | 'KEYFRAMES' | 'MC_PROXY' | 'MEDIA_UNDERSTANDING' | 'PROXY' | 'TRANSCRIPTION'> | null;
+    set_as_custom_keyframe?: boolean | null;
+    update_proxy_mediainfo?: boolean | null;
+    use_storage_transcode_ignore_pattern?: boolean | null;
+};
+
 export type AssetLinkProxySchema = {
     asset_id: string;
     filename?: string | null;
@@ -712,9 +724,13 @@ export type BulkTranscodeSchema = {
     preferred_storage_id?: string | null;
     preferred_storage_method?: BulkTranscodeSchemaPreferredStorageMethod | null;
     priority?: number | null;
+    /**
+     * The profiles to run. Leave it out to run all of them. Needs the next-generation transcoder
+     */
+    profile_selection?: Array<'EDIT_PROXY' | 'KEYFRAMES' | 'MC_PROXY' | 'MEDIA_UNDERSTANDING' | 'PROXY' | 'TRANSCRIPTION'> | null;
 };
 
-export type BulkTranscodeSchemaPreferredStorageMethod = 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+export type BulkTranscodeSchemaPreferredStorageMethod = 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
 
 export type BulkTransferAssetRequestSchema = {
     /**
@@ -1386,7 +1402,7 @@ export type FFmpegSettingsSchema = {
     data?: string | null;
     edit_proxy_folder?: string | null;
     /**
-     * Add Iconik Media Understanding to v2 (WildMoka) transcodes, when the enable_media_understanding system setting is on too
+     * Add Iconik Media Understanding to next-generation transcodes. Returned as false when not available for the domain.
      */
     enable_media_understanding?: boolean | null;
     enable_multi_channel_audio?: boolean | null;
@@ -1404,6 +1420,9 @@ export type FFmpegSettingsSchema = {
     overlay_url?: string | null;
     priority?: number | null;
     scaling_method?: FFmpegSettingsSchemaScalingMethod | null;
+    /**
+     * Use the next-generation transcoder. Returned as false when not available for the domain.
+     */
     use_next_generation_transcoder?: boolean | null;
     width?: number | null;
 };
@@ -2083,6 +2102,9 @@ export type IconikEdgeTranscoderSchema = {
     max_transcoding_jobs?: number | null;
     merge_multichannel_audio_tracks?: boolean | null;
     priority?: number | null;
+    /**
+     * Use the next-generation transcoder. Returned as false when not available for the domain.
+     */
     use_next_generation_transcoder?: boolean | null;
 };
 
@@ -2209,7 +2231,7 @@ export type IconikStorageGatewayEventSchema = {
     } | null;
     readonly date_created?: string | null;
     readonly id?: string | null;
-    type: 'ABORT_COLLECTION_MAP' | 'ABORT_JOBS_BULK' | 'ASSET_MERGED' | 'COLLECTION_DELETED' | 'DELETE' | 'DOWNLOAD' | 'DOWNLOAD_ABORT' | 'DOWNLOAD_CHANGE_PRIORITY' | 'INGEST_UPLOAD' | 'MARK_MISSING_OUTSIDE_SCAN_DIRS' | 'REQUEST_COLLECTION_MAP' | 'RESET_INGEST_VALIDATION' | 'RESTART' | 'SCHEDULE_CHECKSUM_CALCULATION' | 'TRANSCODE' | 'TRANSCODE_ABORT' | 'TRANSCODE_CHANGE_PRIORITY' | 'UPLOAD' | 'UPLOAD_ABORT' | 'UPLOAD_CHANGE_PRIORITY';
+    type: 'ABORT_COLLECTION_MAP' | 'ABORT_JOBS_BULK' | 'ASSET_MERGED' | 'COLLECTION_DELETED' | 'DELETE' | 'DOWNLOAD' | 'DOWNLOAD_ABORT' | 'DOWNLOAD_CHANGE_PRIORITY' | 'INGEST_UPLOAD' | 'LOCAL_S3_SCAN' | 'MARK_MISSING_OUTSIDE_SCAN_DIRS' | 'REQUEST_COLLECTION_MAP' | 'RESET_INGEST_VALIDATION' | 'RESTART' | 'SCHEDULE_CHECKSUM_CALCULATION' | 'TRANSCODE' | 'TRANSCODE_ABORT' | 'TRANSCODE_CHANGE_PRIORITY' | 'UPLOAD' | 'UPLOAD_ABORT' | 'UPLOAD_CHANGE_PRIORITY';
 };
 
 export type IconikStorageGatewayEventsPurgeSchema = {
@@ -2620,6 +2642,46 @@ export type ListObjectsSchema = {
     readonly prev_url?: string | null;
     readonly scroll_id?: string | null;
     readonly total?: number | null;
+};
+
+export type LocalS3SettingsSchema = {
+    access_group_id?: string | null;
+    acl_template_id?: string | null;
+    add_uuid_to_filenames?: boolean | null;
+    aggregate_identical_files?: boolean | null;
+    aggregate_ignore?: Array<string> | null;
+    aggregate_only_on_same_storage?: boolean | null;
+    auto_scan?: boolean | null;
+    auto_scan_hours_interval?: number | null;
+    bucket: string;
+    delete?: boolean | null;
+    enable_collection_directory_mapping?: boolean | null;
+    endpoint: string;
+    filename_is_external_id?: boolean | null;
+    folder_name_tags_metadata_field_name?: string | null;
+    folder_name_tags_metadata_view_id?: string | null;
+    /**
+     * Keep restored assets online for this many days to allow them to be copied before going back to Glacier
+     */
+    glacier_restore_timeout?: number | null;
+    is_system?: boolean | null;
+    local_mount?: boolean | null;
+    metadata_conversion_url?: string | null;
+    metadata_conversion_url_headers?: string | null;
+    metadata_view_id?: string | null;
+    path: string;
+    preload_edge_jobs?: number | null;
+    presign_md5_checksum?: boolean | null;
+    read?: boolean | null;
+    region: string;
+    root_collection_id?: string | null;
+    scan?: boolean | null;
+    scan_directories?: Array<string> | null;
+    scan_ignore?: Array<string> | null;
+    sidecar_metadata_required?: boolean | null;
+    title_includes_extension?: boolean | null;
+    transcode_ignore?: Array<string> | null;
+    write?: boolean | null;
 };
 
 export type LogoCreateSchema = {
@@ -3356,6 +3418,44 @@ export type RestoreSavedSearchToStorageRequestSchema = {
  */
 export type RestoreSavedSearchToStorageRequestSchemaRestorePriority = 'HIGH' | 'LOW' | 'MID';
 
+export type S3SettingsBaseSchema = {
+    access_group_id?: string | null;
+    acl_template_id?: string | null;
+    add_uuid_to_filenames?: boolean | null;
+    aggregate_identical_files?: boolean | null;
+    aggregate_ignore?: Array<string> | null;
+    aggregate_only_on_same_storage?: boolean | null;
+    bucket: string;
+    delete?: boolean | null;
+    enable_collection_directory_mapping?: boolean | null;
+    endpoint: string;
+    filename_is_external_id?: boolean | null;
+    folder_name_tags_metadata_field_name?: string | null;
+    folder_name_tags_metadata_view_id?: string | null;
+    /**
+     * Keep restored assets online for this many days to allow them to be copied before going back to Glacier
+     */
+    glacier_restore_timeout?: number | null;
+    is_system?: boolean | null;
+    local_mount?: boolean | null;
+    metadata_conversion_url?: string | null;
+    metadata_conversion_url_headers?: string | null;
+    metadata_view_id?: string | null;
+    path: string;
+    preload_edge_jobs?: number | null;
+    presign_md5_checksum?: boolean | null;
+    read?: boolean | null;
+    region: string;
+    root_collection_id?: string | null;
+    scan?: boolean | null;
+    scan_directories?: Array<string> | null;
+    scan_ignore?: Array<string> | null;
+    sidecar_metadata_required?: boolean | null;
+    title_includes_extension?: boolean | null;
+    transcode_ignore?: Array<string> | null;
+    write?: boolean | null;
+};
+
 export type S3SettingsSchema = {
     access_group_id?: string | null;
     access_key?: string | null;
@@ -3433,12 +3533,16 @@ export type SearchBulkTranscodeSchema = {
     preferred_storage_id?: string | null;
     preferred_storage_method?: SearchBulkTranscodeSchemaPreferredStorageMethod | null;
     priority?: number | null;
+    /**
+     * The profiles to run. Leave it out to run all of them. Needs the next-generation transcoder
+     */
+    profile_selection?: Array<'EDIT_PROXY' | 'KEYFRAMES' | 'MC_PROXY' | 'MEDIA_UNDERSTANDING' | 'PROXY' | 'TRANSCRIPTION'> | null;
     search_criteria: {
         [key: string]: unknown;
     };
 };
 
-export type SearchBulkTranscodeSchemaPreferredStorageMethod = 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+export type SearchBulkTranscodeSchemaPreferredStorageMethod = 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
 
 export type SearchBulkTransferSchema = {
     allow_duplicate_transfers?: boolean | null;
@@ -3553,7 +3657,7 @@ export type SourceContext = {
 };
 
 export type StorageAccessSchema = {
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     settings: {
         [key: string]: unknown;
     };
@@ -3675,7 +3779,7 @@ export type StorageGatewayParamsSchema = {
 };
 
 export type StoragePermissionsSchema = {
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     settings: {
         [key: string]: unknown;
@@ -3688,7 +3792,7 @@ export type StoragePrivateDataSchema = {
     description?: string | null;
     readonly id?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -3708,7 +3812,7 @@ export type StorageReadSchema = {
     readonly id?: string | null;
     readonly isg_version?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -3738,7 +3842,7 @@ export type StorageSchema = {
     description?: string | null;
     readonly id?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -3753,7 +3857,7 @@ export type StorageSchema = {
 export type StorageSchemaStatus = 'ACTIVE' | 'FAILING' | 'INACTIVE';
 
 export type StorageValidationSchema = {
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     settings: {
         [key: string]: unknown;
     };
@@ -4462,7 +4566,7 @@ export type VideoBaseSchema = {
     bitrate?: number | null;
     edit_proxy_folder?: string | null;
     /**
-     * Add Iconik Media Understanding to v2 (WildMoka) transcodes, when the enable_media_understanding system setting is on too
+     * Add Iconik Media Understanding to next-generation transcodes. Returned as false when not available for the domain.
      */
     enable_media_understanding?: boolean | null;
     enable_multi_channel_audio?: boolean | null;
@@ -4513,7 +4617,7 @@ export type WildmokaSettingsSchema = {
     bitrate?: number | null;
     edit_proxy_folder?: string | null;
     /**
-     * Add Iconik Media Understanding to v2 (WildMoka) transcodes, when the enable_media_understanding system setting is on too
+     * Add Iconik Media Understanding to next-generation transcodes. Returned as false when not available for the domain.
      */
     enable_media_understanding?: boolean | null;
     enable_multi_channel_audio?: boolean | null;
@@ -5231,7 +5335,7 @@ export type IconikStorageGatewayEventSchemaWritable = {
     data?: {
         [key: string]: unknown;
     } | null;
-    type: 'ABORT_COLLECTION_MAP' | 'ABORT_JOBS_BULK' | 'ASSET_MERGED' | 'COLLECTION_DELETED' | 'DELETE' | 'DOWNLOAD' | 'DOWNLOAD_ABORT' | 'DOWNLOAD_CHANGE_PRIORITY' | 'INGEST_UPLOAD' | 'MARK_MISSING_OUTSIDE_SCAN_DIRS' | 'REQUEST_COLLECTION_MAP' | 'RESET_INGEST_VALIDATION' | 'RESTART' | 'SCHEDULE_CHECKSUM_CALCULATION' | 'TRANSCODE' | 'TRANSCODE_ABORT' | 'TRANSCODE_CHANGE_PRIORITY' | 'UPLOAD' | 'UPLOAD_ABORT' | 'UPLOAD_CHANGE_PRIORITY';
+    type: 'ABORT_COLLECTION_MAP' | 'ABORT_JOBS_BULK' | 'ASSET_MERGED' | 'COLLECTION_DELETED' | 'DELETE' | 'DOWNLOAD' | 'DOWNLOAD_ABORT' | 'DOWNLOAD_CHANGE_PRIORITY' | 'INGEST_UPLOAD' | 'LOCAL_S3_SCAN' | 'MARK_MISSING_OUTSIDE_SCAN_DIRS' | 'REQUEST_COLLECTION_MAP' | 'RESET_INGEST_VALIDATION' | 'RESTART' | 'SCHEDULE_CHECKSUM_CALCULATION' | 'TRANSCODE' | 'TRANSCODE_ABORT' | 'TRANSCODE_CHANGE_PRIORITY' | 'UPLOAD' | 'UPLOAD_ABORT' | 'UPLOAD_CHANGE_PRIORITY';
 };
 
 export type IconikStorageGatewayEventsSchemaWritable = {
@@ -5768,7 +5872,7 @@ export type StorageFileUpdateSchemaWritable = {
 export type StoragePrivateDataSchemaWritable = {
     description?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -5782,7 +5886,7 @@ export type StoragePrivateDataSchemaWritable = {
 export type StorageReadSchemaWritable = {
     description?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -5796,7 +5900,7 @@ export type StorageReadSchemaWritable = {
 export type StorageSchemaWritable = {
     description?: string | null;
     last_scanned?: string | null;
-    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'PORTAL' | 'S3' | 'SFTP';
+    method: 'AZURE' | 'B2' | 'CUSTOM' | 'DROPBOX' | 'FILE' | 'FTP' | 'GCS' | 'HTTP' | 'LOCAL_S3' | 'PORTAL' | 'S3' | 'SFTP';
     name: string;
     purpose: 'ARCHIVE' | 'EXPORTS' | 'FACES' | 'FILES' | 'KEYFRAMES' | 'PROXIES';
     scanner_status?: string | null;
@@ -8059,7 +8163,7 @@ export type PostAssetsByAssetIdFilesByFileIdKeyframesData = {
     /**
      * body
      */
-    body: TranscodeRequestSchema;
+    body: AssetKeyframesRequestSchema;
     path: {
         asset_id: string;
         file_id: string;
@@ -10144,6 +10248,10 @@ export type GetAssetsByAssetIdProxiesData = {
          * Set to attachment if you want a download link
          */
         content_disposition?: string;
+        /**
+         * Set to false to omit the content-disposition (filename) from signed URLs, e.g. for URLs handed to third-party services
+         */
+        include_filename?: boolean;
         /**
          * ID of a last proxy on previous page
          */
@@ -12908,6 +13016,10 @@ export type GetAssetsByAssetIdVersionsByVersionIdProxiesData = {
          * Set to attachment if you want a download link
          */
         content_disposition?: string;
+        /**
+         * Set to false to omit the content-disposition (filename) from signed URLs, e.g. for URLs handed to third-party services
+         */
+        include_filename?: boolean;
         /**
          * ID of a last proxy on previous page
          */
@@ -16817,7 +16929,7 @@ export type PostStoragesErrors = {
      */
     401: unknown;
     /**
-     * The DROPBOX feature is not enabled for the domain, purpose is 'faces', or creating a system storage without being a Super Admin
+     * Purpose is 'faces', or creating a system storage without being a Super Admin
      *
      */
     403: unknown;
@@ -17421,7 +17533,7 @@ export type PatchStoragesByStorageIdErrors = {
      */
     401: unknown;
     /**
-     * The DROPBOX feature is not enabled for the domain, purpose is 'faces', or editing a system storage without being a Super Admin
+     * Purpose is 'faces', or editing a system storage without being a Super Admin
      *
      */
     403: unknown;
@@ -17479,7 +17591,7 @@ export type PutStoragesByStorageIdErrors = {
      */
     401: unknown;
     /**
-     * The DROPBOX feature is not enabled for the domain, purpose is 'faces', or editing a system storage without being a Super Admin
+     * Purpose is 'faces', or editing a system storage without being a Super Admin
      *
      */
     403: unknown;

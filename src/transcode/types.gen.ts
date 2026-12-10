@@ -532,7 +532,7 @@ export type MediaSettingsEncode = 'default' | 'v1_default';
 
 export type MediaSettingsStereoMapping = 'downmix' | 'first_two';
 
-export type MediaSettingsType = 'video';
+export type MediaSettingsType = 'media';
 
 export type MediaUnderstandingProfile = {
     analyses?: Array<'entities' | 'focus' | 'sentiment' | 'shots' | 'visual' | 'waveform'> | null;
@@ -965,6 +965,7 @@ export type V1JobSchema = {
     media_info?: string | null;
     overwrite?: boolean | null;
     priority?: number | null;
+    profile_selection?: Array<string> | null;
     speakers?: number | null;
     thumbnail?: Array<V1JobThumbnail> | null;
     transcode?: Array<TranscodeJobSchema> | null;
