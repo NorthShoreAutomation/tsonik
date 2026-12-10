@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape, urlSearchParamsBodySerializer } from '../_base/client/index.js';
-import type { DeleteAppsByAppIdData, DeleteAppsByAppIdErrors, DeleteAppsByAppIdResponses, DeleteAppsInstanceByApprovedInstanceIdData, DeleteAppsInstanceByApprovedInstanceIdErrors, DeleteAppsInstanceByApprovedInstanceIdResponses, DeleteAuthSamlDomainsByDomainData, DeleteAuthSamlDomainsByDomainErrors, DeleteAuthSamlDomainsByDomainResponses, DeleteAuthSamlIdpByIdentityProviderIdData, DeleteAuthSamlIdpByIdentityProviderIdErrors, DeleteAuthSamlIdpByIdentityProviderIdResponses, DeleteAuthTokenByTokenIdData, DeleteAuthTokenByTokenIdErrors, DeleteAuthTokenByTokenIdResponses, DeleteAuthTokenData, DeleteAuthTokenErrors, DeleteAuthTokenResponses, DeleteReferralCodesByCodeData, DeleteReferralCodesByCodeErrors, DeleteReferralCodesByCodeResponses, DeleteSystemDomainsBySystemDomainIdData, DeleteSystemDomainsBySystemDomainIdE2eData, DeleteSystemDomainsBySystemDomainIdE2eErrors, DeleteSystemDomainsBySystemDomainIdE2eResponses, DeleteSystemDomainsBySystemDomainIdErrors, DeleteSystemDomainsBySystemDomainIdLogoData, DeleteSystemDomainsBySystemDomainIdLogoErrors, DeleteSystemDomainsBySystemDomainIdLogoResponses, DeleteSystemDomainsBySystemDomainIdResponses, GetAppsByAppIdData, GetAppsByAppIdErrors, GetAppsByAppIdResponses, GetAppsData, GetAppsErrors, GetAppsExternalAuthBySecretData, GetAppsExternalAuthBySecretErrors, GetAppsExternalAuthBySecretResponses, GetAppsInstanceByApprovedInstanceIdData, GetAppsInstanceByApprovedInstanceIdErrors, GetAppsInstanceByApprovedInstanceIdResponses, GetAppsOauthScopesData, GetAppsOauthScopesErrors, GetAppsOauthScopesResponses, GetAppsResponses, GetAuthByAppIdTokensData, GetAuthByAppIdTokensErrors, GetAuthByAppIdTokensResponses, GetAuthSamlIdpByIdentityProviderIdData, GetAuthSamlIdpByIdentityProviderIdErrors, GetAuthSamlIdpByIdentityProviderIdResponses, GetAuthSamlIdpData, GetAuthSamlIdpErrors, GetAuthSamlIdpResponses, GetAuthSamlMetadataByPublicIdData, GetAuthSamlMetadataByPublicIdErrors, GetAuthSamlMetadataByPublicIdResponses, GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdData, GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdErrors, GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdResponses, GetAuthSamlSloByPublicIdData, GetAuthSamlSloByPublicIdErrors, GetAuthSamlSloByPublicIdResponses, GetAuthSamlSloBySystemDomainIdByIdentityProviderIdData, GetAuthSamlSloBySystemDomainIdByIdentityProviderIdErrors, GetAuthSamlSloBySystemDomainIdByIdentityProviderIdResponses, GetAuthSamlSsoByPublicIdData, GetAuthSamlSsoByPublicIdErrors, GetAuthSamlSsoByPublicIdResponses, GetAuthSamlSsoBySystemDomainIdByIdentityProviderIdData, GetAuthSamlSsoBySystemDomainIdByIdentityProviderIdErrors, GetAuthSamlSsoBySystemDomainIdByIdentityProviderIdResponses, GetAuthTokenByTokenIdData, GetAuthTokenByTokenIdErrors, GetAuthTokenByTokenIdResponses, GetAuthTokenData, GetAuthTokenErrors, GetAuthTokenResponses, GetAuthTokensData, GetAuthTokensErrors, GetAuthTokensResponses, GetOauthAuthorizeData, GetOauthAuthorizeErrors, GetOauthAuthorizeResponses, GetPasswordByResetHashChecksData, GetPasswordByResetHashChecksErrors, GetPasswordByResetHashChecksResponses, GetPasswordChecksData, GetPasswordChecksErrors, GetPasswordChecksResponses, GetReferralCodesByCodeData, GetReferralCodesByCodeErrors, GetReferralCodesByCodeResponses, GetReferralCodesData, GetReferralCodesErrors, GetReferralCodesResponses, GetRegistrationsContentData, GetRegistrationsContentErrors, GetRegistrationsContentResponses, GetRegistrationsCountriesData, GetRegistrationsCountriesErrors, GetRegistrationsCountriesResponses, GetSystemDomainsBasicBySystemDomainIdData, GetSystemDomainsBasicBySystemDomainIdErrors, GetSystemDomainsBasicBySystemDomainIdResponses, GetSystemDomainsBySystemDomainIdConfigWildmokaPublicData, GetSystemDomainsBySystemDomainIdConfigWildmokaPublicErrors, GetSystemDomainsBySystemDomainIdConfigWildmokaPublicResponses, GetSystemDomainsBySystemDomainIdData, GetSystemDomainsBySystemDomainIdErrors, GetSystemDomainsBySystemDomainIdResponses, GetSystemDomainsData, GetSystemDomainsErrors, GetSystemDomainsResponses, GetSystemDomainsSearchData, GetSystemDomainsSearchErrors, GetSystemDomainsSearchResponses, GetSystemDomainsTemplatesData, GetSystemDomainsTemplatesErrors, GetSystemDomainsTemplatesResponses, PatchAppsByAppIdData, PatchAppsByAppIdErrors, PatchAppsByAppIdResponses, PatchAuthSamlIdpByIdentityProviderIdData, PatchAuthSamlIdpByIdentityProviderIdErrors, PatchAuthSamlIdpByIdentityProviderIdResponses, PatchSystemDomainsBySystemDomainIdData, PatchSystemDomainsBySystemDomainIdErrors, PatchSystemDomainsBySystemDomainIdProfileData, PatchSystemDomainsBySystemDomainIdProfileErrors, PatchSystemDomainsBySystemDomainIdProfileResponses, PatchSystemDomainsBySystemDomainIdResponses, PostAppsByAppIdTokenData, PostAppsByAppIdTokenErrors, PostAppsByAppIdTokenResponses, PostAppsData, PostAppsErrors, PostAppsExternalAuthData, PostAppsExternalAuthErrors, PostAppsExternalAuthResponses, PostAppsInstanceData, PostAppsInstanceErrors, PostAppsInstanceResponses, PostAppsResponses, PostAuthAdLoginData, PostAuthAdLoginErrors, PostAuthAdLoginResponses, PostAuthCurrentOtpGenerateData, PostAuthCurrentOtpGenerateErrors, PostAuthCurrentOtpGenerateResponses, PostAuthEmbedTokenData, PostAuthEmbedTokenErrors, PostAuthEmbedTokenExchangeData, PostAuthEmbedTokenExchangeErrors, PostAuthEmbedTokenExchangeResponses, PostAuthEmbedTokenResponses, PostAuthMultidomainLoginData, PostAuthMultidomainLoginErrors, PostAuthMultidomainLoginResponses, PostAuthOtpGenerateData, PostAuthOtpGenerateErrors, PostAuthOtpGenerateResponses, PostAuthSamlAcsByPublicIdData, PostAuthSamlAcsByPublicIdErrors, PostAuthSamlAcsByPublicIdResponses, PostAuthSamlAcsBySystemDomainIdByIdentityProviderIdData, PostAuthSamlAcsBySystemDomainIdByIdentityProviderIdErrors, PostAuthSamlAcsBySystemDomainIdByIdentityProviderIdResponses, PostAuthSamlDomainsData, PostAuthSamlDomainsErrors, PostAuthSamlDomainsResponses, PostAuthSamlIdpConvertData, PostAuthSamlIdpConvertErrors, PostAuthSamlIdpConvertResponses, PostAuthSamlIdpData, PostAuthSamlIdpErrors, PostAuthSamlIdpResponses, PostAuthSamlLoginData, PostAuthSamlLoginErrors, PostAuthSamlLoginResponses, PostAuthSamlLogoutByPublicIdData, PostAuthSamlLogoutByPublicIdErrors, PostAuthSamlLogoutByPublicIdResponses, PostAuthSamlMultidomainLoginData, PostAuthSamlMultidomainLoginErrors, PostAuthSamlMultidomainLoginResponses, PostAuthSimpleLoginData, PostAuthSimpleLoginErrors, PostAuthSimpleLoginResponses, PostAuthTokenData, PostAuthTokenErrors, PostAuthTokenResponses, PostMarketplaceGoogleLinkData, PostMarketplaceGoogleLinkErrors, PostMarketplaceGoogleLinkResponses, PostMarketplaceGoogleSignupData, PostMarketplaceGoogleSignupErrors, PostMarketplaceGoogleSignupResponses, PostOauthAuthorizeData, PostOauthAuthorizeErrors, PostOauthAuthorizeResponses, PostOauthRegisterData, PostOauthRegisterErrors, PostOauthRegisterResponses, PostOauthTokenData, PostOauthTokenErrors, PostOauthTokenResponses, PostPasswordForgotData, PostPasswordForgotErrors, PostPasswordForgotResponses, PostReferralCodesData, PostReferralCodesErrors, PostReferralCodesResponses, PostRegistrationsData, PostRegistrationsErrors, PostRegistrationsResponses, PostRegistrationsVerifyByEmailHashData, PostRegistrationsVerifyByEmailHashErrors, PostRegistrationsVerifyByEmailHashResponses, PostSystemDomainsBySystemDomainIdFeaturesData, PostSystemDomainsBySystemDomainIdFeaturesErrors, PostSystemDomainsBySystemDomainIdFeaturesResponses, PostSystemDomainsBySystemDomainIdLogoData, PostSystemDomainsBySystemDomainIdLogoErrors, PostSystemDomainsBySystemDomainIdLogoResponses, PostSystemDomainsBySystemDomainIdReindexData, PostSystemDomainsBySystemDomainIdReindexErrors, PostSystemDomainsBySystemDomainIdReindexResponses, PostSystemDomainsData, PostSystemDomainsErrors, PostSystemDomainsReferralCodeByReferralCodeData, PostSystemDomainsReferralCodeByReferralCodeErrors, PostSystemDomainsReferralCodeByReferralCodeResponses, PostSystemDomainsResponses, PutAppsByAppIdData, PutAppsByAppIdErrors, PutAppsByAppIdResponses, PutAuthSamlIdpByIdentityProviderIdData, PutAuthSamlIdpByIdentityProviderIdErrors, PutAuthSamlIdpByIdentityProviderIdResponses, PutAuthTokenData, PutAuthTokenErrors, PutAuthTokenResponses, PutInvitationCompleteByResetHashData, PutInvitationCompleteByResetHashErrors, PutInvitationCompleteByResetHashResponses, PutPasswordResetByResetHashData, PutPasswordResetByResetHashErrors, PutPasswordResetByResetHashResponses, PutSystemDomainsBySystemDomainIdData, PutSystemDomainsBySystemDomainIdErrors, PutSystemDomainsBySystemDomainIdResponses } from './types.gen.js';
+import type { DeleteAppsByAppIdData, DeleteAppsByAppIdErrors, DeleteAppsByAppIdResponses, DeleteAppsInstanceByApprovedInstanceIdData, DeleteAppsInstanceByApprovedInstanceIdErrors, DeleteAppsInstanceByApprovedInstanceIdResponses, DeleteAuthSamlDomainsByDomainData, DeleteAuthSamlDomainsByDomainErrors, DeleteAuthSamlDomainsByDomainResponses, DeleteAuthSamlIdpByIdentityProviderIdData, DeleteAuthSamlIdpByIdentityProviderIdErrors, DeleteAuthSamlIdpByIdentityProviderIdResponses, DeleteAuthTokenByTokenIdData, DeleteAuthTokenByTokenIdErrors, DeleteAuthTokenByTokenIdResponses, DeleteAuthTokenData, DeleteAuthTokenErrors, DeleteAuthTokenResponses, DeleteReferralCodesByCodeData, DeleteReferralCodesByCodeErrors, DeleteReferralCodesByCodeResponses, DeleteScimConfigByConfigIdData, DeleteScimConfigByConfigIdErrors, DeleteScimConfigByConfigIdGroupsByGroupIdData, DeleteScimConfigByConfigIdGroupsByGroupIdErrors, DeleteScimConfigByConfigIdGroupsByGroupIdResponses, DeleteScimConfigByConfigIdResponses, DeleteScimConfigByConfigIdTokenData, DeleteScimConfigByConfigIdTokenErrors, DeleteScimConfigByConfigIdTokenResponses, DeleteScimGroupsByGroupIdData, DeleteScimGroupsByGroupIdErrors, DeleteScimGroupsByGroupIdResponses, DeleteScimUsersByUserIdData, DeleteScimUsersByUserIdErrors, DeleteScimUsersByUserIdResponses, DeleteSystemDomainsBySystemDomainIdData, DeleteSystemDomainsBySystemDomainIdE2eData, DeleteSystemDomainsBySystemDomainIdE2eErrors, DeleteSystemDomainsBySystemDomainIdE2eResponses, DeleteSystemDomainsBySystemDomainIdErrors, DeleteSystemDomainsBySystemDomainIdLogoData, DeleteSystemDomainsBySystemDomainIdLogoErrors, DeleteSystemDomainsBySystemDomainIdLogoResponses, DeleteSystemDomainsBySystemDomainIdResponses, GetAppsByAppIdData, GetAppsByAppIdErrors, GetAppsByAppIdResponses, GetAppsData, GetAppsErrors, GetAppsExternalAuthBySecretData, GetAppsExternalAuthBySecretErrors, GetAppsExternalAuthBySecretResponses, GetAppsInstanceByApprovedInstanceIdData, GetAppsInstanceByApprovedInstanceIdErrors, GetAppsInstanceByApprovedInstanceIdResponses, GetAppsOauthScopesData, GetAppsOauthScopesErrors, GetAppsOauthScopesResponses, GetAppsResponses, GetAuthByAppIdTokensData, GetAuthByAppIdTokensErrors, GetAuthByAppIdTokensResponses, GetAuthSamlIdpByIdentityProviderIdData, GetAuthSamlIdpByIdentityProviderIdErrors, GetAuthSamlIdpByIdentityProviderIdResponses, GetAuthSamlIdpData, GetAuthSamlIdpErrors, GetAuthSamlIdpResponses, GetAuthSamlMetadataByPublicIdData, GetAuthSamlMetadataByPublicIdErrors, GetAuthSamlMetadataByPublicIdResponses, GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdData, GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdErrors, GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdResponses, GetAuthSamlSloByPublicIdData, GetAuthSamlSloByPublicIdErrors, GetAuthSamlSloByPublicIdResponses, GetAuthSamlSloBySystemDomainIdByIdentityProviderIdData, GetAuthSamlSloBySystemDomainIdByIdentityProviderIdErrors, GetAuthSamlSloBySystemDomainIdByIdentityProviderIdResponses, GetAuthSamlSsoByPublicIdData, GetAuthSamlSsoByPublicIdErrors, GetAuthSamlSsoByPublicIdResponses, GetAuthSamlSsoBySystemDomainIdByIdentityProviderIdData, GetAuthSamlSsoBySystemDomainIdByIdentityProviderIdErrors, GetAuthSamlSsoBySystemDomainIdByIdentityProviderIdResponses, GetAuthTokenByTokenIdData, GetAuthTokenByTokenIdErrors, GetAuthTokenByTokenIdResponses, GetAuthTokenData, GetAuthTokenErrors, GetAuthTokenResponses, GetAuthTokensData, GetAuthTokensErrors, GetAuthTokensResponses, GetOauthAuthorizeData, GetOauthAuthorizeErrors, GetOauthAuthorizeResponses, GetPasswordByResetHashChecksData, GetPasswordByResetHashChecksErrors, GetPasswordByResetHashChecksResponses, GetPasswordChecksData, GetPasswordChecksErrors, GetPasswordChecksResponses, GetReferralCodesByCodeData, GetReferralCodesByCodeErrors, GetReferralCodesByCodeResponses, GetReferralCodesData, GetReferralCodesErrors, GetReferralCodesResponses, GetRegistrationsContentData, GetRegistrationsContentErrors, GetRegistrationsContentResponses, GetRegistrationsCountriesData, GetRegistrationsCountriesErrors, GetRegistrationsCountriesResponses, GetScimConfigByConfigIdData, GetScimConfigByConfigIdErrors, GetScimConfigByConfigIdGroupsData, GetScimConfigByConfigIdGroupsErrors, GetScimConfigByConfigIdGroupsResponses, GetScimConfigByConfigIdResponses, GetScimConfigData, GetScimConfigErrors, GetScimConfigResponses, GetScimGroupsByGroupIdData, GetScimGroupsByGroupIdErrors, GetScimGroupsByGroupIdResponses, GetScimGroupsData, GetScimGroupsErrors, GetScimGroupsResponses, GetScimResourcetypesByResourceData, GetScimResourcetypesByResourceErrors, GetScimResourcetypesByResourceResponses, GetScimResourcetypesData, GetScimResourcetypesErrors, GetScimResourcetypesResponses, GetScimSchemasBySchemaIdData, GetScimSchemasBySchemaIdErrors, GetScimSchemasBySchemaIdResponses, GetScimSchemasData, GetScimSchemasErrors, GetScimSchemasResponses, GetScimServiceproviderconfigData, GetScimServiceproviderconfigErrors, GetScimServiceproviderconfigResponses, GetScimUsersByUserIdData, GetScimUsersByUserIdErrors, GetScimUsersByUserIdResponses, GetScimUsersData, GetScimUsersErrors, GetScimUsersResponses, GetSystemDomainsBasicBySystemDomainIdData, GetSystemDomainsBasicBySystemDomainIdErrors, GetSystemDomainsBasicBySystemDomainIdResponses, GetSystemDomainsBySystemDomainIdConfigWildmokaPublicData, GetSystemDomainsBySystemDomainIdConfigWildmokaPublicErrors, GetSystemDomainsBySystemDomainIdConfigWildmokaPublicResponses, GetSystemDomainsBySystemDomainIdData, GetSystemDomainsBySystemDomainIdErrors, GetSystemDomainsBySystemDomainIdResponses, GetSystemDomainsData, GetSystemDomainsErrors, GetSystemDomainsResponses, GetSystemDomainsSearchData, GetSystemDomainsSearchErrors, GetSystemDomainsSearchResponses, GetSystemDomainsTemplatesData, GetSystemDomainsTemplatesErrors, GetSystemDomainsTemplatesResponses, PatchAppsByAppIdData, PatchAppsByAppIdErrors, PatchAppsByAppIdResponses, PatchAuthSamlIdpByIdentityProviderIdData, PatchAuthSamlIdpByIdentityProviderIdErrors, PatchAuthSamlIdpByIdentityProviderIdResponses, PatchScimConfigByConfigIdData, PatchScimConfigByConfigIdErrors, PatchScimConfigByConfigIdResponses, PatchScimGroupsByGroupIdData, PatchScimGroupsByGroupIdErrors, PatchScimGroupsByGroupIdResponses, PatchScimUsersByUserIdData, PatchScimUsersByUserIdErrors, PatchScimUsersByUserIdResponses, PatchSystemDomainsBySystemDomainIdData, PatchSystemDomainsBySystemDomainIdErrors, PatchSystemDomainsBySystemDomainIdProfileData, PatchSystemDomainsBySystemDomainIdProfileErrors, PatchSystemDomainsBySystemDomainIdProfileResponses, PatchSystemDomainsBySystemDomainIdResponses, PostAppsByAppIdTokenData, PostAppsByAppIdTokenErrors, PostAppsByAppIdTokenResponses, PostAppsData, PostAppsErrors, PostAppsExternalAuthData, PostAppsExternalAuthErrors, PostAppsExternalAuthResponses, PostAppsInstanceData, PostAppsInstanceErrors, PostAppsInstanceResponses, PostAppsResponses, PostAuthAdLoginData, PostAuthAdLoginErrors, PostAuthAdLoginResponses, PostAuthCurrentOtpGenerateData, PostAuthCurrentOtpGenerateErrors, PostAuthCurrentOtpGenerateResponses, PostAuthEmbedTokenData, PostAuthEmbedTokenErrors, PostAuthEmbedTokenExchangeData, PostAuthEmbedTokenExchangeErrors, PostAuthEmbedTokenExchangeResponses, PostAuthEmbedTokenResponses, PostAuthMultidomainLoginData, PostAuthMultidomainLoginErrors, PostAuthMultidomainLoginResponses, PostAuthOtpGenerateData, PostAuthOtpGenerateErrors, PostAuthOtpGenerateResponses, PostAuthSamlAcsByPublicIdData, PostAuthSamlAcsByPublicIdErrors, PostAuthSamlAcsByPublicIdResponses, PostAuthSamlAcsBySystemDomainIdByIdentityProviderIdData, PostAuthSamlAcsBySystemDomainIdByIdentityProviderIdErrors, PostAuthSamlAcsBySystemDomainIdByIdentityProviderIdResponses, PostAuthSamlDomainsData, PostAuthSamlDomainsErrors, PostAuthSamlDomainsResponses, PostAuthSamlIdpConvertData, PostAuthSamlIdpConvertErrors, PostAuthSamlIdpConvertResponses, PostAuthSamlIdpData, PostAuthSamlIdpErrors, PostAuthSamlIdpResponses, PostAuthSamlLoginData, PostAuthSamlLoginErrors, PostAuthSamlLoginResponses, PostAuthSamlLogoutByPublicIdData, PostAuthSamlLogoutByPublicIdErrors, PostAuthSamlLogoutByPublicIdResponses, PostAuthSamlMultidomainLoginData, PostAuthSamlMultidomainLoginErrors, PostAuthSamlMultidomainLoginResponses, PostAuthSimpleLoginData, PostAuthSimpleLoginErrors, PostAuthSimpleLoginResponses, PostAuthTokenData, PostAuthTokenErrors, PostAuthTokenResponses, PostMarketplaceGoogleLinkData, PostMarketplaceGoogleLinkErrors, PostMarketplaceGoogleLinkResponses, PostMarketplaceGoogleSignupData, PostMarketplaceGoogleSignupErrors, PostMarketplaceGoogleSignupResponses, PostOauthAuthorizeData, PostOauthAuthorizeErrors, PostOauthAuthorizeResponses, PostOauthRegisterData, PostOauthRegisterErrors, PostOauthRegisterResponses, PostOauthTokenData, PostOauthTokenErrors, PostOauthTokenResponses, PostPasswordForgotData, PostPasswordForgotErrors, PostPasswordForgotResponses, PostReferralCodesData, PostReferralCodesErrors, PostReferralCodesResponses, PostRegistrationsData, PostRegistrationsErrors, PostRegistrationsResponses, PostRegistrationsVerifyByEmailHashData, PostRegistrationsVerifyByEmailHashErrors, PostRegistrationsVerifyByEmailHashResponses, PostScimConfigByConfigIdTokenData, PostScimConfigByConfigIdTokenErrors, PostScimConfigByConfigIdTokenResponses, PostScimConfigData, PostScimConfigErrors, PostScimConfigResponses, PostScimGroupsData, PostScimGroupsErrors, PostScimGroupsResponses, PostScimUsersData, PostScimUsersErrors, PostScimUsersResponses, PostSystemDomainsBySystemDomainIdFeaturesData, PostSystemDomainsBySystemDomainIdFeaturesErrors, PostSystemDomainsBySystemDomainIdFeaturesResponses, PostSystemDomainsBySystemDomainIdLogoData, PostSystemDomainsBySystemDomainIdLogoErrors, PostSystemDomainsBySystemDomainIdLogoResponses, PostSystemDomainsBySystemDomainIdReindexData, PostSystemDomainsBySystemDomainIdReindexErrors, PostSystemDomainsBySystemDomainIdReindexResponses, PostSystemDomainsData, PostSystemDomainsErrors, PostSystemDomainsReferralCodeByReferralCodeData, PostSystemDomainsReferralCodeByReferralCodeErrors, PostSystemDomainsReferralCodeByReferralCodeResponses, PostSystemDomainsResponses, PutAppsByAppIdData, PutAppsByAppIdErrors, PutAppsByAppIdResponses, PutAuthSamlIdpByIdentityProviderIdData, PutAuthSamlIdpByIdentityProviderIdErrors, PutAuthSamlIdpByIdentityProviderIdResponses, PutAuthTokenData, PutAuthTokenErrors, PutAuthTokenResponses, PutInvitationCompleteByResetHashData, PutInvitationCompleteByResetHashErrors, PutInvitationCompleteByResetHashResponses, PutPasswordResetByResetHashData, PutPasswordResetByResetHashErrors, PutPasswordResetByResetHashResponses, PutScimConfigByConfigIdData, PutScimConfigByConfigIdErrors, PutScimConfigByConfigIdGroupsData, PutScimConfigByConfigIdGroupsErrors, PutScimConfigByConfigIdGroupsResponses, PutScimConfigByConfigIdResponses, PutScimGroupsByGroupIdData, PutScimGroupsByGroupIdErrors, PutScimGroupsByGroupIdResponses, PutScimUsersByUserIdData, PutScimUsersByUserIdErrors, PutScimUsersByUserIdResponses, PutSystemDomainsBySystemDomainIdData, PutSystemDomainsBySystemDomainIdErrors, PutSystemDomainsBySystemDomainIdResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -758,6 +758,307 @@ export const getRegistrationsCountries = <ThrowOnError extends boolean = false>(
  * Verify email address, create system domain from template, and authenticate user
  */
 export const postRegistrationsVerifyByEmailHash = <ThrowOnError extends boolean = false>(options: Options<PostRegistrationsVerifyByEmailHashData, ThrowOnError>): RequestResult<PostRegistrationsVerifyByEmailHashResponses, PostRegistrationsVerifyByEmailHashErrors, ThrowOnError> => (options.client ?? client).post<PostRegistrationsVerifyByEmailHashResponses, PostRegistrationsVerifyByEmailHashErrors, ThrowOnError>({ url: '/v1/registrations/verify/{email_hash}/', ...options });
+
+/**
+ * List SCIM provisioning configs
+ *
+ *
+ * Required roles:
+ * - can_read_identity_providers
+ *
+ */
+export const getScimConfig = <ThrowOnError extends boolean = false>(options?: Options<GetScimConfigData, ThrowOnError>): RequestResult<GetScimConfigResponses, GetScimConfigErrors, ThrowOnError> => (options?.client ?? client).get<GetScimConfigResponses, GetScimConfigErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/',
+    ...options
+});
+
+/**
+ * Create a SCIM provisioning config
+ *
+ *
+ * Required roles:
+ * - can_write_identity_providers
+ *
+ */
+export const postScimConfig = <ThrowOnError extends boolean = false>(options: Options<PostScimConfigData, ThrowOnError>): RequestResult<PostScimConfigResponses, PostScimConfigErrors, ThrowOnError> => (options.client ?? client).post<PostScimConfigResponses, PostScimConfigErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a SCIM provisioning config (revokes its token)
+ *
+ *
+ * Required roles:
+ * - can_delete_identity_providers
+ *
+ */
+export const deleteScimConfigByConfigId = <ThrowOnError extends boolean = false>(options: Options<DeleteScimConfigByConfigIdData, ThrowOnError>): RequestResult<DeleteScimConfigByConfigIdResponses, DeleteScimConfigByConfigIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteScimConfigByConfigIdResponses, DeleteScimConfigByConfigIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/',
+    ...options
+});
+
+/**
+ * Get a SCIM provisioning config
+ *
+ *
+ * Required roles:
+ * - can_read_identity_providers
+ *
+ */
+export const getScimConfigByConfigId = <ThrowOnError extends boolean = false>(options: Options<GetScimConfigByConfigIdData, ThrowOnError>): RequestResult<GetScimConfigByConfigIdResponses, GetScimConfigByConfigIdErrors, ThrowOnError> => (options.client ?? client).get<GetScimConfigByConfigIdResponses, GetScimConfigByConfigIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/',
+    ...options
+});
+
+/**
+ * Update a SCIM provisioning config
+ *
+ *
+ * Required roles:
+ * - can_write_identity_providers
+ *
+ */
+export const patchScimConfigByConfigId = <ThrowOnError extends boolean = false>(options: Options<PatchScimConfigByConfigIdData, ThrowOnError>): RequestResult<PatchScimConfigByConfigIdResponses, PatchScimConfigByConfigIdErrors, ThrowOnError> => (options.client ?? client).patch<PatchScimConfigByConfigIdResponses, PatchScimConfigByConfigIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update a SCIM provisioning config
+ *
+ *
+ * Required roles:
+ * - can_write_identity_providers
+ *
+ */
+export const putScimConfigByConfigId = <ThrowOnError extends boolean = false>(options: Options<PutScimConfigByConfigIdData, ThrowOnError>): RequestResult<PutScimConfigByConfigIdResponses, PutScimConfigByConfigIdErrors, ThrowOnError> => (options.client ?? client).put<PutScimConfigByConfigIdResponses, PutScimConfigByConfigIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List the iconik groups managed by a SCIM config
+ *
+ *
+ * Required roles:
+ * - can_read_identity_providers
+ *
+ */
+export const getScimConfigByConfigIdGroups = <ThrowOnError extends boolean = false>(options: Options<GetScimConfigByConfigIdGroupsData, ThrowOnError>): RequestResult<GetScimConfigByConfigIdGroupsResponses, GetScimConfigByConfigIdGroupsErrors, ThrowOnError> => (options.client ?? client).get<GetScimConfigByConfigIdGroupsResponses, GetScimConfigByConfigIdGroupsErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/groups/',
+    ...options
+});
+
+/**
+ * Mark existing iconik groups as managed by a SCIM config
+ *
+ * <br/>Once marked, the IdP controls the group's name and membership, and the<br/>group stops being treated as a SAML group. The Everyone group and groups<br/>managed by another SCIM config are refused.<br/>Once marked, the IdP controls the group's name and membership, and the<br/>group stops being treated as a SAML group. The Everyone group and groups<br/>managed by another SCIM config are refused.
+ * Required roles:
+ * - can_write_identity_providers
+ *
+ */
+export const putScimConfigByConfigIdGroups = <ThrowOnError extends boolean = false>(options: Options<PutScimConfigByConfigIdGroupsData, ThrowOnError>): RequestResult<PutScimConfigByConfigIdGroupsResponses, PutScimConfigByConfigIdGroupsErrors, ThrowOnError> => (options.client ?? client).put<PutScimConfigByConfigIdGroupsResponses, PutScimConfigByConfigIdGroupsErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/groups/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Stop a SCIM config from managing a group (the group is kept)
+ *
+ *
+ * Required roles:
+ * - can_write_identity_providers
+ *
+ */
+export const deleteScimConfigByConfigIdGroupsByGroupId = <ThrowOnError extends boolean = false>(options: Options<DeleteScimConfigByConfigIdGroupsByGroupIdData, ThrowOnError>): RequestResult<DeleteScimConfigByConfigIdGroupsByGroupIdResponses, DeleteScimConfigByConfigIdGroupsByGroupIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteScimConfigByConfigIdGroupsByGroupIdResponses, DeleteScimConfigByConfigIdGroupsByGroupIdErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/groups/{group_id}/',
+    ...options
+});
+
+/**
+ * Revoke the SCIM bearer token
+ *
+ *
+ * Required roles:
+ * - can_write_identity_providers
+ *
+ */
+export const deleteScimConfigByConfigIdToken = <ThrowOnError extends boolean = false>(options: Options<DeleteScimConfigByConfigIdTokenData, ThrowOnError>): RequestResult<DeleteScimConfigByConfigIdTokenResponses, DeleteScimConfigByConfigIdTokenErrors, ThrowOnError> => (options.client ?? client).delete<DeleteScimConfigByConfigIdTokenResponses, DeleteScimConfigByConfigIdTokenErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/token/',
+    ...options
+});
+
+/**
+ * Generate (or rotate) the SCIM bearer token. The token is returned only once
+ *
+ *
+ * Required roles:
+ * - can_write_identity_providers
+ *
+ */
+export const postScimConfigByConfigIdToken = <ThrowOnError extends boolean = false>(options: Options<PostScimConfigByConfigIdTokenData, ThrowOnError>): RequestResult<PostScimConfigByConfigIdTokenResponses, PostScimConfigByConfigIdTokenErrors, ThrowOnError> => (options.client ?? client).post<PostScimConfigByConfigIdTokenResponses, PostScimConfigByConfigIdTokenErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v1/scim/config/{config_id}/token/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List or filter SCIM Groups
+ */
+export const getScimGroups = <ThrowOnError extends boolean = false>(options?: Options<GetScimGroupsData, ThrowOnError>): RequestResult<GetScimGroupsResponses, GetScimGroupsErrors, ThrowOnError> => (options?.client ?? client).get<GetScimGroupsResponses, GetScimGroupsErrors, ThrowOnError>({ url: '/v1/scim/v2/Groups/', ...options });
+
+/**
+ * Create a SCIM Group
+ */
+export const postScimGroups = <ThrowOnError extends boolean = false>(options: Options<PostScimGroupsData, ThrowOnError>): RequestResult<PostScimGroupsResponses, PostScimGroupsErrors, ThrowOnError> => (options.client ?? client).post<PostScimGroupsResponses, PostScimGroupsErrors, ThrowOnError>({
+    url: '/v1/scim/v2/Groups/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a SCIM Group
+ */
+export const deleteScimGroupsByGroupId = <ThrowOnError extends boolean = false>(options: Options<DeleteScimGroupsByGroupIdData, ThrowOnError>): RequestResult<DeleteScimGroupsByGroupIdResponses, DeleteScimGroupsByGroupIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteScimGroupsByGroupIdResponses, DeleteScimGroupsByGroupIdErrors, ThrowOnError>({ url: '/v1/scim/v2/Groups/{group_id}/', ...options });
+
+/**
+ * Get a SCIM Group
+ */
+export const getScimGroupsByGroupId = <ThrowOnError extends boolean = false>(options: Options<GetScimGroupsByGroupIdData, ThrowOnError>): RequestResult<GetScimGroupsByGroupIdResponses, GetScimGroupsByGroupIdErrors, ThrowOnError> => (options.client ?? client).get<GetScimGroupsByGroupIdResponses, GetScimGroupsByGroupIdErrors, ThrowOnError>({ url: '/v1/scim/v2/Groups/{group_id}/', ...options });
+
+/**
+ * Patch a SCIM Group (rename / membership)
+ */
+export const patchScimGroupsByGroupId = <ThrowOnError extends boolean = false>(options: Options<PatchScimGroupsByGroupIdData, ThrowOnError>): RequestResult<PatchScimGroupsByGroupIdResponses, PatchScimGroupsByGroupIdErrors, ThrowOnError> => (options.client ?? client).patch<PatchScimGroupsByGroupIdResponses, PatchScimGroupsByGroupIdErrors, ThrowOnError>({
+    url: '/v1/scim/v2/Groups/{group_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Replace a SCIM Group (displayName, externalId and the full member list)
+ */
+export const putScimGroupsByGroupId = <ThrowOnError extends boolean = false>(options: Options<PutScimGroupsByGroupIdData, ThrowOnError>): RequestResult<PutScimGroupsByGroupIdResponses, PutScimGroupsByGroupIdErrors, ThrowOnError> => (options.client ?? client).put<PutScimGroupsByGroupIdResponses, PutScimGroupsByGroupIdErrors, ThrowOnError>({
+    url: '/v1/scim/v2/Groups/{group_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List SCIM ResourceTypes
+ */
+export const getScimResourcetypes = <ThrowOnError extends boolean = false>(options?: Options<GetScimResourcetypesData, ThrowOnError>): RequestResult<GetScimResourcetypesResponses, GetScimResourcetypesErrors, ThrowOnError> => (options?.client ?? client).get<GetScimResourcetypesResponses, GetScimResourcetypesErrors, ThrowOnError>({ url: '/v1/scim/v2/ResourceTypes/', ...options });
+
+/**
+ * Get a SCIM ResourceType
+ */
+export const getScimResourcetypesByResource = <ThrowOnError extends boolean = false>(options: Options<GetScimResourcetypesByResourceData, ThrowOnError>): RequestResult<GetScimResourcetypesByResourceResponses, GetScimResourcetypesByResourceErrors, ThrowOnError> => (options.client ?? client).get<GetScimResourcetypesByResourceResponses, GetScimResourcetypesByResourceErrors, ThrowOnError>({ url: '/v1/scim/v2/ResourceTypes/{resource}/', ...options });
+
+/**
+ * List SCIM Schemas
+ */
+export const getScimSchemas = <ThrowOnError extends boolean = false>(options?: Options<GetScimSchemasData, ThrowOnError>): RequestResult<GetScimSchemasResponses, GetScimSchemasErrors, ThrowOnError> => (options?.client ?? client).get<GetScimSchemasResponses, GetScimSchemasErrors, ThrowOnError>({ url: '/v1/scim/v2/Schemas/', ...options });
+
+/**
+ * Get one SCIM schema by its URN (the `meta.location` of a /Schemas entry)
+ */
+export const getScimSchemasBySchemaId = <ThrowOnError extends boolean = false>(options: Options<GetScimSchemasBySchemaIdData, ThrowOnError>): RequestResult<GetScimSchemasBySchemaIdResponses, GetScimSchemasBySchemaIdErrors, ThrowOnError> => (options.client ?? client).get<GetScimSchemasBySchemaIdResponses, GetScimSchemasBySchemaIdErrors, ThrowOnError>({ url: '/v1/scim/v2/Schemas/{schema_id}/', ...options });
+
+/**
+ * SCIM ServiceProviderConfig (RFC 7643 section 5)
+ */
+export const getScimServiceproviderconfig = <ThrowOnError extends boolean = false>(options?: Options<GetScimServiceproviderconfigData, ThrowOnError>): RequestResult<GetScimServiceproviderconfigResponses, GetScimServiceproviderconfigErrors, ThrowOnError> => (options?.client ?? client).get<GetScimServiceproviderconfigResponses, GetScimServiceproviderconfigErrors, ThrowOnError>({ url: '/v1/scim/v2/ServiceProviderConfig/', ...options });
+
+/**
+ * List or filter SCIM Users
+ */
+export const getScimUsers = <ThrowOnError extends boolean = false>(options?: Options<GetScimUsersData, ThrowOnError>): RequestResult<GetScimUsersResponses, GetScimUsersErrors, ThrowOnError> => (options?.client ?? client).get<GetScimUsersResponses, GetScimUsersErrors, ThrowOnError>({ url: '/v1/scim/v2/Users/', ...options });
+
+/**
+ * Create a SCIM User (one that already exists, by externalId or userName, is a 409)
+ */
+export const postScimUsers = <ThrowOnError extends boolean = false>(options: Options<PostScimUsersData, ThrowOnError>): RequestResult<PostScimUsersResponses, PostScimUsersErrors, ThrowOnError> => (options.client ?? client).post<PostScimUsersResponses, PostScimUsersErrors, ThrowOnError>({
+    url: '/v1/scim/v2/Users/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Deprovision a SCIM User (deactivates the iconik user)
+ */
+export const deleteScimUsersByUserId = <ThrowOnError extends boolean = false>(options: Options<DeleteScimUsersByUserIdData, ThrowOnError>): RequestResult<DeleteScimUsersByUserIdResponses, DeleteScimUsersByUserIdErrors, ThrowOnError> => (options.client ?? client).delete<DeleteScimUsersByUserIdResponses, DeleteScimUsersByUserIdErrors, ThrowOnError>({ url: '/v1/scim/v2/Users/{user_id}/', ...options });
+
+/**
+ * Get a SCIM User
+ */
+export const getScimUsersByUserId = <ThrowOnError extends boolean = false>(options: Options<GetScimUsersByUserIdData, ThrowOnError>): RequestResult<GetScimUsersByUserIdResponses, GetScimUsersByUserIdErrors, ThrowOnError> => (options.client ?? client).get<GetScimUsersByUserIdResponses, GetScimUsersByUserIdErrors, ThrowOnError>({ url: '/v1/scim/v2/Users/{user_id}/', ...options });
+
+/**
+ * Patch a SCIM User
+ */
+export const patchScimUsersByUserId = <ThrowOnError extends boolean = false>(options: Options<PatchScimUsersByUserIdData, ThrowOnError>): RequestResult<PatchScimUsersByUserIdResponses, PatchScimUsersByUserIdErrors, ThrowOnError> => (options.client ?? client).patch<PatchScimUsersByUserIdResponses, PatchScimUsersByUserIdErrors, ThrowOnError>({
+    url: '/v1/scim/v2/Users/{user_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Replace a SCIM User (omitted name/externalId are cleared, an omitted active is kept)
+ */
+export const putScimUsersByUserId = <ThrowOnError extends boolean = false>(options: Options<PutScimUsersByUserIdData, ThrowOnError>): RequestResult<PutScimUsersByUserIdResponses, PutScimUsersByUserIdErrors, ThrowOnError> => (options.client ?? client).put<PutScimUsersByUserIdResponses, PutScimUsersByUserIdErrors, ThrowOnError>({
+    url: '/v1/scim/v2/Users/{user_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * List of system domains

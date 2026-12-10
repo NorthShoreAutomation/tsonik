@@ -47,6 +47,7 @@ export type GroupBaseSchema = {
     readonly is_saml_group?: boolean | null;
     name: string;
     saml_primary_group_priority?: number | null;
+    system_metadata?: GroupSystemMetadata | null;
 };
 
 export type GroupBaseSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
@@ -68,6 +69,7 @@ export type GroupCreateSchema = {
     role_categories?: RoleCategories | null;
     roles?: Array<string> | null;
     saml_primary_group_priority?: number | null;
+    system_metadata?: GroupSystemMetadata | null;
 };
 
 export type GroupCreateSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
@@ -87,6 +89,7 @@ export type GroupElasticSchema = {
     readonly is_saml_group?: boolean | null;
     name: string;
     saml_primary_group_priority?: number | null;
+    system_metadata?: GroupSystemMetadata | null;
 };
 
 export type GroupElasticSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
@@ -126,11 +129,24 @@ export type GroupSchema = {
     role_categories?: RoleCategories | null;
     roles?: Array<string> | null;
     saml_primary_group_priority?: number | null;
+    system_metadata?: GroupSystemMetadata | null;
 };
 
 export type GroupSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
 
 export type GroupSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
+
+export type GroupSystemMetadata = {
+    readonly scim_config_id?: string | null;
+    readonly scim_created?: boolean | null;
+    readonly scim_external_id?: string | null;
+};
+
+export type GroupSystemMetadataSchema = {
+    readonly scim_config_id?: string | null;
+    readonly scim_created?: boolean | null;
+    readonly scim_external_id?: string | null;
+};
 
 export type GroupWithRolesBaseSchema = {
     alias?: string | null;
@@ -145,6 +161,7 @@ export type GroupWithRolesBaseSchema = {
     role_categories?: RoleCategories | null;
     roles?: Array<string> | null;
     saml_primary_group_priority?: number | null;
+    system_metadata?: GroupSystemMetadataSchema | null;
 };
 
 export type GroupWithRolesBaseSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
@@ -166,6 +183,7 @@ export type GroupWithRolesElasticSchema = {
     role_categories?: RoleCategories | null;
     roles?: Array<string> | null;
     saml_primary_group_priority?: number | null;
+    system_metadata?: GroupSystemMetadataSchema | null;
 };
 
 export type GroupWithRolesElasticSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
@@ -326,6 +344,7 @@ export type RoleGroupSchema = {
     role_categories?: RoleCategoriesSchema | null;
     roles?: Array<string> | null;
     saml_primary_group_priority?: number | null;
+    system_metadata?: GroupSystemMetadataSchema | null;
 };
 
 export type RoleGroupSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
@@ -361,6 +380,7 @@ export type TeamSchema = {
     readonly logo?: string | null;
     name: string;
     saml_primary_group_priority?: number | null;
+    system_metadata?: GroupSystemMetadataSchema | null;
 };
 
 export type TeamSchemaDefaultUserType = 'BROWSE_ONLY' | 'POWER' | 'STANDARD';
@@ -444,6 +464,10 @@ export type UserByEmailAndLoginTypeSchemaLoginType = 'PASSWORD' | 'SSO';
 
 export type UserByEmailSchema = {
     email: string;
+};
+
+export type UserByExternalIdSchema = {
+    scim_external_id: string | null;
 };
 
 export type UserCreateSchema = {
@@ -752,6 +776,7 @@ export type UserSamlCreateSchema = {
     readonly photo_big?: string | null;
     readonly photo_small?: string | null;
     primary_group?: string | null;
+    scim_external_id?: string | null;
     status?: UserSamlCreateSchemaStatus | null;
     readonly system_domain_id?: string | null;
     system_domains?: Array<string> | null;
@@ -831,12 +856,21 @@ export type UserSchemaOnboardingGoal = 'CENTRALIZE' | 'COLLABORATE' | 'REVISIT';
 
 export type UserSchemaStatus = 'ACTIVE' | 'BLOCKED' | 'DELETED' | 'INACTIVE';
 
+export type UserScimUpdateSchema = {
+    email?: string | null;
+    first_name?: string | null;
+    last_name?: string | null;
+    scim_external_id?: string | null;
+};
+
 export type UserSystemMetadata = {
     readonly saml_created?: boolean | null;
+    readonly scim_external_id?: string | null;
 };
 
 export type UserSystemMetadataSchema = {
     readonly saml_created?: boolean | null;
+    readonly scim_external_id?: string | null;
 };
 
 export type UserTypeCountsSchema = {
@@ -1284,6 +1318,7 @@ export type UserSamlCreateSchemaWritable = {
     password?: string | null;
     phone?: string | null;
     primary_group?: string | null;
+    scim_external_id?: string | null;
     status?: UserSamlCreateSchemaStatus | null;
     system_domains?: Array<string> | null;
     type?: UserSamlCreateSchemaType | null;
@@ -1510,6 +1545,10 @@ export type GetGroupsAllBasicData = {
          */
         sort?: string;
         /**
+         * Filter by any of name, alias, description and external_id with wildcard support
+         */
+        query?: string;
+        /**
          * Filter list of id:s (comma separated)
          */
         ids?: string;
@@ -1529,10 +1568,6 @@ export type GetGroupsAllBasicData = {
          * Filter by group_type
          */
         group_type?: string;
-        /**
-         * Filter by any field with wildcard support
-         */
-        query?: string;
     };
     url: '/v1/groups/all/basic/';
 };
@@ -1614,7 +1649,7 @@ export type GetGroupsBasicData = {
          */
         date_modified?: string;
         /**
-         * Filter by any field with wildcard support
+         * Filter by any of name, alias, description and external_id with wildcard support
          */
         query?: string;
         /**
@@ -2407,7 +2442,7 @@ export type GetRoleGroupsBasicData = {
          */
         date_modified?: string;
         /**
-         * Filter by any field with wildcard support
+         * Filter by any of name, alias, description and external_id with wildcard support
          */
         query?: string;
         /**
@@ -2900,7 +2935,7 @@ export type GetTeamsBasicData = {
          */
         date_modified?: string;
         /**
-         * Filter by any field with wildcard support
+         * Filter by any of name, alias, description and external_id with wildcard support
          */
         query?: string;
         /**

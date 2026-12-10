@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from '../_base/client/index.js';
-import type { DeleteDiscoveryDefaultEntitiesByEntityIdData, DeleteDiscoveryDefaultEntitiesByEntityIdErrors, DeleteDiscoveryDefaultEntitiesByEntityIdResponses, DeleteFavoritesData, DeleteFavoritesErrors, DeleteFavoritesResponses, DeleteSearchBackendsByBackendIdData, DeleteSearchBackendsByBackendIdErrors, DeleteSearchBackendsByBackendIdResponses, DeleteSearchHistoryBySearchHistoryIdData, DeleteSearchHistoryBySearchHistoryIdErrors, DeleteSearchHistoryBySearchHistoryIdResponses, DeleteSearchSavedBySearchIdData, DeleteSearchSavedBySearchIdErrors, DeleteSearchSavedBySearchIdResponses, DeleteSearchSavedGroupByGroupIdData, DeleteSearchSavedGroupByGroupIdErrors, DeleteSearchSavedGroupByGroupIdResponses, DeleteSearchSavedGroupByGroupIdSearchBySearchIdData, DeleteSearchSavedGroupByGroupIdSearchBySearchIdErrors, DeleteSearchSavedGroupByGroupIdSearchBySearchIdResponses, DeleteViewsByViewIdData, DeleteViewsByViewIdErrors, DeleteViewsByViewIdResponses, DeleteViewsData, DeleteViewsErrors, DeleteViewsResponses, GetDiscoveryDefaultEntitiesAdminData, GetDiscoveryDefaultEntitiesAdminErrors, GetDiscoveryDefaultEntitiesAdminResponses, GetDiscoveryDefaultEntitiesByEntityIdData, GetDiscoveryDefaultEntitiesByEntityIdErrors, GetDiscoveryDefaultEntitiesByEntityIdResponses, GetDiscoveryDefaultEntitiesData, GetDiscoveryDefaultEntitiesErrors, GetDiscoveryDefaultEntitiesResponses, GetPingData, GetPingResponses, GetSearchBackendsByBackendIdData, GetSearchBackendsByBackendIdErrors, GetSearchBackendsByBackendIdResponses, GetSearchBackendsData, GetSearchBackendsErrors, GetSearchBackendsKindsData, GetSearchBackendsKindsErrors, GetSearchBackendsKindsResponses, GetSearchBackendsResponses, GetSearchHistoryBySearchHistoryIdData, GetSearchHistoryBySearchHistoryIdErrors, GetSearchHistoryBySearchHistoryIdResponses, GetSearchHistoryData, GetSearchHistoryErrors, GetSearchHistoryResponses, GetSearchSavedBySearchIdContentInfoData, GetSearchSavedBySearchIdContentInfoErrors, GetSearchSavedBySearchIdContentInfoResponses, GetSearchSavedBySearchIdData, GetSearchSavedBySearchIdErrors, GetSearchSavedBySearchIdResponses, GetSearchSavedData, GetSearchSavedErrors, GetSearchSavedGroupByGroupIdData, GetSearchSavedGroupByGroupIdErrors, GetSearchSavedGroupByGroupIdResponses, GetSearchSavedGroupsData, GetSearchSavedGroupsErrors, GetSearchSavedGroupsResponses, GetSearchSavedResponses, GetViewsByViewIdData, GetViewsByViewIdErrors, GetViewsByViewIdResponses, GetViewsData, GetViewsErrors, GetViewsResponses, PatchDiscoveryDefaultEntitiesByEntityIdData, PatchDiscoveryDefaultEntitiesByEntityIdErrors, PatchDiscoveryDefaultEntitiesByEntityIdResponses, PatchDiscoveryEntitiesByObjectTypeByObjectIdData, PatchDiscoveryEntitiesByObjectTypeByObjectIdErrors, PatchDiscoveryEntitiesByObjectTypeByObjectIdResponses, PatchSearchBackendsByBackendIdData, PatchSearchBackendsByBackendIdErrors, PatchSearchBackendsByBackendIdResponses, PatchSearchSavedBySearchIdData, PatchSearchSavedBySearchIdErrors, PatchSearchSavedBySearchIdResponses, PatchSearchSavedGroupByGroupIdData, PatchSearchSavedGroupByGroupIdErrors, PatchSearchSavedGroupByGroupIdResponses, PostDiscoveryDefaultEntitiesData, PostDiscoveryDefaultEntitiesErrors, PostDiscoveryDefaultEntitiesResponses, PostFavoritesData, PostFavoritesErrors, PostFavoritesResponses, PostNltfParse1Data, PostNltfParse1Errors, PostNltfParse1Responses, PostNltfParseData, PostNltfParseErrors, PostNltfParseResponses, PostSearch1Data, PostSearch1Errors, PostSearch1Responses, PostSearchBackendsByBackendIdTestData, PostSearchBackendsByBackendIdTestErrors, PostSearchBackendsByBackendIdTestResponses, PostSearchBackendsData, PostSearchBackendsErrors, PostSearchBackendsResponses, PostSearchContentInfoData, PostSearchContentInfoErrors, PostSearchContentInfoResponses, PostSearchConvertToCollectionData, PostSearchConvertToCollectionErrors, PostSearchConvertToCollectionResponses, PostSearchData, PostSearchErrors, PostSearchNaturalData, PostSearchNaturalErrors, PostSearchNaturalResponses, PostSearchResponses, PostSearchSavedBySearchIdConvertToCollectionData, PostSearchSavedBySearchIdConvertToCollectionErrors, PostSearchSavedBySearchIdConvertToCollectionResponses, PostSearchSavedBySearchIdReindexData, PostSearchSavedBySearchIdReindexErrors, PostSearchSavedBySearchIdReindexResponses, PostSearchSavedData, PostSearchSavedErrors, PostSearchSavedGroupByGroupIdSearchBySearchIdData, PostSearchSavedGroupByGroupIdSearchBySearchIdErrors, PostSearchSavedGroupByGroupIdSearchBySearchIdResponses, PostSearchSavedGroupData, PostSearchSavedGroupErrors, PostSearchSavedGroupResponses, PostSearchSavedGroupsByGroupIdReindexData, PostSearchSavedGroupsByGroupIdReindexErrors, PostSearchSavedGroupsByGroupIdReindexResponses, PostSearchSavedResponses, PostSearchSuggest1Data, PostSearchSuggest1Errors, PostSearchSuggest1Responses, PostSearchSuggestData, PostSearchSuggestErrors, PostSearchSuggestResponses, PostViewsData, PostViewsErrors, PostViewsResponses, PutDiscoveryDefaultData, PutDiscoveryDefaultEntitiesByEntityIdData, PutDiscoveryDefaultEntitiesByEntityIdErrors, PutDiscoveryDefaultEntitiesByEntityIdResponses, PutDiscoveryDefaultErrors, PutDiscoveryDefaultResponses, PutDiscoveryEntitiesByObjectTypeByObjectIdData, PutDiscoveryEntitiesByObjectTypeByObjectIdErrors, PutDiscoveryEntitiesByObjectTypeByObjectIdResponses, PutSearchBackendsByBackendIdData, PutSearchBackendsByBackendIdErrors, PutSearchBackendsByBackendIdResponses, PutSearchSavedBySearchIdData, PutSearchSavedBySearchIdErrors, PutSearchSavedBySearchIdResponses, PutSearchSavedGroupByGroupIdData, PutSearchSavedGroupByGroupIdErrors, PutSearchSavedGroupByGroupIdResponses, PutViewsByViewIdData, PutViewsByViewIdErrors, PutViewsByViewIdResponses } from './types.gen.js';
+import type { DeleteDiscoveryDefaultEntitiesByEntityIdData, DeleteDiscoveryDefaultEntitiesByEntityIdErrors, DeleteDiscoveryDefaultEntitiesByEntityIdResponses, DeleteFavoritesData, DeleteFavoritesErrors, DeleteFavoritesResponses, DeleteSearchBackendsByBackendIdData, DeleteSearchBackendsByBackendIdErrors, DeleteSearchBackendsByBackendIdResponses, DeleteSearchHistoryBySearchHistoryIdData, DeleteSearchHistoryBySearchHistoryIdErrors, DeleteSearchHistoryBySearchHistoryIdResponses, DeleteSearchSavedBySearchIdData, DeleteSearchSavedBySearchIdErrors, DeleteSearchSavedBySearchIdResponses, DeleteSearchSavedGroupByGroupIdData, DeleteSearchSavedGroupByGroupIdErrors, DeleteSearchSavedGroupByGroupIdResponses, DeleteSearchSavedGroupByGroupIdSearchBySearchIdData, DeleteSearchSavedGroupByGroupIdSearchBySearchIdErrors, DeleteSearchSavedGroupByGroupIdSearchBySearchIdResponses, DeleteViewsByViewIdData, DeleteViewsByViewIdErrors, DeleteViewsByViewIdResponses, DeleteViewsData, DeleteViewsErrors, DeleteViewsResponses, GetDiscoveryDefaultEntitiesAdminData, GetDiscoveryDefaultEntitiesAdminErrors, GetDiscoveryDefaultEntitiesAdminResponses, GetDiscoveryDefaultEntitiesByEntityIdData, GetDiscoveryDefaultEntitiesByEntityIdErrors, GetDiscoveryDefaultEntitiesByEntityIdResponses, GetDiscoveryDefaultEntitiesData, GetDiscoveryDefaultEntitiesErrors, GetDiscoveryDefaultEntitiesResponses, GetPingData, GetPingResponses, GetSearchBackendsByBackendIdData, GetSearchBackendsByBackendIdErrors, GetSearchBackendsByBackendIdResponses, GetSearchBackendsData, GetSearchBackendsErrors, GetSearchBackendsIndexableData, GetSearchBackendsIndexableErrors, GetSearchBackendsIndexableResponses, GetSearchBackendsKindsData, GetSearchBackendsKindsErrors, GetSearchBackendsKindsResponses, GetSearchBackendsResponses, GetSearchHistoryBySearchHistoryIdData, GetSearchHistoryBySearchHistoryIdErrors, GetSearchHistoryBySearchHistoryIdResponses, GetSearchHistoryData, GetSearchHistoryErrors, GetSearchHistoryResponses, GetSearchSavedBySearchIdContentInfoData, GetSearchSavedBySearchIdContentInfoErrors, GetSearchSavedBySearchIdContentInfoResponses, GetSearchSavedBySearchIdData, GetSearchSavedBySearchIdErrors, GetSearchSavedBySearchIdResponses, GetSearchSavedData, GetSearchSavedErrors, GetSearchSavedGroupByGroupIdData, GetSearchSavedGroupByGroupIdErrors, GetSearchSavedGroupByGroupIdResponses, GetSearchSavedGroupsData, GetSearchSavedGroupsErrors, GetSearchSavedGroupsResponses, GetSearchSavedResponses, GetViewsByViewIdData, GetViewsByViewIdErrors, GetViewsByViewIdResponses, GetViewsData, GetViewsErrors, GetViewsResponses, PatchDiscoveryDefaultEntitiesByEntityIdData, PatchDiscoveryDefaultEntitiesByEntityIdErrors, PatchDiscoveryDefaultEntitiesByEntityIdResponses, PatchDiscoveryEntitiesByObjectTypeByObjectIdData, PatchDiscoveryEntitiesByObjectTypeByObjectIdErrors, PatchDiscoveryEntitiesByObjectTypeByObjectIdResponses, PatchSearchBackendsByBackendIdData, PatchSearchBackendsByBackendIdErrors, PatchSearchBackendsByBackendIdResponses, PatchSearchSavedBySearchIdData, PatchSearchSavedBySearchIdErrors, PatchSearchSavedBySearchIdResponses, PatchSearchSavedGroupByGroupIdData, PatchSearchSavedGroupByGroupIdErrors, PatchSearchSavedGroupByGroupIdResponses, PostDiscoveryDefaultEntitiesData, PostDiscoveryDefaultEntitiesErrors, PostDiscoveryDefaultEntitiesResponses, PostFavoritesData, PostFavoritesErrors, PostFavoritesResponses, PostSearch1Data, PostSearch1Errors, PostSearch1Responses, PostSearchBackendsByBackendIdAssetsBulkIndexData, PostSearchBackendsByBackendIdAssetsBulkIndexErrors, PostSearchBackendsByBackendIdAssetsBulkIndexResponses, PostSearchBackendsByBackendIdAssetsByAssetIdIndexData, PostSearchBackendsByBackendIdAssetsByAssetIdIndexErrors, PostSearchBackendsByBackendIdAssetsByAssetIdIndexResponses, PostSearchBackendsByBackendIdCollectionsBulkIndexData, PostSearchBackendsByBackendIdCollectionsBulkIndexErrors, PostSearchBackendsByBackendIdCollectionsBulkIndexResponses, PostSearchBackendsByBackendIdTestData, PostSearchBackendsByBackendIdTestErrors, PostSearchBackendsByBackendIdTestResponses, PostSearchBackendsData, PostSearchBackendsErrors, PostSearchBackendsResponses, PostSearchContentInfoData, PostSearchContentInfoErrors, PostSearchContentInfoResponses, PostSearchConvertToCollectionData, PostSearchConvertToCollectionErrors, PostSearchConvertToCollectionResponses, PostSearchData, PostSearchErrors, PostSearchNaturalData, PostSearchNaturalErrors, PostSearchNaturalResponses, PostSearchResponses, PostSearchSavedBySearchIdConvertToCollectionData, PostSearchSavedBySearchIdConvertToCollectionErrors, PostSearchSavedBySearchIdConvertToCollectionResponses, PostSearchSavedBySearchIdReindexData, PostSearchSavedBySearchIdReindexErrors, PostSearchSavedBySearchIdReindexResponses, PostSearchSavedData, PostSearchSavedErrors, PostSearchSavedGroupByGroupIdSearchBySearchIdData, PostSearchSavedGroupByGroupIdSearchBySearchIdErrors, PostSearchSavedGroupByGroupIdSearchBySearchIdResponses, PostSearchSavedGroupData, PostSearchSavedGroupErrors, PostSearchSavedGroupResponses, PostSearchSavedGroupsByGroupIdReindexData, PostSearchSavedGroupsByGroupIdReindexErrors, PostSearchSavedGroupsByGroupIdReindexResponses, PostSearchSavedResponses, PostSearchSuggest1Data, PostSearchSuggest1Errors, PostSearchSuggest1Responses, PostSearchSuggestData, PostSearchSuggestErrors, PostSearchSuggestResponses, PostViewsData, PostViewsErrors, PostViewsResponses, PutDiscoveryDefaultData, PutDiscoveryDefaultEntitiesByEntityIdData, PutDiscoveryDefaultEntitiesByEntityIdErrors, PutDiscoveryDefaultEntitiesByEntityIdResponses, PutDiscoveryDefaultErrors, PutDiscoveryDefaultResponses, PutDiscoveryEntitiesByObjectTypeByObjectIdData, PutDiscoveryEntitiesByObjectTypeByObjectIdErrors, PutDiscoveryEntitiesByObjectTypeByObjectIdResponses, PutSearchBackendsByBackendIdData, PutSearchBackendsByBackendIdErrors, PutSearchBackendsByBackendIdResponses, PutSearchSavedBySearchIdData, PutSearchSavedBySearchIdErrors, PutSearchSavedBySearchIdResponses, PutSearchSavedGroupByGroupIdData, PutSearchSavedGroupByGroupIdErrors, PutSearchSavedGroupByGroupIdResponses, PutViewsByViewIdData, PutViewsByViewIdErrors, PutViewsByViewIdResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -231,25 +231,6 @@ export const deleteFavorites = <ThrowOnError extends boolean = false>(options: O
 export const postFavorites = <ThrowOnError extends boolean = false>(options: Options<PostFavoritesData, ThrowOnError>): RequestResult<PostFavoritesResponses, PostFavoritesErrors, ThrowOnError> => (options.client ?? client).post<PostFavoritesResponses, PostFavoritesErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
     url: '/v1/favorites/',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Parse a natural language query into structured search filters
- *
- *
- * Required roles:
- * - can_search
- * - can_search_with_ai
- *
- */
-export const postNltfParse = <ThrowOnError extends boolean = false>(options: Options<PostNltfParseData, ThrowOnError>): RequestResult<PostNltfParseResponses, PostNltfParseErrors, ThrowOnError> => (options.client ?? client).post<PostNltfParseResponses, PostNltfParseErrors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v1/nltf_parse/',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -760,23 +741,6 @@ export const putViewsByViewId = <ThrowOnError extends boolean = false>(options: 
 });
 
 /**
- * NLTF Parse
- *
- * Required roles:
- * - can_search
- * - can_search_with_ai
- */
-export const postNltfParse1 = <ThrowOnError extends boolean = false>(options: Options<PostNltfParse1Data, ThrowOnError>): RequestResult<PostNltfParse1Responses, PostNltfParse1Errors, ThrowOnError> => (options.client ?? client).post<PostNltfParse1Responses, PostNltfParse1Errors, ThrowOnError>({
-    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
-    url: '/v2/nltf_parse/',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
  * Routing health check
  *
  * Lightweight endpoint to verify gateway routing to search-v2.
@@ -865,6 +829,18 @@ export const postSearchBackends = <ThrowOnError extends boolean = false>(options
 });
 
 /**
+ * List the enabled search backends assets can be indexed on
+ *
+ * Required roles:
+ * - can_trigger_search_backend_indexing
+ */
+export const getSearchBackendsIndexable = <ThrowOnError extends boolean = false>(options?: Options<GetSearchBackendsIndexableData, ThrowOnError>): RequestResult<GetSearchBackendsIndexableResponses, GetSearchBackendsIndexableErrors, ThrowOnError> => (options?.client ?? client).get<GetSearchBackendsIndexableResponses, GetSearchBackendsIndexableErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/search_backends/indexable/',
+    ...options
+});
+
+/**
  * List the installed search backend kinds and their options schemas
  *
  * Required roles:
@@ -925,6 +901,50 @@ export const patchSearchBackendsByBackendId = <ThrowOnError extends boolean = fa
 export const putSearchBackendsByBackendId = <ThrowOnError extends boolean = false>(options: Options<PutSearchBackendsByBackendIdData, ThrowOnError>): RequestResult<PutSearchBackendsByBackendIdResponses, PutSearchBackendsByBackendIdErrors, ThrowOnError> => (options.client ?? client).put<PutSearchBackendsByBackendIdResponses, PutSearchBackendsByBackendIdErrors, ThrowOnError>({
     security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
     url: '/v2/search_backends/{backend_id}/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Index assets on a configured search backend
+ *
+ * Required roles:
+ * - can_trigger_search_backend_indexing
+ */
+export const postSearchBackendsByBackendIdAssetsBulkIndex = <ThrowOnError extends boolean = false>(options: Options<PostSearchBackendsByBackendIdAssetsBulkIndexData, ThrowOnError>): RequestResult<PostSearchBackendsByBackendIdAssetsBulkIndexResponses, PostSearchBackendsByBackendIdAssetsBulkIndexErrors, ThrowOnError> => (options.client ?? client).post<PostSearchBackendsByBackendIdAssetsBulkIndexResponses, PostSearchBackendsByBackendIdAssetsBulkIndexErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/search_backends/{backend_id}/assets/bulk/index/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Index an asset on a configured search backend
+ *
+ * Required roles:
+ * - can_trigger_search_backend_indexing
+ */
+export const postSearchBackendsByBackendIdAssetsByAssetIdIndex = <ThrowOnError extends boolean = false>(options: Options<PostSearchBackendsByBackendIdAssetsByAssetIdIndexData, ThrowOnError>): RequestResult<PostSearchBackendsByBackendIdAssetsByAssetIdIndexResponses, PostSearchBackendsByBackendIdAssetsByAssetIdIndexErrors, ThrowOnError> => (options.client ?? client).post<PostSearchBackendsByBackendIdAssetsByAssetIdIndexResponses, PostSearchBackendsByBackendIdAssetsByAssetIdIndexErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/search_backends/{backend_id}/assets/{asset_id}/index/',
+    ...options
+});
+
+/**
+ * Index the assets of collections on a configured search backend
+ *
+ * Required roles:
+ * - can_trigger_search_backend_indexing
+ */
+export const postSearchBackendsByBackendIdCollectionsBulkIndex = <ThrowOnError extends boolean = false>(options: Options<PostSearchBackendsByBackendIdCollectionsBulkIndexData, ThrowOnError>): RequestResult<PostSearchBackendsByBackendIdCollectionsBulkIndexResponses, PostSearchBackendsByBackendIdCollectionsBulkIndexErrors, ThrowOnError> => (options.client ?? client).post<PostSearchBackendsByBackendIdCollectionsBulkIndexResponses, PostSearchBackendsByBackendIdCollectionsBulkIndexErrors, ThrowOnError>({
+    security: [{ name: 'App-ID', type: 'apiKey' }, { name: 'Auth-Token', type: 'apiKey' }],
+    url: '/v2/search_backends/{backend_id}/collections/bulk/index/',
     ...options,
     headers: {
         'Content-Type': 'application/json',

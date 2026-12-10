@@ -471,15 +471,32 @@ export type StorageUsagesSchema = {
 
 export type TranscoderUsageSchema = {
     adjusted_duration_seconds?: number | null;
+    cached_tokens?: number | null;
+    context_selection_cached_tokens?: number | null;
+    context_selection_input_tokens?: number | null;
+    context_selection_model?: string | null;
+    context_selection_output_tokens?: number | null;
+    context_summary_cached_tokens?: number | null;
+    context_summary_input_tokens?: number | null;
+    context_summary_model?: string | null;
+    context_summary_output_tokens?: number | null;
     date?: string | null;
     destination_bytes?: number | null;
     duration_seconds?: number | null;
+    field_fill_cached_tokens?: number | null;
+    field_fill_input_tokens?: number | null;
+    field_fill_model?: string | null;
+    field_fill_output_tokens?: number | null;
     readonly id?: string | null;
+    input_tokens?: number | null;
     is_user_transcoder?: boolean | null;
     job_id?: string | null;
+    media_type?: string | null;
+    model?: string | null;
     object_id?: string | null;
     object_type?: string | null;
     operation_type?: TranscoderUsageSchemaOperationType | null;
+    output_tokens?: number | null;
     percent_done?: number | null;
     source_bytes?: number | null;
     status: 'ABORTED' | 'FAILED' | 'FINISHED';
@@ -755,14 +772,31 @@ export type StorageUsagesSchemaWritable = {
 
 export type TranscoderUsageSchemaWritable = {
     adjusted_duration_seconds?: number | null;
+    cached_tokens?: number | null;
+    context_selection_cached_tokens?: number | null;
+    context_selection_input_tokens?: number | null;
+    context_selection_model?: string | null;
+    context_selection_output_tokens?: number | null;
+    context_summary_cached_tokens?: number | null;
+    context_summary_input_tokens?: number | null;
+    context_summary_model?: string | null;
+    context_summary_output_tokens?: number | null;
     date?: string | null;
     destination_bytes?: number | null;
     duration_seconds?: number | null;
+    field_fill_cached_tokens?: number | null;
+    field_fill_input_tokens?: number | null;
+    field_fill_model?: string | null;
+    field_fill_output_tokens?: number | null;
+    input_tokens?: number | null;
     is_user_transcoder?: boolean | null;
     job_id?: string | null;
+    media_type?: string | null;
+    model?: string | null;
     object_id?: string | null;
     object_type?: string | null;
     operation_type?: TranscoderUsageSchemaOperationType | null;
+    output_tokens?: number | null;
     percent_done?: number | null;
     source_bytes?: number | null;
     status: 'ABORTED' | 'FAILED' | 'FINISHED';

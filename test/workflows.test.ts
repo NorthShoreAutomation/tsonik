@@ -30,6 +30,8 @@ const RUN: Record<string, (inputs: any) => Promise<object>> = {
   'purge-asset': workflows.purgeAsset,
   'read-asset': workflows.readAsset,
   'find-asset': workflows.findAsset,
+  'update-asset': workflows.updateAsset,
+  'publish-asset': workflows.publishAsset,
 };
 
 /** One canned answer of a case, as the fake fetch gives it. */
@@ -65,6 +67,8 @@ const fakeIconik = (responses: any[]): any[] => {
     client.setConfig({
       fetch: async (input) => {
         const request = input as Request;
+        // as the real fetch does for a request whose signal is already aborted
+        request.signal.throwIfAborted();
         const url = new URL(request.url);
         // the client's base URL is https://app.iconik.io/API/<service>
         const [, service, path] = /^\/API\/([^/]+)(\/.*)$/.exec(url.pathname) ?? [];
@@ -116,10 +120,16 @@ const outcome = async (definition: any, inputs: unknown, noAnswer = false): Prom
     return {
       expect_error: {
         step: e.step,
+        kind: e.kind,
         status: e.status,
         ...(noAnswer ? {} : { detail: e.detail }),
         file_index: e.fileIndex,
+        file_list: e.fileList ?? null,
+        file_path: e.filePath,
+        asset_ids: e.assetIds,
         cleaned_up: e.cleanedUp,
+        clean_up_stopped_at: e.cleanUpStoppedAt,
+        safe_to_run_again: e.safeToRunAgain,
         result: outputs(e.result),
       },
     };
@@ -167,6 +177,8 @@ workflows.confirmation.waitMs = 0;
 
 const FILE = { storage_id: STORAGE_ID, path: 'media/2026/interview.mov' };
 const GONE = { status: 204, body: null };
+// the answer of a check that the view, collection or storage named exists
+const EXISTS = { status: 200, body: {} };
 // the answers of a purge or a clean up before its delete: the file sets are
 // removed with the media kept, then no file set and no file is listed
 const KEPT = [GONE, { status: 200, body: { objects: [] } }, { status: 200, body: { objects: [] } }];
@@ -194,6 +206,8 @@ const OWN: Record<string, () => Promise<string[]>> = {
       [workflows.purgeAsset, 'asset_id'],
       [workflows.readAsset, 'asset_id'],
       [workflows.findAsset, 'storage_id'],
+      [workflows.updateAsset, 'asset_id'],
+      [workflows.publishAsset, 'title'],
     ] as const) {
       const e = await caught(() => (run as any)());
       want(out, e instanceof workflows.InputError && e.message === `${input} is required`, `${input}: got ${e}`);
@@ -204,7 +218,7 @@ const OWN: Record<string, () => Promise<string[]>> = {
     return out;
   },
   'the-message-of-a-failed-file-step-says-what-is-left': async () => {
-    fakeIconik([...CREATED, { status: 400, body: { errors: ['no such storage'] } }]);
+    fakeIconik([EXISTS, ...CREATED, { status: 400, body: { errors: ['no such storage'] } }]);
     const e = await caught(() => workflows.createAsset({ title: 'Interview', files: [FILE] }));
     const message: string = e?.message ?? '';
     const out: string[] = [];
@@ -228,7 +242,7 @@ const OWN: Record<string, () => Promise<string[]>> = {
     return out;
   },
   'the-message-of-a-half-done-clean-up-says-deleted-but-not-purged': async () => {
-    fakeIconik([...CREATED, { status: 400, body: null }, ...KEPT, GONE, { status: 500, body: null }]);
+    fakeIconik([EXISTS, ...CREATED, { status: 400, body: null }, ...KEPT, GONE, { status: 500, body: null }]);
     const e = await caught(() => workflows.createAsset({ title: 'Interview', files: [FILE], clean_up_on_failure: true }));
     const message: string = e?.message ?? '';
     const out: string[] = [];
@@ -245,14 +259,14 @@ const OWN: Record<string, () => Promise<string[]>> = {
     return out;
   },
   'a-client-set-to-throw-still-cleans-up': async () => {
-    const calls = fakeIconik([...CREATED.slice(0, 1), { status: 500, body: { errors: ['boom'] } }, ...KEPT, GONE, GONE]);
+    const calls = fakeIconik([EXISTS, ...CREATED.slice(0, 1), { status: 500, body: { errors: ['boom'] } }, ...KEPT, GONE, GONE]);
     const clients = [assetsClient, filesClient, metadataClient];
     clients.forEach((client) => client.setConfig({ throwOnError: true }));
     const e = await caught(() => workflows.createAsset({ title: 'Interview', files: [FILE], clean_up_on_failure: true }));
     clients.forEach((client) => client.setConfig({ throwOnError: false }));
     const out: string[] = [];
     want(out, e instanceof workflows.WorkflowError && e.step === 'create-the-format' && e.status === 500, `got ${e}`);
-    want(out, e?.result?.asset_id === ASSET_ID && e?.cleanedUp === true && calls.length === 7, `asset ${e?.result?.asset_id}, cleaned up ${e?.cleanedUp}, ${calls.length} calls`);
+    want(out, e?.result?.asset_id === ASSET_ID && e?.cleanedUp === true && calls.length === 8, `asset ${e?.result?.asset_id}, cleaned up ${e?.cleanedUp}, ${calls.length} calls`);
     return out;
   },
   'a-client-that-answers-with-the-data-alone-still-works': async () => {
@@ -309,16 +323,20 @@ const OWN: Record<string, () => Promise<string[]>> = {
     return got === '{"__proto__":{"name":"Media"}}' ? [] : [`storages: ${got}`];
   },
   'a-clean-up-that-throws-keeps-the-original-failure': async () => {
-    fakeIconik([...CREATED.slice(0, 1), { status: 500, body: null }]);
-    // the clean up is the next thing to read the files client's config
+    fakeIconik([EXISTS, ...CREATED.slice(0, 1), { status: 500, body: null }]);
+    // after the storage check and the format, the clean up is the next thing
+    // to read the files client's config
     const filesAny = filesClient as any;
     const getConfig = filesAny.getConfig;
     const files = filesClient.getConfig().fetch!;
+    let sent = 0;
     filesClient.setConfig({
       fetch: async (...args) => {
-        filesAny.getConfig = () => {
-          throw new Error('not an answer from iconik');
-        };
+        if (++sent === 2) {
+          filesAny.getConfig = () => {
+            throw new Error('not an answer from iconik');
+          };
+        }
         return files(...args);
       },
     });
@@ -328,6 +346,7 @@ const OWN: Record<string, () => Promise<string[]>> = {
     want(out, e instanceof workflows.WorkflowError && e.step === 'create-the-format' && e.status === 500, `got ${e}`);
     want(out, e?.result?.asset_id === ASSET_ID && e?.cleanedUp === false, `asset ${e?.result?.asset_id}, cleaned up ${e?.cleanedUp}`);
     want(out, canon(e?.result?.warnings) === canon(['clean up failed at remove-the-file-sets with no answer from iconik']), `warnings: ${canon(e?.result?.warnings)}`);
+    want(out, e?.cleanUpStoppedAt === 'remove-the-file-sets' && e?.safeToRunAgain === false, `stopped at ${e?.cleanUpStoppedAt}, safe ${e?.safeToRunAgain}`);
     return out;
   },
   'a-metadata-number-that-is-not-finite-is-refused': async () => {
@@ -357,7 +376,7 @@ const OWN: Record<string, () => Promise<string[]>> = {
     return out;
   },
   'the-message-of-a-cleaned-up-failure-says-so': async () => {
-    fakeIconik([...CREATED, { status: 502, text: '<html>Bad Gateway</html>' }, ...KEPT, GONE, GONE]);
+    fakeIconik([EXISTS, ...CREATED, { status: 502, text: '<html>Bad Gateway</html>' }, ...KEPT, GONE, GONE]);
     const e = await caught(() => workflows.createAsset({ title: 'Interview', files: [FILE], clean_up_on_failure: true }));
     const message: string = e?.message ?? '';
     return ['status 502', 'Bad Gateway', ASSET_ID, 'cleaned up']
@@ -373,7 +392,7 @@ const OWN: Record<string, () => Promise<string[]>> = {
     const done = await workflows.purgeAsset({ asset_id: ASSET_ID });
     workflows.confirmation.waitMs = 0;
     want(out, Date.now() - started >= 25 && done.steps_completed.length === 6, `${Date.now() - started} ms, steps: ${done.steps_completed}`);
-    fakeIconik([...CREATED, { status: 400, body: null }, { status: 500, body: null }]);
+    fakeIconik([EXISTS, ...CREATED, { status: 400, body: null }, { status: 500, body: null }]);
     const e = await caught(() => workflows.createAsset({ title: 'Interview', files: [FILE], clean_up_on_failure: true }));
     const message: string = e?.message ?? '';
     want(out, message.endsWith(`asset ${ASSET_ID} was left in place, clean up failed at remove-the-file-sets with status 500`), message);
@@ -388,9 +407,180 @@ const OWN: Record<string, () => Promise<string[]>> = {
     want(out, String(e?.message).includes('no answer') && String(e?.detail).includes('ECONNREFUSED'), `message: ${e?.message}, detail: ${e?.detail}`);
     return out;
   },
+  'an-update-sends-only-what-is-given-whatever-the-client-is-set-to': async () => {
+    const clients = [assetsClient, filesClient, metadataClient];
+    clients.forEach((client) => client.setConfig({ throwOnError: true, responseStyle: 'data' }));
+    const out: string[] = [];
+    const ok = { status: 200, body: { id: ASSET_ID, title: 'kept' } };
+    const fileId = 'BBBBBBBB-0000-0000-0000-000000000001';
+    const fileSetId = '55555555-0000-0000-0000-000000000001';
+    // undefined and null are both "not given"; a size of 0 is given
+    const calls = fakeIconik([ok, ok, ok, { status: 404, body: null }]);
+    const done: any = await caught(async () => {
+      const result = await workflows.updateAsset({
+        asset_id: ASSET_ID,
+        title: undefined,
+        external_id: 'X-1',
+        metadata: undefined,
+        collections: { add: undefined, remove: null },
+        formats: null,
+        files: { add: undefined, change: [{ id: fileId, size: 0, status: undefined, path: null }] },
+        file_sets: { remove: [fileSetId] },
+        delete_source: undefined,
+      });
+      want(out, canon(calls.map((c) => c.body)) === canon([null, { external_id: 'X-1' }, { size: 0 }, null]), `bodies: ${canon(calls.map((c) => c.body))}`);
+      want(out, calls[2]?.path === `/v1/assets/${ASSET_ID}/files/${fileId.toLowerCase()}/`, `path: ${calls[2]?.path}`);
+      // a client set to throw must not turn the removal's 404 into a failure
+      want(out, canon(result.warnings) === canon([`file set ${fileSetId} is not on the asset, so there was nothing to remove`]), `warnings: ${canon(result.warnings)}`);
+      want(out, canon(result.steps_completed) === canon(['read-the-asset', 'change-the-asset', 'change-the-file-record']), `steps: ${result.steps_completed}`);
+    });
+    want(out, done === undefined, `an update that iconik accepted threw ${done}`);
+    fakeIconik([ok, { status: 204, body: null }, { status: 500, body: { errors: ['boom'] } }]);
+    const e = await caught(() => workflows.updateAsset({ asset_id: ASSET_ID, file_sets: { remove: [fileId, fileSetId] } }));
+    clients.forEach((client) => client.setConfig({ throwOnError: false, responseStyle: 'fields' }));
+    want(out, e instanceof workflows.WorkflowError && e.step === 'remove-the-file-set' && e.status === 500, `got ${e}`);
+    want(out, e?.fileIndex === 1 && e?.fileList === 'file_sets.remove' && e?.cleanedUp === false, `index ${e?.fileIndex}, list ${e?.fileList}, cleaned up ${e?.cleanedUp}`);
+    const wanted = `remove-the-file-set failed for file_sets.remove[1]: status 500, {"errors":["boom"]}; the update of asset ${ASSET_ID} stopped there and nothing was undone`;
+    want(out, e?.message === wanted, `message: ${e?.message}`);
+    return out;
+  },
+  'an-update-refuses-a-metadata-number-that-is-not-finite': async () => {
+    const calls = fakeIconik([]);
+    const e = await caught(() =>
+      workflows.updateAsset({ asset_id: ASSET_ID, metadata: { view_id: '11111111-0000-0000-0000-000000000001', values: { Length: NaN } } }),
+    );
+    const out: string[] = [];
+    want(out, e instanceof workflows.InputError && e.message === 'metadata.values.Length must be a string, a number or a boolean, or a list of those', `got ${e}`);
+    want(out, calls.length === 0, `${calls.length} calls were made`);
+    return out;
+  },
+  'a-publish-reports-positions-in-files-and-says-what-became-of-the-asset': async () => {
+    const out: string[] = [];
+    const other = 'aaaaaaaa-0000-0000-0000-000000000002';
+    const on = (assetId: string) => ({ status: 200, body: { objects: [{ id: 'f', asset_id: assetId }], pages: 1 } });
+    const none = { status: 200, body: { objects: [], pages: 1 } };
+    const second = { storage_id: STORAGE_ID, path: 'media/2026/b-roll.mov' };
+    const ok = { status: 200, body: { id: ASSET_ID } };
+    // the first file is on the asset, the second is not: it is files[1], though it is the only one added
+    fakeIconik([on(ASSET_ID.toUpperCase()), none, ok, EXISTS, { status: 200, body: { objects: [] } }, { status: 500, body: null }]);
+    let e = await caught(() => workflows.publishAsset({ title: undefined, asset_id: ASSET_ID, files: [FILE, second], clean_up_on_failure: true }));
+    want(out, e instanceof workflows.WorkflowError && e.step === 'create-the-format' && e.fileIndex === null, `got ${e}`);
+    fakeIconik([on(ASSET_ID), none, ok, EXISTS, ok, { status: 200, body: { objects: [{ id: 'ffffffff-0000-0000-0000-000000000001', name: 'ORIGINAL' }] } }, { status: 200, body: { objects: [] } }, { status: 400, body: null }]);
+    e = await caught(() => workflows.publishAsset({ title: 'Interview', files: [FILE, second] }));
+    want(out, e?.fileIndex === 1 && e?.fileList === 'files' && e?.cleanedUp === false && e?.result?.action === 'updated', `index ${e?.fileIndex}, list ${e?.fileList}, action ${e?.result?.action}`);
+    // the file that is on the asset keeps its place in the lists, and nothing was half-made
+    want(out, canon(e?.result?.file_ids) === '["f"]' && canon(e?.result?.file_set_ids) === '[""]' && e?.safeToRunAgain === true, `file_ids ${canon(e?.result?.file_ids)}, file_set_ids ${canon(e?.result?.file_set_ids)}, safe ${e?.safeToRunAgain}`);
+    let wanted = `create-the-file-set failed for files[1] "${second.path}": status 400, null; the update of asset ${ASSET_ID} stopped there and nothing was undone`;
+    want(out, e?.message === wanted, `message: ${e?.message}`);
+    // collection_id is not a list, so a failed add-to-collection names no position
+    fakeIconik([ok, EXISTS, { status: 404, body: null }]);
+    e = await caught(() => workflows.publishAsset({ asset_id: ASSET_ID, collection_id: other }));
+    want(out, e?.step === 'add-to-collection' && e?.fileIndex === null && e?.fileList === undefined, `step ${e?.step}, index ${e?.fileIndex}, list ${e?.fileList}`);
+    want(out, String(e?.message).startsWith('add-to-collection failed: status 404'), `message: ${e?.message}`);
+    // a failed lookup, and files on two assets: nothing was made or changed
+    fakeIconik([none, { status: 500, body: null }]);
+    e = await caught(() => workflows.publishAsset({ title: 'Interview', files: [FILE, second] }));
+    wanted = `find-the-file-records failed for files[1] "${second.path}": status 500, null; nothing was made or changed`;
+    want(out, e?.message === wanted && e?.result?.action === null, `message: ${e?.message}, action ${e?.result?.action}`);
+    fakeIconik([on(other), on(ASSET_ID)]);
+    e = await caught(() => workflows.publishAsset({ title: 'Interview', files: [FILE, second] }));
+    wanted = `find-the-file-records failed: the files are on more than one asset: ${ASSET_ID}, ${other}; nothing was made or changed`;
+    want(out, e?.message === wanted && e?.fileIndex === null, `message: ${e?.message}`);
+    want(out, e?.kind === 'files-on-several-assets' && e?.status === null && canon(e?.assetIds) === canon([ASSET_ID, other]), `kind ${e?.kind}, status ${e?.status}, assets ${canon(e?.assetIds)}`);
+    return out;
+  },
+  'a-failed-check-says-that-nothing-was-made-or-changed': async () => {
+    const out: string[] = [];
+    const gone = { status: 404, body: null };
+    const view = '11111111-0000-0000-0000-000000000001';
+    // create: no clean up is started, though it was asked for
+    let calls = fakeIconik([gone]);
+    let e = await caught(() => workflows.createAsset({ title: 'Interview', files: [FILE], clean_up_on_failure: true }));
+    let wanted = `check-the-storage-exists failed for files[0] "${FILE.path}": status 404, null; nothing was made or changed`;
+    want(out, e?.message === wanted && calls.length === 1, `message: ${e?.message}, ${calls.length} calls`);
+    want(out, e?.filePath === FILE.path && e?.safeToRunAgain === true && e?.cleanedUp === false && e?.cleanUpStoppedAt === null, `path ${e?.filePath}, safe ${e?.safeToRunAgain}, cleaned up ${e?.cleanedUp}, stopped at ${e?.cleanUpStoppedAt}`);
+    // no answer is no reason to think anything was made either
+    fakeIconik([{ no_answer: true }]);
+    e = await caught(() => workflows.createAsset({ title: 'Interview', metadata: { view_id: view, values: { Reporter: 'Ada' } } }));
+    want(out, e?.step === 'check-the-view-exists' && e?.kind === 'no-answer' && e?.safeToRunAgain === true && String(e?.message).endsWith('; nothing was made or changed'), `step ${e?.step}, kind ${e?.kind}, safe ${e?.safeToRunAgain}, message: ${e?.message}`);
+    // update: after read-the-asset, before the first change
+    calls = fakeIconik([{ status: 200, body: { id: ASSET_ID } }, EXISTS, gone]);
+    e = await caught(() => workflows.updateAsset({ asset_id: ASSET_ID, title: 'New', collections: { add: [ASSET_ID, STORAGE_ID] } }));
+    wanted = 'check-the-collection-exists failed for collections.add[1]: status 404, null; nothing was made or changed';
+    want(out, e?.message === wanted && calls.length === 3 && e?.safeToRunAgain === true && e?.filePath === null, `message: ${e?.message}, ${calls.length} calls`);
+    // a stop of the workflow's own has no status to write
+    fakeIconik([{ status: 200, body: { id: ASSET_ID, status: 'DELETED' } }]);
+    e = await caught(() => workflows.updateAsset({ asset_id: ASSET_ID, title: 'New' }));
+    wanted = `read-the-asset failed: the asset is deleted; the update of asset ${ASSET_ID} stopped there and nothing was undone`;
+    want(out, e?.message === wanted && e?.kind === 'asset-is-deleted' && e?.status === null, `message: ${e?.message}, kind ${e?.kind}, status ${e?.status}`);
+    return out;
+  },
+  'an-aborted-signal-cancels-the-step-and-the-clean-up-still-runs': async () => {
+    const out: string[] = [];
+    // aborted before the start: the first step is cancelled and nothing is sent
+    let calls = fakeIconik([]);
+    let e = await caught(() => workflows.purgeAsset({ asset_id: ASSET_ID }, { signal: AbortSignal.abort() }));
+    want(out, e instanceof workflows.WorkflowError && e.step === 'remove-the-file-sets' && e.kind === 'cancelled' && e.status === null, `got ${e}, kind ${e?.kind}`);
+    want(out, typeof e?.detail === 'string' && e.detail !== '' && String(e?.message).startsWith('remove-the-file-sets was cancelled: ') && calls.length === 0, `detail: ${e?.detail}, message: ${e?.message}, ${calls.length} calls`);
+    // aborted while create-the-format is on its way, so that call gets no
+    // answer: the partial result is kept, and the clean up runs without the
+    // aborted signal
+    const stopper = new AbortController();
+    calls = fakeIconik([EXISTS, CREATED[0], ...KEPT, GONE, GONE]);
+    const files = filesClient.getConfig().fetch!;
+    let sent = 0;
+    filesClient.setConfig({
+      fetch: async (...args) => {
+        if (++sent === 2) {
+          stopper.abort();
+        }
+        return files(...args);
+      },
+    });
+    e = await caught(() => workflows.createAsset({ title: 'Interview', files: [FILE], clean_up_on_failure: true }, { signal: stopper.signal }));
+    want(out, e instanceof workflows.WorkflowError && e.step === 'create-the-format' && e.kind === 'cancelled' && e.status === null, `got ${e}, kind ${e?.kind}`);
+    want(out, e?.result?.asset_id === ASSET_ID && e?.cleanedUp === true && e?.safeToRunAgain === true && e?.cleanUpStoppedAt === null, `asset ${e?.result?.asset_id}, cleaned up ${e?.cleanedUp}, safe ${e?.safeToRunAgain}`);
+    want(out, calls.length === 7 && canon(e?.result?.steps_completed.slice(2)) === canon(workflows.STEPS['purge-asset'].flatMap((step) => (step === 'confirm-the-file-sets-are-gone' ? [step, step] : [step]))), `${calls.length} calls, steps: ${e?.result?.steps_completed}`);
+    // an abort after the last answer arrived changes nothing
+    fakeIconik([CREATED[0]]);
+    const late = new AbortController();
+    assetsClient.setConfig({
+      fetch: ((inner) => async (...args: Parameters<typeof fetch>) => {
+        const response = await inner(...args);
+        late.abort(new Error('enough'));
+        return response;
+      })(assetsClient.getConfig().fetch!),
+    });
+    e = await caught(() => workflows.createAsset({ title: 'Interview', files: [], metadata: { view_id: ASSET_ID } }, { signal: late.signal }));
+    want(out, e === undefined, `an abort after the last call failed the run: ${e}`);
+    fakeIconik([GONE, { status: 200, body: { objects: [{ id: 'x' }] } }]);
+    workflows.confirmation.waitMs = 60_000;
+    const waiting = new AbortController();
+    setTimeout(() => waiting.abort(new Error('enough')), 10);
+    // an abort ends the wait of a purge
+    e = await caught(() => workflows.purgeAsset({ asset_id: ASSET_ID }, { signal: waiting.signal }));
+    workflows.confirmation.waitMs = 0;
+    want(out, e?.step === 'confirm-the-file-sets-are-gone' && e?.kind === 'cancelled' && e?.detail === 'Error: enough' && e?.safeToRunAgain === true, `step ${e?.step}, kind ${e?.kind}, detail ${e?.detail}`);
+    want(out, canon(e?.result?.steps_completed) === canon(['remove-the-file-sets', 'confirm-the-file-sets-are-gone']), `steps: ${e?.result?.steps_completed}`);
+    return out;
+  },
+  'a-signal-that-timed-out-is-no-answer-not-cancelled': async () => {
+    const out: string[] = [];
+    // what AbortSignal.timeout() aborts with, without waiting for a real one
+    const timedOut = AbortSignal.abort(new DOMException('The operation was aborted due to timeout', 'TimeoutError'));
+    let calls = fakeIconik([]);
+    let e = await caught(() => workflows.createAsset({ title: 'Interview' }, { signal: timedOut }));
+    want(out, e instanceof workflows.WorkflowError && e.step === 'create-the-asset' && e.kind === 'no-answer' && e.status === null && calls.length === 0, `got ${e}, kind ${e?.kind}, ${calls.length} calls`);
+    want(out, e?.cause === timedOut.reason && e?.safeToRunAgain === false && String(e?.message).startsWith('create-the-asset failed: no answer from iconik (TimeoutError: '), `safe ${e?.safeToRunAgain}, message: ${e?.message}`);
+    // any other reason is still the caller cancelling
+    calls = fakeIconik([]);
+    e = await caught(() => workflows.createAsset({ title: 'Interview' }, { signal: AbortSignal.abort(new DOMException('stop', 'AbortError')) }));
+    want(out, e?.kind === 'cancelled' && e?.status === null && calls.length === 0, `kind ${e?.kind}, ${calls.length} calls`);
+    return out;
+  },
   'the-package-root-exports-only-the-safe-names': async () => {
     const out: string[] = [];
-    for (const name of ['createAsset', 'purgeAsset', 'readAsset', 'findAsset', 'WorkflowError', 'InputError']) {
+    for (const name of ['createAsset', 'purgeAsset', 'readAsset', 'findAsset', 'updateAsset', 'publishAsset', 'WorkflowError', 'InputError']) {
       want(out, (root as any)[name] === (workflows as any)[name], `the root does not export ${name}`);
     }
     want(out, !('STEPS' in root), 'the root exports STEPS');
@@ -411,9 +601,63 @@ const typesStillHold = (bare: workflows.WorkflowError, thrown: unknown): unknown
   const matches: workflows.FindAssetMatch[] = (thrown as workflows.WorkflowError<workflows.FindAssetResult>).result.matches;
   // @ts-expect-error the bare type is the version 1 shape, which has no formats
   out.push(formats, matches, bare.result.formats);
+  // the bare type is also what a failed updateAsset throws
+  const updated: workflows.UpdateAssetResult | workflows.WorkflowPartialResult = bare.result;
+  const list: string | undefined = bare.fileList;
+  const kind: workflows.WorkflowKind = bare.kind;
+  const fromRootKind: root.WorkflowKind = kind;
+  const more: [string | null, string[], workflows.WorkflowStep | null, boolean, string[]] = [
+    bare.filePath,
+    bare.assetIds,
+    bare.cleanUpStoppedAt,
+    bare.safeToRunAgain,
+    bare.result.metadata_not_saved,
+  ];
+  const options: root.WorkflowOptions = { signal: new AbortController().signal };
+  // @ts-expect-error a kind is one of the eight
+  const wrongKind: workflows.WorkflowKind = 'refused';
+  out.push(fromRootKind, more, options, wrongKind);
+  const inputs: workflows.UpdateAssetInputs = {
+    asset_id: ASSET_ID,
+    files: { add: [FILE], change: [{ id: ASSET_ID, status: 'CLOSED', size: 0 }], remove: null },
+    file_sets: { change: [{ id: ASSET_ID, base_dir: 'media' }] },
+  };
+  const fromRoot: root.UpdateAssetInputs = inputs;
+  const change: workflows.UpdateAssetFileChange = {
+    id: ASSET_ID,
+    // @ts-expect-error a status is one of iconik's, in upper case
+    status: 'closed',
+  };
+  // @ts-expect-error asset_id is required
+  const none: workflows.UpdateAssetInputs = { title: 'Interview' };
+  // @ts-expect-error formats cannot be removed
+  const formatRemoval: workflows.UpdateAssetInputs = { asset_id: ASSET_ID, formats: { remove: [ASSET_ID] } };
+  out.push(updated, list, fromRoot, change, none, formatRemoval);
   return out;
 };
 void typesStillHold;
+
+// Never run either: typed use of publishAsset.
+const publishIsTyped = async (thrown: unknown): Promise<unknown[]> => {
+  // a title alone, an asset alone, and null for everything that can be left out
+  const inputs: workflows.PublishAssetInputs = { title: 'Interview', files: [{ ...FILE, size: 1, status: 'AWAITED' }] };
+  const fromRoot: root.PublishAssetInputs = { asset_id: ASSET_ID, title: null, files: null, metadata: null, clean_up_on_failure: null };
+  const done: root.PublishAssetResult = await workflows.publishAsset(inputs);
+  const action: 'created' | 'updated' = done.action;
+  const assetId: string = done.asset_id;
+  // a publish result is a create or update result with one more field
+  const asCreated: workflows.CreateAssetResult = done;
+  const partial = (thrown as workflows.WorkflowError<workflows.PublishAssetPartialResult>).result;
+  const looking: 'created' | 'updated' | null = partial.action;
+  // @ts-expect-error the action of a failure can be null
+  const never: 'created' | 'updated' = partial.action;
+  // @ts-expect-error nothing can be removed in a publish
+  const removal: workflows.PublishAssetInputs = { asset_id: ASSET_ID, delete_source: true };
+  // @ts-expect-error files is a list, not the add/change/remove of updateAsset
+  const parts: workflows.PublishAssetInputs = { asset_id: ASSET_ID, files: { add: [FILE] } };
+  return [fromRoot, action, assetId, asCreated, looking, never, removal, parts];
+};
+void publishIsTyped;
 
 const main = async (dir: string): Promise<number> => {
   const definitions: any[] = (fs.readdirSync(dir) as string[])

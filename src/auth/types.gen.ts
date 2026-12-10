@@ -605,6 +605,96 @@ export type SamlLoginSchema = {
     email: string;
 };
 
+export type ScimConfig = {
+    adopt_existing_groups?: boolean | null;
+    readonly app_id?: string | null;
+    readonly date_created?: string | null;
+    readonly date_modified?: string | null;
+    enabled?: boolean | null;
+    readonly id?: string | null;
+    identity_provider_id?: string | null;
+    name?: string | null;
+    readonly scim_base_url?: string | null;
+    readonly system_domain_id?: string | null;
+    readonly token_date_created?: string | null;
+    readonly token_expires?: string | null;
+    readonly token_id?: string | null;
+};
+
+export type ScimConfigListSchema = {
+    readonly objects?: Array<ScimConfig> | null;
+};
+
+export type ScimConfigSchema = {
+    adopt_existing_groups?: boolean | null;
+    readonly app_id?: string | null;
+    readonly date_created?: string | null;
+    readonly date_modified?: string | null;
+    enabled?: boolean | null;
+    readonly id?: string | null;
+    identity_provider_id?: string | null;
+    name?: string | null;
+    readonly scim_base_url?: string | null;
+    readonly system_domain_id?: string | null;
+    readonly token_date_created?: string | null;
+    readonly token_expires?: string | null;
+    readonly token_id?: string | null;
+};
+
+export type ScimGroupRefusalSchema = {
+    readonly identity_provider_id?: string | null;
+    readonly reason?: string | null;
+    readonly scim_config_id?: string | null;
+    readonly scim_config_name?: string | null;
+};
+
+export type ScimManagedGroup = {
+    readonly date_created?: string | null;
+    readonly description?: string | null;
+    group_type?: ScimManagedGroupGroupType | null;
+    readonly id?: string | null;
+    readonly name?: string | null;
+    readonly scim_created?: boolean | null;
+};
+
+export type ScimManagedGroupGroupType = 'ROLE_GROUP' | 'TEAM';
+
+export type ScimManagedGroupListSchema = {
+    readonly objects?: Array<ScimManagedGroup> | null;
+};
+
+export type ScimManagedGroupSchema = {
+    readonly date_created?: string | null;
+    readonly description?: string | null;
+    group_type?: ScimManagedGroupSchemaGroupType | null;
+    readonly id?: string | null;
+    readonly name?: string | null;
+    readonly scim_created?: boolean | null;
+};
+
+export type ScimManagedGroupSchemaGroupType = 'ROLE_GROUP' | 'TEAM';
+
+export type ScimMarkGroupsRequestSchema = {
+    group_ids: Array<string>;
+};
+
+export type ScimMarkGroupsResponseSchema = {
+    readonly marked?: Array<string> | null;
+    readonly refused?: {
+        [key: string]: ScimGroupRefusalSchema;
+    } | null;
+};
+
+export type ScimTokenRequestSchema = {
+    expires_in_days?: number | null;
+};
+
+export type ScimTokenSchema = {
+    readonly token?: string | null;
+    readonly token_expires?: string | null;
+    readonly token_id?: string | null;
+};
+
 export type SimpleLoginSchema = {
     app_name?: string | null;
     email: string;
@@ -1197,6 +1287,36 @@ export type RegistrationSchemaWritable = {
     password: string;
     referral_code?: string | null;
     stripe_id?: string | null;
+};
+
+export type ScimConfigWritable = {
+    adopt_existing_groups?: boolean | null;
+    enabled?: boolean | null;
+    identity_provider_id?: string | null;
+    name?: string | null;
+};
+
+export type ScimConfigListSchemaWritable = {
+    [key: string]: unknown;
+};
+
+export type ScimConfigSchemaWritable = {
+    adopt_existing_groups?: boolean | null;
+    enabled?: boolean | null;
+    identity_provider_id?: string | null;
+    name?: string | null;
+};
+
+export type ScimManagedGroupWritable = {
+    group_type?: unknown;
+};
+
+export type ScimManagedGroupListSchemaWritable = {
+    [key: string]: unknown;
+};
+
+export type ScimManagedGroupSchemaWritable = {
+    group_type?: unknown;
 };
 
 export type SimpleLoginSchemaWritable = {
@@ -4193,6 +4313,1312 @@ export type PostRegistrationsVerifyByEmailHashResponses = {
 };
 
 export type PostRegistrationsVerifyByEmailHashResponse = PostRegistrationsVerifyByEmailHashResponses[keyof PostRegistrationsVerifyByEmailHashResponses];
+
+export type GetScimConfigData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Only the config paired with this SAML identity provider
+         */
+        identity_provider_id?: string;
+    };
+    url: '/v1/scim/config/';
+};
+
+export type GetScimConfigErrors = {
+    /**
+     * identity_provider_id is not a valid id
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimConfigError = GetScimConfigErrors[keyof GetScimConfigErrors];
+
+export type GetScimConfigResponses = {
+    /**
+     * SCIM configs
+     */
+    200: ScimConfigListSchema;
+};
+
+export type GetScimConfigResponse = GetScimConfigResponses[keyof GetScimConfigResponses];
+
+export type PostScimConfigData = {
+    /**
+     * body
+     */
+    body: ScimConfigSchemaWritable;
+    path?: never;
+    query?: never;
+    url: '/v1/scim/config/';
+};
+
+export type PostScimConfigErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostScimConfigError = PostScimConfigErrors[keyof PostScimConfigErrors];
+
+export type PostScimConfigResponses = {
+    /**
+     * Created SCIM config
+     */
+    201: ScimConfigSchema;
+};
+
+export type PostScimConfigResponse = PostScimConfigResponses[keyof PostScimConfigResponses];
+
+export type DeleteScimConfigByConfigIdData = {
+    body?: never;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/';
+};
+
+export type DeleteScimConfigByConfigIdErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM config not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteScimConfigByConfigIdError = DeleteScimConfigByConfigIdErrors[keyof DeleteScimConfigByConfigIdErrors];
+
+export type DeleteScimConfigByConfigIdResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteScimConfigByConfigIdResponse = DeleteScimConfigByConfigIdResponses[keyof DeleteScimConfigByConfigIdResponses];
+
+export type GetScimConfigByConfigIdData = {
+    body?: never;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/';
+};
+
+export type GetScimConfigByConfigIdErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * SCIM config not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimConfigByConfigIdError = GetScimConfigByConfigIdErrors[keyof GetScimConfigByConfigIdErrors];
+
+export type GetScimConfigByConfigIdResponses = {
+    /**
+     * SCIM config
+     */
+    200: ScimConfigSchema;
+};
+
+export type GetScimConfigByConfigIdResponse = GetScimConfigByConfigIdResponses[keyof GetScimConfigByConfigIdResponses];
+
+export type PatchScimConfigByConfigIdData = {
+    /**
+     * body
+     */
+    body: ScimConfigSchemaWritable;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/';
+};
+
+export type PatchScimConfigByConfigIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * SCIM config not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PatchScimConfigByConfigIdError = PatchScimConfigByConfigIdErrors[keyof PatchScimConfigByConfigIdErrors];
+
+export type PatchScimConfigByConfigIdResponses = {
+    /**
+     * Updated SCIM config
+     */
+    200: ScimConfigSchema;
+};
+
+export type PatchScimConfigByConfigIdResponse = PatchScimConfigByConfigIdResponses[keyof PatchScimConfigByConfigIdResponses];
+
+export type PutScimConfigByConfigIdData = {
+    /**
+     * body
+     */
+    body: ScimConfigSchemaWritable;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/';
+};
+
+export type PutScimConfigByConfigIdErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * SCIM config not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutScimConfigByConfigIdError = PutScimConfigByConfigIdErrors[keyof PutScimConfigByConfigIdErrors];
+
+export type PutScimConfigByConfigIdResponses = {
+    /**
+     * Updated SCIM config
+     */
+    200: ScimConfigSchema;
+};
+
+export type PutScimConfigByConfigIdResponse = PutScimConfigByConfigIdResponses[keyof PutScimConfigByConfigIdResponses];
+
+export type GetScimConfigByConfigIdGroupsData = {
+    body?: never;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/groups/';
+};
+
+export type GetScimConfigByConfigIdGroupsErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * SCIM config not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimConfigByConfigIdGroupsError = GetScimConfigByConfigIdGroupsErrors[keyof GetScimConfigByConfigIdGroupsErrors];
+
+export type GetScimConfigByConfigIdGroupsResponses = {
+    /**
+     * Groups managed by the SCIM config
+     */
+    200: ScimManagedGroupListSchema;
+};
+
+export type GetScimConfigByConfigIdGroupsResponse = GetScimConfigByConfigIdGroupsResponses[keyof GetScimConfigByConfigIdGroupsResponses];
+
+export type PutScimConfigByConfigIdGroupsData = {
+    body: ScimMarkGroupsRequestSchema;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/groups/';
+};
+
+export type PutScimConfigByConfigIdGroupsErrors = {
+    /**
+     * Bad request
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * SCIM config not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutScimConfigByConfigIdGroupsError = PutScimConfigByConfigIdGroupsErrors[keyof PutScimConfigByConfigIdGroupsErrors];
+
+export type PutScimConfigByConfigIdGroupsResponses = {
+    /**
+     * The marked group ids, and why any others were refused
+     */
+    200: ScimMarkGroupsResponseSchema;
+};
+
+export type PutScimConfigByConfigIdGroupsResponse = PutScimConfigByConfigIdGroupsResponses[keyof PutScimConfigByConfigIdGroupsResponses];
+
+export type DeleteScimConfigByConfigIdGroupsByGroupIdData = {
+    body?: never;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+        /**
+         * iconik group id
+         */
+        group_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/groups/{group_id}/';
+};
+
+export type DeleteScimConfigByConfigIdGroupsByGroupIdErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM config not found, or the group isn't managed by it
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteScimConfigByConfigIdGroupsByGroupIdError = DeleteScimConfigByConfigIdGroupsByGroupIdErrors[keyof DeleteScimConfigByConfigIdGroupsByGroupIdErrors];
+
+export type DeleteScimConfigByConfigIdGroupsByGroupIdResponses = {
+    /**
+     * Released
+     */
+    204: void;
+};
+
+export type DeleteScimConfigByConfigIdGroupsByGroupIdResponse = DeleteScimConfigByConfigIdGroupsByGroupIdResponses[keyof DeleteScimConfigByConfigIdGroupsByGroupIdResponses];
+
+export type DeleteScimConfigByConfigIdTokenData = {
+    body?: never;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/token/';
+};
+
+export type DeleteScimConfigByConfigIdTokenErrors = {
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM config not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteScimConfigByConfigIdTokenError = DeleteScimConfigByConfigIdTokenErrors[keyof DeleteScimConfigByConfigIdTokenErrors];
+
+export type DeleteScimConfigByConfigIdTokenResponses = {
+    /**
+     * Revoked
+     */
+    204: void;
+};
+
+export type DeleteScimConfigByConfigIdTokenResponse = DeleteScimConfigByConfigIdTokenResponses[keyof DeleteScimConfigByConfigIdTokenResponses];
+
+export type PostScimConfigByConfigIdTokenData = {
+    body?: ScimTokenRequestSchema;
+    path: {
+        /**
+         * SCIM config id
+         */
+        config_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/config/{config_id}/token/';
+};
+
+export type PostScimConfigByConfigIdTokenErrors = {
+    /**
+     * Invalid expires_in_days (1-3650)
+     */
+    400: unknown;
+    /**
+     * Token is invalid
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning is not enabled for this system domain
+     */
+    403: unknown;
+    /**
+     * SCIM config not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostScimConfigByConfigIdTokenError = PostScimConfigByConfigIdTokenErrors[keyof PostScimConfigByConfigIdTokenErrors];
+
+export type PostScimConfigByConfigIdTokenResponses = {
+    /**
+     * New SCIM token
+     */
+    201: ScimTokenSchema;
+};
+
+export type PostScimConfigByConfigIdTokenResponse = PostScimConfigByConfigIdTokenResponses[keyof PostScimConfigByConfigIdTokenResponses];
+
+export type GetScimGroupsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Supports `displayName`, `externalId` or `id` `eq "..."` (other filters are a 400)
+         */
+        filter?: string;
+        startIndex?: number;
+        count?: number;
+        /**
+         * Pass `members` to omit group members from the response
+         */
+        excludedAttributes?: string;
+    };
+    url: '/v1/scim/v2/Groups/';
+};
+
+export type GetScimGroupsErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimGroupsError = GetScimGroupsErrors[keyof GetScimGroupsErrors];
+
+export type GetScimGroupsResponses = {
+    /**
+     * SCIM ListResponse of Groups
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimGroupsResponse = GetScimGroupsResponses[keyof GetScimGroupsResponses];
+
+export type PostScimGroupsData = {
+    /**
+     * SCIM Group resource
+     */
+    body: {
+        [key: string]: unknown;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/scim/v2/Groups/';
+};
+
+export type PostScimGroupsErrors = {
+    /**
+     * Invalid SCIM payload
+     */
+    400: unknown;
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Group already exists
+     */
+    409: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostScimGroupsError = PostScimGroupsErrors[keyof PostScimGroupsErrors];
+
+export type PostScimGroupsResponses = {
+    /**
+     * Created SCIM Group
+     */
+    201: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostScimGroupsResponse = PostScimGroupsResponses[keyof PostScimGroupsResponses];
+
+export type DeleteScimGroupsByGroupIdData = {
+    body?: never;
+    path: {
+        /**
+         * SCIM Group id
+         */
+        group_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/Groups/{group_id}/';
+};
+
+export type DeleteScimGroupsByGroupIdErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Group not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteScimGroupsByGroupIdError = DeleteScimGroupsByGroupIdErrors[keyof DeleteScimGroupsByGroupIdErrors];
+
+export type DeleteScimGroupsByGroupIdResponses = {
+    /**
+     * Group deleted
+     */
+    204: void;
+};
+
+export type DeleteScimGroupsByGroupIdResponse = DeleteScimGroupsByGroupIdResponses[keyof DeleteScimGroupsByGroupIdResponses];
+
+export type GetScimGroupsByGroupIdData = {
+    body?: never;
+    path: {
+        /**
+         * SCIM Group id
+         */
+        group_id: string;
+    };
+    query?: {
+        /**
+         * Pass `members` to omit group members from the response
+         */
+        excludedAttributes?: string;
+    };
+    url: '/v1/scim/v2/Groups/{group_id}/';
+};
+
+export type GetScimGroupsByGroupIdErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Group not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimGroupsByGroupIdError = GetScimGroupsByGroupIdErrors[keyof GetScimGroupsByGroupIdErrors];
+
+export type GetScimGroupsByGroupIdResponses = {
+    /**
+     * SCIM Group resource
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimGroupsByGroupIdResponse = GetScimGroupsByGroupIdResponses[keyof GetScimGroupsByGroupIdResponses];
+
+export type PatchScimGroupsByGroupIdData = {
+    /**
+     * SCIM PatchOp
+     */
+    body: {
+        [key: string]: unknown;
+    };
+    path: {
+        /**
+         * SCIM Group id
+         */
+        group_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/Groups/{group_id}/';
+};
+
+export type PatchScimGroupsByGroupIdErrors = {
+    /**
+     * Invalid PatchOp
+     */
+    400: unknown;
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Group not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PatchScimGroupsByGroupIdError = PatchScimGroupsByGroupIdErrors[keyof PatchScimGroupsByGroupIdErrors];
+
+export type PatchScimGroupsByGroupIdResponses = {
+    /**
+     * Updated SCIM Group
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type PatchScimGroupsByGroupIdResponse = PatchScimGroupsByGroupIdResponses[keyof PatchScimGroupsByGroupIdResponses];
+
+export type PutScimGroupsByGroupIdData = {
+    /**
+     * SCIM Group resource
+     */
+    body: {
+        [key: string]: unknown;
+    };
+    path: {
+        /**
+         * SCIM Group id
+         */
+        group_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/Groups/{group_id}/';
+};
+
+export type PutScimGroupsByGroupIdErrors = {
+    /**
+     * Invalid SCIM payload
+     */
+    400: unknown;
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Group not found
+     */
+    404: unknown;
+    /**
+     * Another group already has this displayName
+     */
+    409: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutScimGroupsByGroupIdError = PutScimGroupsByGroupIdErrors[keyof PutScimGroupsByGroupIdErrors];
+
+export type PutScimGroupsByGroupIdResponses = {
+    /**
+     * Updated SCIM Group
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutScimGroupsByGroupIdResponse = PutScimGroupsByGroupIdResponses[keyof PutScimGroupsByGroupIdResponses];
+
+export type GetScimResourcetypesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/scim/v2/ResourceTypes/';
+};
+
+export type GetScimResourcetypesErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimResourcetypesError = GetScimResourcetypesErrors[keyof GetScimResourcetypesErrors];
+
+export type GetScimResourcetypesResponses = {
+    /**
+     * SCIM ListResponse of ResourceTypes
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimResourcetypesResponse = GetScimResourcetypesResponses[keyof GetScimResourcetypesResponses];
+
+export type GetScimResourcetypesByResourceData = {
+    body?: never;
+    path: {
+        /**
+         * ResourceType id (User or Group)
+         */
+        resource: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/ResourceTypes/{resource}/';
+};
+
+export type GetScimResourcetypesByResourceErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * ResourceType not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimResourcetypesByResourceError = GetScimResourcetypesByResourceErrors[keyof GetScimResourcetypesByResourceErrors];
+
+export type GetScimResourcetypesByResourceResponses = {
+    /**
+     * ResourceType resource
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimResourcetypesByResourceResponse = GetScimResourcetypesByResourceResponses[keyof GetScimResourcetypesByResourceResponses];
+
+export type GetScimSchemasData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/scim/v2/Schemas/';
+};
+
+export type GetScimSchemasErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimSchemasError = GetScimSchemasErrors[keyof GetScimSchemasErrors];
+
+export type GetScimSchemasResponses = {
+    /**
+     * SCIM ListResponse of Schemas
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimSchemasResponse = GetScimSchemasResponses[keyof GetScimSchemasResponses];
+
+export type GetScimSchemasBySchemaIdData = {
+    body?: never;
+    path: {
+        /**
+         * Schema URN, e.g. urn:ietf:params:scim:schemas:core:2.0:User
+         */
+        schema_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/Schemas/{schema_id}/';
+};
+
+export type GetScimSchemasBySchemaIdErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Schema not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimSchemasBySchemaIdError = GetScimSchemasBySchemaIdErrors[keyof GetScimSchemasBySchemaIdErrors];
+
+export type GetScimSchemasBySchemaIdResponses = {
+    /**
+     * SCIM Schema resource
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimSchemasBySchemaIdResponse = GetScimSchemasBySchemaIdResponses[keyof GetScimSchemasBySchemaIdResponses];
+
+export type GetScimServiceproviderconfigData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/scim/v2/ServiceProviderConfig/';
+};
+
+export type GetScimServiceproviderconfigErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimServiceproviderconfigError = GetScimServiceproviderconfigErrors[keyof GetScimServiceproviderconfigErrors];
+
+export type GetScimServiceproviderconfigResponses = {
+    /**
+     * ServiceProviderConfig resource
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimServiceproviderconfigResponse = GetScimServiceproviderconfigResponses[keyof GetScimServiceproviderconfigResponses];
+
+export type GetScimUsersData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Supports `userName`, `externalId` or `id` `eq "..."` (other filters are a 400); omitted lists all users
+         */
+        filter?: string;
+        /**
+         * 1-based index of the first result
+         */
+        startIndex?: number;
+        /**
+         * Page size (max 100)
+         */
+        count?: number;
+    };
+    url: '/v1/scim/v2/Users/';
+};
+
+export type GetScimUsersErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimUsersError = GetScimUsersErrors[keyof GetScimUsersErrors];
+
+export type GetScimUsersResponses = {
+    /**
+     * SCIM ListResponse of Users
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimUsersResponse = GetScimUsersResponses[keyof GetScimUsersResponses];
+
+export type PostScimUsersData = {
+    /**
+     * SCIM User resource
+     */
+    body: {
+        [key: string]: unknown;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/scim/v2/Users/';
+};
+
+export type PostScimUsersErrors = {
+    /**
+     * Invalid SCIM payload
+     */
+    400: unknown;
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * User already exists
+     */
+    409: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostScimUsersError = PostScimUsersErrors[keyof PostScimUsersErrors];
+
+export type PostScimUsersResponses = {
+    /**
+     * Created SCIM User
+     */
+    201: {
+        [key: string]: unknown;
+    };
+};
+
+export type PostScimUsersResponse = PostScimUsersResponses[keyof PostScimUsersResponses];
+
+export type DeleteScimUsersByUserIdData = {
+    body?: never;
+    path: {
+        /**
+         * iconik user id (the SCIM User id)
+         */
+        user_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/Users/{user_id}/';
+};
+
+export type DeleteScimUsersByUserIdErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * User not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteScimUsersByUserIdError = DeleteScimUsersByUserIdErrors[keyof DeleteScimUsersByUserIdErrors];
+
+export type DeleteScimUsersByUserIdResponses = {
+    /**
+     * User deactivated
+     */
+    204: void;
+};
+
+export type DeleteScimUsersByUserIdResponse = DeleteScimUsersByUserIdResponses[keyof DeleteScimUsersByUserIdResponses];
+
+export type GetScimUsersByUserIdData = {
+    body?: never;
+    path: {
+        /**
+         * iconik user id (the SCIM User id)
+         */
+        user_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/Users/{user_id}/';
+};
+
+export type GetScimUsersByUserIdErrors = {
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * User not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimUsersByUserIdError = GetScimUsersByUserIdErrors[keyof GetScimUsersByUserIdErrors];
+
+export type GetScimUsersByUserIdResponses = {
+    /**
+     * SCIM User resource
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetScimUsersByUserIdResponse = GetScimUsersByUserIdResponses[keyof GetScimUsersByUserIdResponses];
+
+export type PatchScimUsersByUserIdData = {
+    /**
+     * SCIM PatchOp
+     */
+    body: {
+        [key: string]: unknown;
+    };
+    path: {
+        /**
+         * iconik user id (the SCIM User id)
+         */
+        user_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/Users/{user_id}/';
+};
+
+export type PatchScimUsersByUserIdErrors = {
+    /**
+     * Invalid PatchOp
+     */
+    400: unknown;
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * User not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PatchScimUsersByUserIdError = PatchScimUsersByUserIdErrors[keyof PatchScimUsersByUserIdErrors];
+
+export type PatchScimUsersByUserIdResponses = {
+    /**
+     * Updated SCIM User
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type PatchScimUsersByUserIdResponse = PatchScimUsersByUserIdResponses[keyof PatchScimUsersByUserIdResponses];
+
+export type PutScimUsersByUserIdData = {
+    /**
+     * SCIM User resource
+     */
+    body: {
+        [key: string]: unknown;
+    };
+    path: {
+        /**
+         * iconik user id (the SCIM User id)
+         */
+        user_id: string;
+    };
+    query?: never;
+    url: '/v1/scim/v2/Users/{user_id}/';
+};
+
+export type PutScimUsersByUserIdErrors = {
+    /**
+     * Invalid SCIM payload
+     */
+    400: unknown;
+    /**
+     * Missing, invalid or revoked SCIM token
+     */
+    401: unknown;
+    /**
+     * SCIM provisioning disabled or system domain inactive
+     */
+    403: unknown;
+    /**
+     * User not found
+     */
+    404: unknown;
+    /**
+     * Error response
+     */
+    default: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutScimUsersByUserIdError = PutScimUsersByUserIdErrors[keyof PutScimUsersByUserIdErrors];
+
+export type PutScimUsersByUserIdResponses = {
+    /**
+     * Updated SCIM User
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutScimUsersByUserIdResponse = PutScimUsersByUserIdResponses[keyof PutScimUsersByUserIdResponses];
 
 export type GetSystemDomainsData = {
     body?: never;

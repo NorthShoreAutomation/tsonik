@@ -75,17 +75,24 @@ export const configure = ({ appId, authToken, baseUrl = 'https://app.iconik.io' 
 export * from './friendly.js';
 
 // one call for a task that takes several iconik calls
-export { createAsset, purgeAsset, readAsset, findAsset, InputError, WorkflowError } from './workflows.js';
+export { createAsset, purgeAsset, readAsset, findAsset, updateAsset, publishAsset, InputError, WorkflowError } from './workflows.js';
 export type {
   CreateAssetInputs,
   CreateAssetResult,
   FindAssetInputs,
   FindAssetResult,
+  PublishAssetInputs,
+  PublishAssetPartialResult,
+  PublishAssetResult,
   PurgeAssetInputs,
   PurgeAssetResult,
   ReadAssetInputs,
   ReadAssetPartialResult,
   ReadAssetResult,
+  UpdateAssetInputs,
+  UpdateAssetResult,
+  WorkflowKind,
+  WorkflowOptions,
   WorkflowPartialResult,
   WorkflowStep,
 } from './workflows.js';
